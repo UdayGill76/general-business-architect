@@ -1,0 +1,157 @@
+{
+ "checked_on": "2026-11-29",
+ "method": "Hand-collected from public vendor listing pages (WedMeGood, WeddingBazaar, WeddingWire), one row per named vendor with the price as listed on that page. Listed or starting prices, usually before taxes; not quotes.",
+ "derived_from": "listed_vendors.json",
+ "ranges": {
+  "1:venue": {
+   "tier": 1,
+   "category": "venue",
+   "pricing_unit": "per_guest",
+   "low": 500,
+   "high": 2500,
+   "median": 1000,
+   "samples": 650,
+   "basis": "10th-90th percentile of 650 listed prices in tier 1 cities"
+  },
+  "1:catering": {
+   "tier": 1,
+   "category": "catering",
+   "pricing_unit": "per_guest",
+   "low": 250,
+   "high": 1200,
+   "median": 500,
+   "samples": 440,
+   "basis": "10th-90th percentile of 440 listed prices in tier 1 cities"
+  },
+  "1:decor": {
+   "tier": 1,
+   "category": "decor",
+   "pricing_unit": "flat",
+   "low": 15000,
+   "high": 205000,
+   "median": 70000,
+   "samples": 438,
+   "basis": "10th-90th percentile of 438 listed prices in tier 1 cities"
+  },
+  "1:photography": {
+   "tier": 1,
+   "category": "photography",
+   "pricing_unit": "flat",
+   "low": 35000,
+   "high": 120000,
+   "median": 65000,
+   "samples": 453,
+   "basis": "10th-90th percentile of 453 listed prices in tier 1 cities"
+  },
+  "1:entertainment": {
+   "tier": 1,
+   "category": "entertainment",
+   "pricing_unit": "flat",
+   "low": 5000,
+   "high": 50000,
+   "median": 15000,
+   "samples": 426,
+   "basis": "10th-90th percentile of 426 listed prices in tier 1 cities"
+  },
+  "2:venue": {
+   "tier": 2,
+   "category": "venue",
+   "pricing_unit": "per_guest",
+   "low": 450,
+   "high": 2000,
+   "median": 900,
+   "samples": 3686,
+   "basis": "10th-90th percentile of 3686 listed prices in tier 2 cities"
+  },
+  "2:catering": {
+   "tier": 2,
+   "category": "catering",
+   "pricing_unit": "per_guest",
+   "low": 250,
+   "high": 1300,
+   "median": 550,
+   "samples": 1819,
+   "basis": "10th-90th percentile of 1819 listed prices in tier 2 cities"
+  },
+  "2:decor": {
+   "tier": 2,
+   "category": "decor",
+   "pricing_unit": "flat",
+   "low": 25000,
+   "high": 250000,
+   "median": 80000,
+   "samples": 1913,
+   "basis": "10th-90th percentile of 1913 listed prices in tier 2 cities"
+  },
+  "2:photography": {
+   "tier": 2,
+   "category": "photography",
+   "pricing_unit": "flat",
+   "low": 30000,
+   "high": 100000,
+   "median": 55000,
+   "samples": 3506,
+   "basis": "10th-90th percentile of 3506 listed prices in tier 2 cities"
+  },
+  "2:entertainment": {
+   "tier": 2,
+   "category": "entertainment",
+   "pricing_unit": "flat",
+   "low": 5000,
+   "high": 45000,
+   "median": 10000,
+   "samples": 1836,
+   "basis": "10th-90th percentile of 1836 listed prices in tier 2 cities"
+  },
+  "3:venue": {
+   "tier": 3,
+   "category": "venue",
+   "pricing_unit": "per_guest",
+   "low": 500,
+   "high": 2200,
+   "median": 1000,
+   "samples": 3528,
+   "basis": "10th-90th percentile of 3528 listed prices in tier 3 cities"
+  },
+  "3:catering": {
+   "tier": 3,
+   "category": "catering",
+   "pricing_unit": "per_guest",
+   "low": 200,
+   "high": 1200,
+   "median": 500,
+   "samples": 2985,
+   "basis": "10th-90th percentile of 2985 listed prices in tier 3 cities"
+  },
+  "3:decor": {
+   "tier": 3,
+   "category": "decor",
+   "pricing_unit": "flat",
+   "low": 10000,
+   "high": 200000,
+   "median": 50000,
+   "samples": 2886,
+   "basis": "10th-90th percentile of 2886 listed prices in tier 3 cities"
+  },
+  "3:photography": {
+   "tier": 3,
+   "category": "photography",
+   "pricing_unit": "flat",
+   "low": 30000,
+   "high": 100000,
+   "median": 60000,
+   "samples": 3061,
+   "basis": "10th-90th percentile of 3061 listed prices in tier 3 cities"
+  },
+  "3:entertainment": {
+   "tier": 3,
+   "category": "entertainment",
+   "pricing_unit": "flat",
+   "low": 5000,
+   "high": 50000,
+   "median": 15000,
+   "samples": 3132,
+   "basis": "10th-90th percentile of 3132 listed prices in tier 3 cities"
+  }
+ }
+}

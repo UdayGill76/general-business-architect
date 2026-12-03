@@ -1,0 +1,203 @@
+/* Transit Line. GBA is a network: each agent is a coloured line, the Logistics and
+   Financial negotiation is the interchange where two lines meet, and a plan is a
+   journey you can trace station by station. Porcelain ground, stone sidebar, white
+   panels, charcoal ink. Teal is the only action colour; amber marks only the station
+   that is live. No glass, no animated ground. */
+:root {
+  --bg-base: #faf9f6;
+  --bg-canvas: #faf9f6;
+  /* Panels: white first, then two warm steps for nested and pressed surfaces. */
+  --surface-1: #ffffff;
+  --surface-2: #f6f5f1;
+  --surface-3: #eeece6;
+  --bg-surface: #ffffff;
+  --bg-surface-strong: #ffffff;
+  --bg-surface-raised: #ffffff;
+  --stone: #f3f1ec;
+  --stone-2: #e9e6df;
+
+  --text-primary: #18181b;
+  --text-muted: #52525b;
+  --text-faint: #71717a;
+  --line: #e4e4e7;
+  --line-strong: #d4d4d8;
+
+  /* The one raised-card shadow: a hairline contact plus a soft fall-off. */
+  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.05), 0 10px 26px -18px rgba(24, 24, 27, 0.22);
+
+  /* Teal: every action (send, approve, new event, focus, selection). */
+  --bulb: #0f766e;
+  --bulb-ink: #0b5f58;
+  --bulb-soft: rgba(15, 118, 110, 0.1);
+  --bulb-glow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+  --ink-on-bulb: #ffffff;
+  /* Amber: only the station that is working right now. */
+  --live: #d97706;
+  --live-soft: #fdf3e3;
+  --live-ink: #92400e;
+
+  /* Agent lines, validated on porcelain with the dataviz palette validator (light mode;
+     worst adjacent CVD dE 7.4, legal because every station carries its name). Each hue
+     clears 4.5:1 on white, so the -text token is the hue itself. */
+  --agent-orchestrator: #7b3fe4;
+  --agent-orchestrator-soft: rgba(123, 63, 228, 0.09);
+  --agent-compliance: #b45309;
+  --agent-compliance-soft: rgba(180, 83, 9, 0.09);
+  --agent-logistics: #16834a;
+  --agent-logistics-soft: rgba(22, 131, 74, 0.09);
+  --agent-financial: #1d4ed8;
+  --agent-financial-soft: rgba(29, 78, 216, 0.08);
+  --agent-documentation: #be185d;
+  --agent-documentation-soft: rgba(190, 24, 93, 0.08);
+  --agent-orchestrator-text: #7b3fe4;
+  --agent-compliance-text: #b45309;
+  --agent-logistics-text: #16834a;
+  --agent-financial-text: #1d4ed8;
+  --agent-documentation-text: #be185d;
+
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --danger-text: #b42318;
+  --ok: #16834a;
+  --ok-soft: #e9f5ee;
+
+  /* Category colours (what the money bought), validated on #ffffff in CATEGORY_ORDER
+     (light mode, worst adjacent CVD dE 9.0, all >= 3:1). -text variants are darker
+     reads for labels on white. Re-run the validator before changing any of them. */
+  --category-photography: #2e9f5e;
+  --category-photography-text: #1f7a45;
+  --category-venue: #6676f0;
+  --category-venue-text: #4451c9;
+  --category-catering: #e5643f;
+  --category-catering-text: #b8441f;
+  --category-decor: #c24db0;
+  --category-decor-text: #9c2f8c;
+  --category-entertainment: #b48f12;
+  --category-entertainment-text: #7f650c;
+  --category-av_sound: #1f9eb3;
+  --category-av_sound-text: #13788a;
+  --category-cake: #d9577f;
+  --category-cake-text: #b33d63;
+  --category-security: #3f8cd6;
+  --category-security-text: #2c6fb8;
+  --category-pandit: #c27a3a;
+  --category-pandit-text: #9a5a22;
+  --category-printing: #8a6bd6;
+  --category-printing-text: #6b4fbf;
+  --category-compliance: #a1a1aa;
+  --category-compliance-text: #52525b;
+  --category-buffer: #d4d4d8;
+  --category-buffer-text: #52525b;
+
+  /* Mona Sans: condensed (wdth 78) for station labels and the headline, normal width
+     for prose. JetBrains Mono for every rupee figure and count. */
+  --font-display: "Mona Sans", system-ui, sans-serif;
+  --font-body: "Mona Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --wdth-title: 78%;
+  --wdth-label: 80%;
+
+  --fs-label: 0.76rem;
+  --fs-ui: 0.86rem;
+  --fs-body: 0.98rem;
+  --fs-title: 1.5rem;
+  --fs-display: clamp(2.6rem, 5vw, 4.2rem);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+textarea {
+  font-family: inherit;
+}
+
+::selection {
+  background: #cfe8e4;
+  color: var(--text-primary);
+}
+
+textarea,
+input {
+  caret-color: var(--bulb);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d4d4d8 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bulb);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visually hidden, still read by screen readers (labels for icon-only controls). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

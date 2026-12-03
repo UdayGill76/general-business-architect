@@ -1,0 +1,949 @@
+{
+  "code": "IN-DL",
+  "name": "Delhi (NCT)",
+  "cities": [
+    "Delhi",
+    "New Delhi"
+  ],
+  "entries": [
+    {
+      "id": "dl.marriage.hma",
+      "name": "Marriage registration (Hindu Marriage Act)",
+      "purpose": "Legal registration of a marriage already solemnised between Hindus, Buddhists, Jains or Sikhs.",
+      "authority": "Revenue Department, Govt. of NCT of Delhi (see conflict on which office)",
+      "event_types": [
+        "wedding"
+      ],
+      "scope": "event",
+      "outcome": "permit",
+      "trigger": {
+        "all": [
+          {
+            "fact": "event_type",
+            "eq": "wedding"
+          },
+          {
+            "fact": "marriage_act",
+            "eq": "hindu"
+          }
+        ]
+      },
+      "fee": {
+        "basis": "per_event",
+        "reserve": "mandatory",
+        "amount": 100,
+        "note": "\"Fee of Rs.100/-\" deposited with the Marriage Clerk; the receipt is attached to the form (node/7684). node/6459 says only \"Application fee for Registration as applicable\"."
+      },
+      "lead_time": {
+        "after_event": true,
+        "note": "Apply after the ceremony. Certificate \"normally within 15 days\" (node/7684) or \"within 14 days\" (node/6459). node/7684 says it is issued the same day when both parties and a Gazetted Officer who attended the marriage appear before the SDM."
+      },
+      "format": "B",
+      "official_url": "https://revenue.delhi.gov.in/hi/node/7684",
+      "required_fields": [
+        "1. Name & parentage of the parties: Husband",
+        "1. Name & parentage of the parties: Father's name",
+        "1. Name & parentage of the parties: Wife",
+        "2. Age/date of birth: Father's name",
+        "2. Age/date of birth: Husband",
+        "2. Age/date of birth: Wife",
+        "4. Present dwelling place: Husband",
+        "4. Present dwelling place: Wife",
+        "5. Relation of any parties before marriage",
+        "6. A Hindu Marriage was solemnised between (name of the husband)",
+        "6. and Smt. (wife)",
+        "6. on (date)",
+        "6. at (place)",
+        "8. Marital status at the time of marriage: Husband",
+        "8. Marital status at the time of marriage: Wife",
+        "Station",
+        "Dated",
+        "Signature (Husband) and Signature (Wife)"
+      ],
+      "attachments": [
+        "Application signed by both spouses (form anx16.pdf, linked from the official page)",
+        "Self-attested proof of date of birth (matriculation certificate, passport or birth certificate)",
+        "Self-attested residence proof",
+        "Separate affidavits from husband and wife (marraff.pdf, linked from the official page)",
+        "Identification photographs attested as described on the official page",
+        "Two passport photographs of each spouse",
+        "Wedding invitation card, if available",
+        "Priest's certificate, if married at a religious place",
+        "Divorce decree or death certificate of a former spouse, where applicable",
+        "Conversion certificate, where a party is not Hindu, Buddhist, Jain or Sikh",
+        "On the day: both spouses and a Gazetted Officer who attended the marriage appear in person"
+      ],
+      "status": "conflict",
+      "verified_on": "2026-11-15",
+      "review_after": "2027-02-13",
+      "conflicts": [
+        {
+          "field": "Office to apply at",
+          "values": [
+            {
+              "value": "SDM office where either spouse resides, 9.30 a.m. to 1.00 p.m. on working days",
+              "source": {
+                "title": "Revenue Dept FAQ: Marriage Registration",
+                "url": "https://revenue.delhi.gov.in/hi/node/7684",
+                "official": true,
+                "page_updated": "2026-11-13"
+              }
+            },
+            {
+              "value": "Office of the ADM of your area, or the office of the Deputy Commissioner, 10:00 a.m. to 1:00 p.m. on working days",
+              "source": {
+                "title": "Revenue Dept: Registration Of Marriage",
+                "url": "https://revenue.delhi.gov.in/hi/node/6459",
+                "official": true,
+                "page_updated": "2026-11-13"
+              }
+            }
+          ],
+          "contact": "Call or visit your district's Revenue (SDM/ADM) office to confirm where to file."
+        },
+        {
+          "field": "Fee",
+          "values": [
+            {
+              "value": "Rs 100",
+              "source": {
+                "title": "Revenue Dept FAQ: Marriage Registration",
+                "url": "https://revenue.delhi.gov.in/hi/node/7684",
+                "official": true,
+                "page_updated": "2026-11-13"
+              }
+            },
+            {
+              "value": "\"as applicable\" (no amount stated)",
+              "source": {
+                "title": "Revenue Dept: Registration Of Marriage",
+                "url": "https://revenue.delhi.gov.in/hi/node/6459",
+                "official": true,
+                "page_updated": "2026-11-13"
+              }
+            }
+          ],
+          "contact": "Confirm the current fee with the Marriage Clerk at the office you file with."
+        },
+        {
+          "field": "Processing time",
+          "values": [
+            {
+              "value": "Normally within 15 days",
+              "source": {
+                "title": "Revenue Dept FAQ: Marriage Registration",
+                "url": "https://revenue.delhi.gov.in/hi/node/7684",
+                "official": true,
+                "page_updated": "2026-11-13"
+              }
+            },
+            {
+              "value": "Within 14 days",
+              "source": {
+                "title": "Revenue Dept: Registration Of Marriage",
+                "url": "https://revenue.delhi.gov.in/hi/node/6459",
+                "official": true,
+                "page_updated": "2026-11-13"
+              }
+            }
+          ],
+          "contact": "Ask the office for its current processing time."
+        }
+      ],
+      "caveats": [
+        "Aadhaar is not compulsory if a Voter ID, Driving Licence, Passport or PAN is provided (node/6459).",
+        "Online appointments are linked from the official page to the e-District portal: https://edistrict.delhigovt.nic.in/",
+        "Forms anx16.pdf, marraff.pdf and identificationcertificate.pdf were read on 2026-11-15; none is a fillable PDF, so GBA prepares companion sheets."
+      ],
+      "sources": [
+        {
+          "title": "Revenue Dept FAQ: Marriage Registration",
+          "url": "https://revenue.delhi.gov.in/hi/node/7684",
+          "official": true,
+          "page_updated": "2026-11-13"
+        },
+        {
+          "title": "Revenue Dept: Registration Of Marriage",
+          "url": "https://revenue.delhi.gov.in/hi/node/6459",
+          "official": true,
+          "page_updated": "2026-11-13"
+        }
+      ],
+      "forms": [
+        {
+          "id": "dl.anx16",
+          "title": "Application for registration of marriage under Section 8 of the Hindu Marriages Act, 1955 (anx16.pdf)",
+          "url": "https://revenue.delhi.gov.in/sites/default/files/revenue/generic_multiple_files/faq/anx16.pdf",
+          "format": "B",
+          "fillable": false,
+          "read_on": "2026-11-15",
+          "fields": [
+            {
+              "label": "1. Name & parentage of the parties: Husband",
+              "source": "profile:groom.full_name"
+            },
+            {
+              "label": "1. Name & parentage of the parties: Father's name",
+              "source": "profile:groom.father_name"
+            },
+            {
+              "label": "1. Name & parentage of the parties: Wife",
+              "source": "profile:bride.full_name"
+            },
+            {
+              "label": "2. Age/date of birth: Father's name",
+              "source": "profile:bride.father_name",
+              "note": "The form prints a second 'Father's name' line under item 2. GBA puts the wife's father here; confirm with the office."
+            },
+            {
+              "label": "2. Age/date of birth: Husband",
+              "source": "derived:age_dob:groom"
+            },
+            {
+              "label": "2. Age/date of birth: Wife",
+              "source": "derived:age_dob:bride"
+            },
+            {
+              "label": "3. Permanent dwelling place, if any: Husband",
+              "source": "profile:groom.permanent_address",
+              "optional": true
+            },
+            {
+              "label": "3. Permanent dwelling place, if any: Wife",
+              "source": "profile:bride.permanent_address",
+              "optional": true
+            },
+            {
+              "label": "4. Present dwelling place: Husband",
+              "source": "profile:groom.present_address"
+            },
+            {
+              "label": "4. Present dwelling place: Wife",
+              "source": "profile:bride.present_address"
+            },
+            {
+              "label": "5. Relation of any parties before marriage",
+              "source": "profile:marriage.relation_before"
+            },
+            {
+              "label": "6. A Hindu Marriage was solemnised between (name of the husband)",
+              "source": "profile:groom.full_name"
+            },
+            {
+              "label": "6. and Smt. (wife)",
+              "source": "profile:bride.full_name"
+            },
+            {
+              "label": "6. on (date)",
+              "source": "profile:marriage.date"
+            },
+            {
+              "label": "6. at (place)",
+              "source": "profile:marriage.place"
+            },
+            {
+              "label": "7(iii). Name, parentage and relationship of the guardians whose consent was obtained",
+              "source": "profile:marriage.guardian_consent",
+              "optional": true,
+              "note": "Fill only if this clause of the declaration applies to you."
+            },
+            {
+              "label": "8. Marital status at the time of marriage: Husband",
+              "source": "profile:groom.marital_status"
+            },
+            {
+              "label": "8. Marital status at the time of marriage: Wife",
+              "source": "profile:bride.marital_status"
+            },
+            {
+              "label": "Station",
+              "source": "profile:application.station"
+            },
+            {
+              "label": "Dated",
+              "source": "profile:application.date"
+            },
+            {
+              "label": "Signature (Husband) and Signature (Wife)",
+              "source": "text:Sign by hand on the printed form."
+            }
+          ],
+          "instructions": [
+            "Copy each value into the matching line of the printed form.",
+            "Read the declarations in item 7 yourselves; score out whichever is not applicable, as the form's note says."
+          ]
+        },
+        {
+          "id": "dl.marraff",
+          "title": "Affidavit (marraff.pdf)",
+          "url": "https://revenue.delhi.gov.in/sites/default/files/revenue/generic_multiple_files/faq/marraff.pdf",
+          "format": "B",
+          "fillable": false,
+          "read_on": "2026-11-15",
+          "roles": [
+            {
+              "self": "groom",
+              "spouse": "bride",
+              "title": "Husband's affidavit"
+            },
+            {
+              "self": "bride",
+              "spouse": "groom",
+              "title": "Wife's affidavit"
+            }
+          ],
+          "fields": [
+            {
+              "label": "I, (name)",
+              "source": "profile:{self}.full_name"
+            },
+            {
+              "label": "S/o / D/o",
+              "source": "profile:{self}.father_name"
+            },
+            {
+              "label": "R/o",
+              "source": "profile:{self}.present_address"
+            },
+            {
+              "label": "Age",
+              "source": "derived:age:{self}"
+            },
+            {
+              "label": "1. That I got married to Mr/Ms.",
+              "source": "profile:{spouse}.full_name"
+            },
+            {
+              "label": "1. S/o / D/o. Sh",
+              "source": "profile:{spouse}.father_name"
+            },
+            {
+              "label": "1. R/o.",
+              "source": "profile:{spouse}.present_address"
+            },
+            {
+              "label": "1. on (date)",
+              "source": "profile:marriage.date"
+            },
+            {
+              "label": "1. at",
+              "source": "profile:marriage.place"
+            },
+            {
+              "label": "2. That my date of birth is",
+              "source": "profile:{self}.dob"
+            },
+            {
+              "label": "2. and at the time of marriage I was ___ years old",
+              "source": "derived:age:{self}"
+            },
+            {
+              "label": "3. That I was unmarried till the time of marriage on (date)",
+              "source": "profile:marriage.date"
+            },
+            {
+              "label": "4. That at the time of marriage I was not related to",
+              "source": "profile:{spouse}.full_name"
+            },
+            {
+              "label": "4. S/o / D/o.",
+              "source": "profile:{spouse}.father_name"
+            },
+            {
+              "label": "Verification: Verified at New Delhi on",
+              "source": "profile:application.date"
+            },
+            {
+              "label": "Deponent signature",
+              "source": "text:Sign by hand; affidavits are usually attested, so ask the office how it wants them attested."
+            }
+          ],
+          "instructions": [
+            "The printed affidavit states 'married according to Hindu rites', 'I belong to Hindu Religion' and 'I am a citizen of India'. Check these statements are true for you before signing."
+          ]
+        },
+        {
+          "id": "dl.idcert",
+          "title": "Identification Certificate by a Gazetted Officer (identificationcertificate.pdf)",
+          "url": "https://revenue.delhi.gov.in/sites/default/files/revenue/generic_multiple_files/faq/identificationcertificate.pdf",
+          "format": "B",
+          "fillable": false,
+          "read_on": "2026-11-15",
+          "fields": [
+            {
+              "label": "Photographs: Husband / Wife boxes",
+              "source": "text:Paste one photograph of each spouse in the boxes."
+            },
+            {
+              "label": "I, (officer's name)",
+              "source": "profile:officer.full_name"
+            },
+            {
+              "label": "presently residing at",
+              "source": "profile:officer.address"
+            },
+            {
+              "label": "1. I certify that I am presently working as",
+              "source": "profile:officer.designation"
+            },
+            {
+              "label": "1. in the Pay scale (scale / level)",
+              "source": "profile:officer.pay_scale"
+            },
+            {
+              "label": "2. Certified that Sh.",
+              "source": "profile:groom.full_name"
+            },
+            {
+              "label": "2. and Smt.",
+              "source": "profile:bride.full_name"
+            },
+            {
+              "label": "2. personally known to me for the last ___ years",
+              "source": "profile:officer.years_known"
+            },
+            {
+              "label": "3. Certified that their marriage was solemnized on",
+              "source": "profile:marriage.date"
+            },
+            {
+              "label": "1. in the Pay scale of Rs. (amount)",
+              "source": "profile:officer.pay_amount"
+            },
+            {
+              "label": "Full Name (In Block Letters)",
+              "source": "derived:upper:officer.full_name"
+            },
+            {
+              "label": "Tel No",
+              "source": "profile:officer.phone"
+            },
+            {
+              "label": "Identical Card/ PAN No",
+              "source": "profile:officer.id_number"
+            },
+            {
+              "label": "Issued by",
+              "source": "profile:officer.id_issued_by"
+            },
+            {
+              "label": "Signature with Date, and seal or complete office address",
+              "source": "text:The Gazetted Officer signs, dates and stamps by hand."
+            }
+          ],
+          "instructions": [
+            "This certificate is completed and signed by the Gazetted Officer, not by the couple."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dl.marriage.sma",
+      "name": "Marriage under the Special Marriage Act (notice and solemnisation)",
+      "purpose": "Solemnisation and registration of a marriage under the Special Marriage Act, which requires a 30-day public notice.",
+      "authority": "Revenue Department, Govt. of NCT of Delhi (SDM office)",
+      "event_types": [
+        "wedding"
+      ],
+      "scope": "event",
+      "outcome": "permit",
+      "trigger": {
+        "all": [
+          {
+            "fact": "event_type",
+            "eq": "wedding"
+          },
+          {
+            "fact": "marriage_act",
+            "eq": "special"
+          }
+        ]
+      },
+      "fee": {
+        "basis": "per_event",
+        "reserve": "mandatory",
+        "candidates": [
+          {
+            "amount": 15,
+            "source": {
+              "title": "Revenue Dept FAQ: Marriage Registration",
+              "url": "https://revenue.delhi.gov.in/hi/node/7684",
+              "official": true,
+              "page_updated": "2026-11-13"
+            }
+          },
+          {
+            "amount": 150,
+            "source": {
+              "title": "Revenue Dept: Registration Of Marriage",
+              "url": "https://revenue.delhi.gov.in/hi/node/6459",
+              "official": true,
+              "page_updated": "2026-11-13"
+            }
+          }
+        ],
+        "note": "The two official pages state different solemnisation fees. GBA reserves the higher one."
+      },
+      "lead_time": {
+        "days_before": 30,
+        "recommended_days_before": 45,
+        "note": "A notice of intended marriage is pasted on the SDM's notice board; objections may be filed within 30 days; the SDM solemnises the marriage after 30 days of the notice if there is no objection. One party must have stayed in Delhi for more than 30 days before giving notice. Submit the names of the 3 witnesses at least one day in advance. Official response time: 60 days."
+      },
+      "format": "B",
+      "official_url": "https://revenue.delhi.gov.in/hi/node/7684",
+      "required_fields": [
+        "Name with parentage",
+        "Condition (Unmarried / Widower or Widow / Divorcee)",
+        "Occupation",
+        "Age",
+        "Present Address",
+        "Length of residence in Delhi",
+        "Witness our hands this ___ day of ___",
+        "Signature"
+      ],
+      "attachments": [
+        "Form signed by bride and groom (anx18_2.pdf, linked from the official page)",
+        "Proof of date of birth",
+        "Proof of more than 30 days' stay in Delhi for one party (ration card or SHO report)",
+        "Affidavits",
+        "Two passport photographs of each party, attested by a Gazetted Officer",
+        "Divorce decree or death certificate of a former spouse, where applicable",
+        "On the day: both parties and 3 witnesses present"
+      ],
+      "status": "conflict",
+      "verified_on": "2026-11-15",
+      "review_after": "2027-02-13",
+      "conflicts": [
+        {
+          "field": "Solemnisation fee",
+          "values": [
+            {
+              "value": "Rs 15, deposited with the District cashier",
+              "source": {
+                "title": "Revenue Dept FAQ: Marriage Registration",
+                "url": "https://revenue.delhi.gov.in/hi/node/7684",
+                "official": true,
+                "page_updated": "2026-11-13"
+              }
+            },
+            {
+              "value": "Rs 150 for solemnisation",
+              "source": {
+                "title": "Revenue Dept: Registration Of Marriage",
+                "url": "https://revenue.delhi.gov.in/hi/node/6459",
+                "official": true,
+                "page_updated": "2026-11-13"
+              }
+            }
+          ],
+          "contact": "Confirm the current fee with the SDM office before giving notice."
+        }
+      ],
+      "caveats": [
+        "The SMA notice form (anx18_2.pdf) was read on 2026-11-15. The official page also links anx17.pdf, which is the application for registration of an already-celebrated marriage under Section 15, not the notice of intended marriage."
+      ],
+      "sources": [
+        {
+          "title": "Revenue Dept FAQ: Marriage Registration",
+          "url": "https://revenue.delhi.gov.in/hi/node/7684",
+          "official": true,
+          "page_updated": "2026-11-13"
+        },
+        {
+          "title": "Revenue Dept: Registration Of Marriage",
+          "url": "https://revenue.delhi.gov.in/hi/node/6459",
+          "official": true,
+          "page_updated": "2026-11-13"
+        }
+      ],
+      "forms": [
+        {
+          "id": "dl.anx18_2",
+          "title": "Notice of Intended Marriage, Schedule 1, Section 5 of the Special Marriage Act, 1954 (anx18_2.pdf)",
+          "url": "https://revenue.delhi.gov.in/sites/default/files/revenue/cic/anx18_2.pdf",
+          "format": "B",
+          "fillable": false,
+          "read_on": "2026-11-15",
+          "roles": [
+            {
+              "self": "groom",
+              "spouse": "bride",
+              "title": "Bridegroom row"
+            },
+            {
+              "self": "bride",
+              "spouse": "groom",
+              "title": "Bride row"
+            }
+          ],
+          "fields": [
+            {
+              "label": "Name with parentage",
+              "source": "derived:name_parentage:{self}"
+            },
+            {
+              "label": "Condition (Unmarried / Widower or Widow / Divorcee)",
+              "source": "profile:{self}.marital_status"
+            },
+            {
+              "label": "Occupation",
+              "source": "profile:{self}.occupation"
+            },
+            {
+              "label": "Age",
+              "source": "derived:age:{self}"
+            },
+            {
+              "label": "Present Address",
+              "source": "profile:{self}.present_address"
+            },
+            {
+              "label": "Permanent dwelling place, if present dwelling place is not permanent",
+              "source": "profile:{self}.permanent_address",
+              "optional": true
+            },
+            {
+              "label": "Length of residence in Delhi",
+              "source": "profile:{self}.residence_in_delhi"
+            },
+            {
+              "label": "Witness our hands this ___ day of ___",
+              "source": "profile:application.date"
+            },
+            {
+              "label": "Signature",
+              "source": "text:Sign by hand on the printed notice."
+            }
+          ],
+          "instructions": [
+            "The notice is addressed to the Marriage Officer, Delhi.",
+            "The printed date line ends in '19'; write the full current year."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dl.liquor.p10",
+      "name": "P-10 liquor permit",
+      "purpose": "Permission to serve Indian or foreign liquor at a function held at a place other than licensed premises.",
+      "authority": "Department of Excise, Entertainment & Luxury Tax, Govt. of NCT of Delhi",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "all": [
+          {
+            "fact": "serves_alcohol",
+            "eq": true
+          },
+          {
+            "fact": "ticketed",
+            "eq": false
+          }
+        ]
+      },
+      "exempt_if_venue_holds": [
+        "liquor_service"
+      ],
+      "exemption_note": "P-10 is for service at places other than licensed premises. Get written proof from the venue that it holds its own liquor licence.",
+      "avoidable_by": "not serving alcohol at this function, or choosing a venue that holds its own liquor licence",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "by_venue_type": [
+          {
+            "venue_types": [
+              "farmhouse",
+              "banquet_hall"
+            ],
+            "amount": 15000
+          }
+        ],
+        "default_amount": 7500,
+        "note": "Rs 15,000 for a motel, banquet hall or farm with no licence to serve liquor on the premises; Rs 7,500 for service at other places that are not licensed premises. Until the venue is known GBA reserves the higher fee."
+      },
+      "lead_time": {
+        "note": "The official page does not state how far in advance to apply. Apply on e-Abkari as early as possible."
+      },
+      "format": "C",
+      "official_url": "https://eabkari.delhi.gov.in/",
+      "required_fields": [],
+      "attachments": [],
+      "status": "verified",
+      "verified_on": "2026-11-15",
+      "review_after": "2027-02-13",
+      "caveats": [
+        "The area where liquor is served should be screened off from public view.",
+        "Liquor can be served only to adults above 25 years of age.",
+        "Liquor must come from authorised Delhi sources; keep the original bill issued by the Delhi retail vend.",
+        "Ticketed commercial events need P-10A instead; GBA switches to P-10A when you say the event is ticketed."
+      ],
+      "sources": [
+        {
+          "title": "Delhi Excise: P-10 and P-13",
+          "url": "https://excise.delhi.gov.in/hi/node/1065",
+          "official": true,
+          "page_updated": "2026-11-11"
+        }
+      ]
+    },
+    {
+      "id": "dl.liquor.p10a",
+      "name": "P-10A liquor permit (commercial ticketed event)",
+      "purpose": "Permission to serve liquor at a commercial event with tickets.",
+      "authority": "Department of Excise, Entertainment & Luxury Tax, Govt. of NCT of Delhi",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "all": [
+          {
+            "fact": "serves_alcohol",
+            "eq": true
+          },
+          {
+            "fact": "ticketed",
+            "eq": true
+          }
+        ]
+      },
+      "avoidable_by": "not serving alcohol, or not selling tickets",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "seasonal": [
+          {
+            "from_md": "12-24",
+            "to_md": "12-31",
+            "amount": 200000
+          }
+        ],
+        "default_amount": 100000,
+        "note": "Rs 2,00,000 from 24 to 31 December; Rs 1,00,000 for the rest of the year."
+      },
+      "lead_time": {
+        "note": "The official page does not state a lead time."
+      },
+      "format": "C",
+      "official_url": "https://excise.delhi.gov.in/hi/node/1065",
+      "status": "verified",
+      "verified_on": "2026-11-15",
+      "review_after": "2027-02-13",
+      "caveats": [
+        "The official page lists the fee; it does not describe the application route for P-10A, so check with the Excise Department."
+      ],
+      "sources": [
+        {
+          "title": "Delhi Excise: P-10 and P-13",
+          "url": "https://excise.delhi.gov.in/hi/node/1065",
+          "official": true,
+          "page_updated": "2026-11-11"
+        }
+      ]
+    },
+    {
+      "id": "dl.fire.pandal",
+      "name": "Pandal / temporary structure fire safety",
+      "purpose": "Fire safety norms for pandals, tents and other temporary structures.",
+      "authority": "Delhi Fire Service",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "checklist",
+      "trigger": {
+        "fact": "temporary_structure",
+        "eq": true
+      },
+      "avoidable_by": "not erecting a pandal, tent or other temporary structure",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "optional",
+        "amount": 3000,
+        "note": "Optional standby fire tender: \"Rs. 3000/ per day or part there of\", which the page says \"Rs. 200/ enhances\" every 1 April. The page does not say which year the Rs 3,000 applies to, so confirm the current charge with DFS."
+      },
+      "lead_time": {
+        "note": "The official page does not state a lead time or a permit requirement for pandals."
+      },
+      "format": "checklist",
+      "official_url": "https://dfs.delhi.gov.in/dfs/temporary-structures",
+      "status": "verified",
+      "verified_on": "2026-11-15",
+      "review_after": "2027-02-13",
+      "caveats": [
+        "The official page does not say that a pandal needs an NOC; it lists safety norms.",
+        "Pandal ceiling height should not be less than 3 metres.",
+        "Keep margins of at least 4.5 metres on all sides.",
+        "Keep a minimum distance of 15 metres from railway lines, electric sub-stations, furnaces and other hazardous places.",
+        "Exits at least 2.5 metres wide.",
+        "No synthetic materials or synthetic ropes; no structure under a live electrical line.",
+        "Stand-by emergency lighting and first-aid fire extinguishers or water buckets.",
+        "No open-flame fireworks near the pandal; segregate the kitchen with non-combustible (G.I. sheet) walls.",
+        "If booking an auditorium or stadium, check that it holds a valid fire NOC."
+      ],
+      "sources": [
+        {
+          "title": "Delhi Fire Service: Temporary Structures",
+          "url": "https://dfs.delhi.gov.in/dfs/temporary-structures",
+          "official": true,
+          "page_updated": "2026-11-13"
+        }
+      ]
+    },
+    {
+      "id": "dl.sound.loudspeaker",
+      "name": "Loudspeaker / amplified sound permission",
+      "purpose": "Permission to use loudspeakers or public address systems; enforces the night-time noise curfew.",
+      "authority": "Delhi Police, local police station (unverified)",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "fact": "music",
+        "not_empty": true
+      },
+      "avoidable_by": "not using amplified sound",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "amount": 500,
+        "estimate": true,
+        "source": {
+          "title": "ShadiVivah blog: Wedding sound system and DJ permission rules in India (cites ₹50–₹500 application fees)",
+          "url": "https://shadivivah.co.in/blog/wedding-sound-system-and-dj-permission-rules-in-india",
+          "official": false
+        },
+        "note": "No official fee was found. A non-official wedding guide says loudspeaker permission carries a nominal application fee of ₹50 to ₹500 depending on the state; GBA reserves ₹500 as a planning estimate."
+      },
+      "lead_time": {
+        "note": "No official lead time found."
+      },
+      "format": "unknown",
+      "official_url": null,
+      "status": "unverified",
+      "caveats": [
+        "Under the Noise Pollution (Regulation and Control) Rules, 2000, loudspeakers and public address systems may not be used between 10 pm and 6 am except in closed premises. This comes from secondary sources; the official rule text has not been read.",
+        "News reports describe an April 2025 Delhi Police standing order requiring prior written permission from the local police, and barring tent and generator suppliers from providing equipment without it. Not confirmed on an official page."
+      ],
+      "sources": [
+        {
+          "title": "India TV News, 17 Apr 2025: Delhi Police tightens loudspeaker rules",
+          "url": "https://www.indiatvnews.com/delhi/delhi-police-tightens-loudspeaker-rules-prior-permission-mandatory-fines-up-to-rs-1-lakh-for-violations-check-full-details-2025-04-17-985918",
+          "official": false
+        }
+      ]
+    },
+    {
+      "id": "dl.traffic.procession",
+      "name": "Traffic police permission for a procession on public roads",
+      "purpose": "Permission for a baraat or other procession that uses public roads or affects traffic.",
+      "authority": "Delhi Traffic Police, concerned DCP/Traffic (Range) office",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "fact": "public_road_procession",
+        "eq": true
+      },
+      "avoidable_by": "keeping the procession off public roads",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "none",
+        "amount": 0,
+        "source": {
+          "title": "Delhi Traffic Police: Traffic No Objection Certificate (NOC), as indexed by search (page now returns 404)",
+          "url": "https://traffic.delhipolice.gov.in/traffic-no-objection-certificate-noc",
+          "official": false
+        },
+        "note": "The Delhi Traffic Police NOC page, as indexed by search, lists processions among events needing a Traffic NOC from the concerned DCP/Traffic (Range) office and states no charge. The page now returns 404, so GBA shows ₹0 but cannot confirm it."
+      },
+      "lead_time": {
+        "note": "No official lead time found."
+      },
+      "format": "unknown",
+      "official_url": "https://traffic.delhipolice.gov.in/",
+      "status": "unverified",
+      "caveats": [
+        "Search results show the Delhi Traffic Police NOC page naming DCP/Traffic (Range) offices for processions; the page returned 404 when opened on 2026-11-16.",
+        "An older Delhi Police notice says processions need written permission from the District DCP."
+      ],
+      "sources": []
+    },
+    {
+      "id": "dl.public_amusement",
+      "name": "Public amusement / performance licence for a ticketed event",
+      "purpose": "Licence for public amusement performances, such as ticketed shows open to the public.",
+      "authority": "Delhi Police Licensing Unit / MCD (unverified)",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "fact": "ticketed",
+        "eq": true
+      },
+      "avoidable_by": "keeping the event private and unticketed",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "amount": 10000,
+        "estimate": true,
+        "source": {
+          "title": "Deccan Herald, 2024: Delhi LG launches public amusement portal (reports MCD fees of ₹15,000 registration and ₹10,000 annual for recreational licences)",
+          "url": "https://www.deccanherald.com/india/delhi/delhi-lg-launches-public-amusement-portal-to-streamline-licensing-processes-3097369",
+          "official": false
+        },
+        "note": "No per-event fee was found. A 2024 news report gives MCD's recreational licence as ₹15,000 registration plus ₹10,000 a year (for venues). GBA reserves ₹10,000 as a planning estimate for a one-off ticketed event."
+      },
+      "lead_time": {
+        "note": "No official lead time found."
+      },
+      "format": "unknown",
+      "official_url": null,
+      "status": "unverified",
+      "caveats": [
+        "Secondary sources describe the Regulations for Licensing Places of Public Amusement and Public Amusement Performances (other than cinema), 2023, with Form-A filed on the Delhi Police Licensing Division's online portal.",
+        "A 2025 news report says Delhi withdrew police licensing for several trades, and a unified Public Amusement Portal (Delhi Police, MCD and NIC) was launched in 2024. Which body licenses a given event now was not confirmed."
+      ],
+      "sources": [
+        {
+          "title": "Legitquest: Regulation for Licensing Places of Public Amusement and Public Amusement Performances (other than Cinema), 2023",
+          "url": "https://www.legitquest.com/act/regulation-for-licensing-places-of-public-amusement-and-public-amusement-performances-other-than-cinema-2023/E403",
+          "official": false
+        },
+        {
+          "title": "Business Standard, 2025: Delhi govt ends police permission for hotels, pools, entertainment trades",
+          "url": "https://www.business-standard.com/amp/india-news/delhi-police-licensing-withdrawn-hotels-pools-businesses-125071101378_1.html",
+          "official": false
+        }
+      ]
+    }
+  ]
+}

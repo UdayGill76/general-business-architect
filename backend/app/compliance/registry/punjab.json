@@ -1,0 +1,231 @@
+{
+  "code": "IN-PB",
+  "name": "Punjab",
+  "note": "Punjab entries are unverified, and noise and DJ orders are issued district by district and are often time-limited. Confirm with your SDM or District Magistrate's office.",
+  "cities": [
+    "Patiala",
+    "Ludhiana",
+    "Amritsar",
+    "Jalandhar",
+    "Mohali",
+    "Bathinda"
+  ],
+  "entries": [
+    {
+      "id": "pb.marriage.registration",
+      "name": "Marriage registration (Punjab Compulsory Registration of Marriages Act, 2012)",
+      "purpose": "Compulsory registration of marriages in Punjab.",
+      "authority": "Registrar of Marriages, Punjab (unverified)",
+      "event_types": [
+        "wedding"
+      ],
+      "scope": "event",
+      "outcome": "permit",
+      "trigger": {
+        "all": [
+          {
+            "fact": "event_type",
+            "eq": "wedding"
+          },
+          {
+            "fact": "marriage_act",
+            "in": [
+              "hindu",
+              "anand",
+              "other"
+            ]
+          }
+        ]
+      },
+      "fee": {
+        "basis": "per_event",
+        "reserve": "mandatory",
+        "amount": 840,
+        "source": {
+          "title": "Legalseva: Registration of a marriage in Mohali (June 2024)",
+          "url": "https://legalseva.net/registration-of-a-marriage-in-mohali-sas-nagar/",
+          "official": false
+        },
+        "note": "A Mohali guide (June 2024) gives ₹140 process fee plus ₹700 application charge within 3 months of the marriage, ₹1,500 late fee after 3 months and a further ₹2,000 after a year. Other guides quote lower amounts. GBA reserves ₹840 for on-time registration."
+      },
+      "lead_time": {
+        "after_event": true,
+        "note": "A secondary reading of the Act says a late memorandum (after three months, within six) carries a fee; confirm the deadline with the Registrar."
+      },
+      "format": "unknown",
+      "official_url": "https://www.indiacode.nic.in/bitstream/123456789/22107/1/n_the_punjab_compulsory_registration_of_marriages_act_2012.pdf",
+      "status": "unverified",
+      "caveats": [
+        "The india.gov.in page that used to host the Punjab application form now returns 'page not found'."
+      ],
+      "sources": [
+        {
+          "title": "India Code: The Punjab Compulsory Registration of Marriages Act, 2012",
+          "url": "https://www.indiacode.nic.in/bitstream/123456789/22107/1/n_the_punjab_compulsory_registration_of_marriages_act_2012.pdf",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "pb.liquor.l50a",
+      "name": "L-50A permit for serving liquor at a function",
+      "purpose": "Permit to serve liquor at a function held at a private place.",
+      "authority": "Excise & Taxation Department, Punjab (unverified)",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "fact": "serves_alcohol",
+        "eq": true
+      },
+      "exempt_if_venue_holds": [
+        "liquor_service"
+      ],
+      "exemption_note": "Marriage palaces and hotels may hold their own licence. Get written proof from the venue.",
+      "avoidable_by": "not serving alcohol, or choosing a licensed venue",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "amount": null,
+        "source": {
+          "title": "Punjab Liquor Licence (Second Amendment) Rules, 2022 (LegitQuest copy of the notified schedule)",
+          "url": "https://www.legitquest.com/act/punjab-liquor-license-second-amendment-rules-2022/C2A5",
+          "official": false
+        },
+        "note": "L-50A per day per function: Rs 2,000 at a private place; at a commercial venue Rs 5,000 for functions charged up to Rs 1 lakh, Rs 7,500 up to Rs 2 lakh and Rs 10,000 above (2019 and 2022 amendments, read from legal-database copies, not the official gazette). GBA reserves the middle commercial tier for hotels, banquet halls and farmhouses.",
+        "default_amount": 2000,
+        "by_venue_type": [
+          {
+            "venue_types": [
+              "hotel",
+              "banquet_hall",
+              "farmhouse"
+            ],
+            "amount": 7500
+          }
+        ],
+        "estimate": false
+      },
+      "lead_time": {
+        "note": "No lead time found."
+      },
+      "format": "unknown",
+      "official_url": "https://excise.punjab.gov.in/",
+      "status": "unverified",
+      "caveats": [
+        "The Punjab Excise portal's fee page showed no rates when read on 2026-11-15."
+      ],
+      "sources": [
+        {
+          "title": "Punjab Excise portal",
+          "url": "https://excise.punjab.gov.in/",
+          "official": true
+        },
+        {
+          "title": "Punjab Liquor Permit and Pass (First Amendment) Rules, 2019 (LegitQuest)",
+          "url": "https://www.legitquest.com/act/punjab-liquor-permit-and-pass-first-amendment-rules-2019/7D66",
+          "official": false
+        }
+      ]
+    },
+    {
+      "id": "pb.sound.dj",
+      "name": "Loudspeaker / DJ permission",
+      "purpose": "Written permission to use loudspeakers or DJ systems.",
+      "authority": "District Magistrate or an officer authorised by them, usually the SDM (unverified)",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "fact": "music",
+        "not_empty": true
+      },
+      "avoidable_by": "not using amplified sound",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "amount": 500,
+        "estimate": true,
+        "source": {
+          "title": "ShadiVivah blog: Wedding sound system and DJ permission rules in India (cites ₹50–₹500 application fees)",
+          "url": "https://shadivivah.co.in/blog/wedding-sound-system-and-dj-permission-rules-in-india",
+          "official": false
+        },
+        "note": "No official fee was found. A non-official wedding guide says loudspeaker permission carries a nominal application fee of ₹50 to ₹500 depending on the state; GBA reserves ₹500 as a planning estimate."
+      },
+      "lead_time": {
+        "note": "No official lead time found."
+      },
+      "format": "unknown",
+      "status": "unverified",
+      "caveats": [
+        "Secondary sources describe the Punjab Instruments (Control of Noises) Act, 1956: no loudspeakers from 10 pm to 6 am without written permission from the District Magistrate or an authorised officer.",
+        "District orders vary and expire: a Patiala ADM order banned loudspeakers and DJs at night until 5 August 2025, for example."
+      ],
+      "sources": [
+        {
+          "title": "Babushahi: Patiala bans loudspeakers, DJs, firecrackers to curb noise pollution till August 5",
+          "url": "https://www.babushahi.com/full-news.php?id=205475",
+          "official": false
+        }
+      ]
+    },
+    {
+      "id": "pb.fire.event",
+      "name": "Fire safety NOC for a pandal or event structure",
+      "purpose": "Fire safety clearance for temporary structures.",
+      "authority": "Punjab Fire & Emergency Services (unverified)",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "fact": "temporary_structure",
+        "eq": true
+      },
+      "avoidable_by": "not erecting a pandal or tent",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "amount": 5000,
+        "estimate": true,
+        "source": {
+          "title": "IncorpX: Fire safety licence in Punjab (quotes ₹4,999 to arrange a temporary event NOC)",
+          "url": "https://www.incorpx.io/fire-safety-license-in-punjab",
+          "official": false
+        },
+        "note": "The Punjab Fire and Emergency Service Act, 2024 leaves pandal fire-certificate fees to rules that were not found. A compliance vendor quotes ₹4,999 to arrange a temporary event NOC; GBA reserves ₹5,000 as a planning estimate."
+      },
+      "lead_time": {
+        "note": "A news report says Amritsar's single window asked event organisers to apply 7 days ahead; not confirmed elsewhere."
+      },
+      "format": "unknown",
+      "official_url": "https://firenoc.lgpunjab.gov.in/",
+      "status": "unverified",
+      "caveats": [
+        "The Punjab Fire and Emergency Service Act, 2024 defines 'pandal' and its 'erector'. The fire NOC portal could not be reached during verification."
+      ],
+      "sources": [
+        {
+          "title": "India Code: The Punjab Fire and Emergency Service Act, 2024",
+          "url": "https://www.indiacode.nic.in/bitstream/123456789/22364/1/the_punjab_fire_and_emergency_service_act%2c_2024.pdf",
+          "official": true
+        }
+      ]
+    }
+  ]
+}

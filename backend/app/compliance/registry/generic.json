@@ -1,0 +1,282 @@
+{
+  "code": "IN-ANY",
+  "name": "Any state without a GBA registry (generic)",
+  "note": "GBA has not researched this state's rules. These are the permissions most states require for these situations, written generically: the authority, form and fee differ by state and district. Every fee here is a GBA planning estimate taken from the matching rules GBA does have for Delhi, Chandigarh and Punjab. Ask the local police station, the District Magistrate's office and the municipal body before booking.",
+  "cities": [],
+  "entries": [
+    {
+      "id": "gen.sound.loudspeaker",
+      "name": "Loudspeaker / DJ permission (generic)",
+      "purpose": "Written permission to use loudspeakers, a DJ or amplified music. The Noise Pollution (Regulation and Control) Rules, 2000 bar loudspeakers from 10 pm to 6 am except in closed premises, and need written permission from the designated authority otherwise.",
+      "authority": "The authority each state designates under the Noise Pollution Rules, usually the District Magistrate, Police Commissioner or local police station (not verified for this state)",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "fact": "music",
+        "not_empty": true
+      },
+      "avoidable_by": "not using amplified sound, or keeping it inside closed premises",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "amount": 500,
+        "estimate": true,
+        "note": "GBA planning estimate: Delhi, Chandigarh and Punjab entries all reserve Rs 500, from a non-official guide citing Rs 50-500 application fees.",
+        "source": {
+          "title": "ShadiVivah blog: Wedding sound system and DJ permission rules in India (cites ₹50–₹500 application fees)",
+          "url": "https://shadivivah.co.in/blog/wedding-sound-system-and-dj-permission-rules-in-india",
+          "official": false
+        }
+      },
+      "lead_time": {
+        "note": "Apply well before the event; no generic lead time is published."
+      },
+      "format": "unknown",
+      "status": "unverified",
+      "caveats": [
+        "The 10 pm to 6 am rule is national; who issues permission, and any fee, is set by each state."
+      ],
+      "sources": [
+        {
+          "title": "Noise Pollution (Regulation and Control) Rules, 2000 (CPCB)",
+          "url": "https://cpcb.nic.in/displaypdf.php?id=Tm9pc2UtUG9sbHV0aW9uLVJ1bGVzLTIwMDAucGRm",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "gen.liquor.occasional",
+      "name": "Occasional liquor licence for a function (generic)",
+      "purpose": "A one-day permit to serve liquor at a private function, issued by the state excise department.",
+      "authority": "State Excise Department (not verified for this state)",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "all": [
+          {
+            "fact": "serves_alcohol",
+            "eq": true
+          },
+          {
+            "fact": "state",
+            "not_in": [
+              "Bihar",
+              "Gujarat",
+              "Mizoram",
+              "Nagaland"
+            ]
+          }
+        ]
+      },
+      "avoidable_by": "not serving alcohol, or holding it at a venue whose own bar licence covers the function",
+      "exempt_if_venue_holds": [
+        "liquor_service"
+      ],
+      "exemption_note": "A venue with its own bar licence usually covers service at the function.",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "amount": 7500,
+        "estimate": true,
+        "note": "GBA planning estimate: the median of the one-day function permit fees in GBA's registry (Punjab L-50A Rs 2,000; Chandigarh L-42 Rs 5,000-10,000; Delhi P-10 Rs 7,500-15,000).",
+        "source": {
+          "title": "Delhi Excise: P-10 and P-13",
+          "url": "https://excise.delhi.gov.in/hi/node/1065",
+          "official": true
+        }
+      },
+      "lead_time": {
+        "note": "Excise permits usually need several days; check the state's excise portal."
+      },
+      "format": "unknown",
+      "status": "unverified",
+      "caveats": [],
+      "sources": []
+    },
+    {
+      "id": "gen.liquor.prohibited",
+      "name": "Liquor is prohibited in this state",
+      "purpose": "Bihar, Gujarat, Mizoram and Nagaland prohibit liquor, so there is no permit for serving it at a private function (Gujarat issues only individual health permits; Mizoram allows some local wines under its 2025 amendment).",
+      "authority": "State Excise / Prohibition Department",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "advisory",
+      "trigger": {
+        "all": [
+          {
+            "fact": "serves_alcohol",
+            "eq": true
+          },
+          {
+            "fact": "state",
+            "in": [
+              "Bihar",
+              "Gujarat",
+              "Mizoram",
+              "Nagaland"
+            ]
+          }
+        ]
+      },
+      "avoidable_by": "not serving alcohol",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "none",
+        "no_cost": true,
+        "note": "No permit exists to buy, so nothing is reserved."
+      },
+      "lead_time": {
+        "note": "Not applicable."
+      },
+      "format": "unknown",
+      "status": "unverified",
+      "caveats": [
+        "Lakshadweep was historically dry but changed its rules in 2026; GBA could not confirm the current position."
+      ],
+      "sources": [
+        {
+          "title": "Alcohol laws of India (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Alcohol_laws_of_India",
+          "official": false
+        },
+        {
+          "title": "Vajiram & Ravi: Dry States in India 2026",
+          "url": "https://vajiramandravi.com/current-affairs/?p=132850",
+          "official": false
+        }
+      ]
+    },
+    {
+      "id": "gen.procession.public_road",
+      "name": "Police permission for a procession on public roads (generic)",
+      "purpose": "Permission for a baraat, procession or rally that uses public roads.",
+      "authority": "The local police station or traffic police (not verified for this state)",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "fact": "public_road_procession",
+        "eq": true
+      },
+      "avoidable_by": "keeping the procession inside the venue",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "none",
+        "amount": 0,
+        "estimate": true,
+        "note": "No fee is reserved: neither Delhi's nor Chandigarh's procession permission in GBA's registry has a published fee.",
+        "source": {
+          "title": "Delhi Traffic Police: Traffic No Objection Certificate (NOC), as indexed by search (page now returns 404)",
+          "url": "https://traffic.delhipolice.gov.in/traffic-no-objection-certificate-noc",
+          "official": false
+        }
+      },
+      "lead_time": {
+        "note": "Apply at the local police station well ahead of the date."
+      },
+      "format": "unknown",
+      "status": "unverified",
+      "caveats": [],
+      "sources": []
+    },
+    {
+      "id": "gen.fire.pandal",
+      "name": "Fire safety clearance for a pandal or temporary structure (generic)",
+      "purpose": "Fire safety clearance for a tent, pandal or shamiana put up for the event.",
+      "authority": "The state Fire and Emergency Services, or the municipal fire officer (not verified for this state)",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "fact": "temporary_structure",
+        "eq": true
+      },
+      "avoidable_by": "using a permanent venue instead of a pandal",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "amount": 4000,
+        "estimate": true,
+        "note": "GBA planning estimate between the Delhi pandal fee (Rs 3,000) and the Punjab estimate (Rs 5,000) in GBA's registry.",
+        "source": {
+          "title": "Delhi Fire Service: Temporary Structures",
+          "url": "https://dfs.delhi.gov.in/dfs/temporary-structures",
+          "official": true
+        }
+      },
+      "lead_time": {
+        "note": "No generic lead time is published."
+      },
+      "format": "unknown",
+      "status": "unverified",
+      "caveats": [],
+      "sources": []
+    },
+    {
+      "id": "gen.public_amusement",
+      "name": "Performance / entertainment licence for a ticketed event (generic)",
+      "purpose": "A licence for a public performance or entertainment event that sells tickets.",
+      "authority": "The District Magistrate or Police Commissioner's licensing branch (not verified for this state)",
+      "event_types": [
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "fact": "ticketed",
+        "eq": true
+      },
+      "avoidable_by": "keeping the event invitation-only and free",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "amount": 10000,
+        "estimate": true,
+        "note": "GBA planning estimate matching the Delhi public amusement entry in GBA's registry.",
+        "source": {
+          "title": "Deccan Herald, 2024: Delhi LG launches public amusement portal (reports MCD fees of ₹15,000 registration and ₹10,000 annual for recreational licences)",
+          "url": "https://www.deccanherald.com/india/delhi/delhi-lg-launches-public-amusement-portal-to-streamline-licensing-processes-3097369",
+          "official": false
+        }
+      },
+      "lead_time": {
+        "note": "No generic lead time is published."
+      },
+      "format": "unknown",
+      "status": "unverified",
+      "caveats": [
+        "Entertainment tax and licensing differ widely between states."
+      ],
+      "sources": []
+    }
+  ]
+}

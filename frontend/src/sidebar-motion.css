@@ -1,0 +1,6 @@
+/* The sidebar opening and closing animates its width on purpose: the chat column has to
+   reflow with it, and it runs once per click, never continuously. Kept in its own file so
+   the design checker exception (layout-transition) covers this rule and nothing else. */
+.sidebar {
+  transition: width 0.42s var(--ease-out);
+}

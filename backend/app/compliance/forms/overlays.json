@@ -1,0 +1,912 @@
+{
+  "dl.anx16": {
+    "sha256": "d9c38068189f9905a8449578e8bb45bb454e7879670d31ba6a02efe3e60de168",
+    "mapped_on": "2026-11-16",
+    "pages": [
+      [
+        595,
+        842
+      ],
+      [
+        595,
+        842
+      ]
+    ],
+    "per_role": false,
+    "fields": [
+      {
+        "source": "profile:groom.full_name",
+        "page": 0,
+        "boxes": [
+          [
+            406,
+            526,
+            176.8
+          ]
+        ]
+      },
+      {
+        "source": "profile:groom.father_name",
+        "page": 0,
+        "boxes": [
+          [
+            445,
+            526,
+            198.4
+          ]
+        ]
+      },
+      {
+        "source": "profile:bride.full_name",
+        "page": 0,
+        "boxes": [
+          [
+            376,
+            526,
+            220.0
+          ]
+        ]
+      },
+      {
+        "source": "profile:bride.father_name",
+        "page": 0,
+        "boxes": [
+          [
+            445,
+            526,
+            246.4
+          ]
+        ]
+      },
+      {
+        "source": "derived:age_dob:groom",
+        "page": 0,
+        "boxes": [
+          [
+            406,
+            526,
+            268.0
+          ]
+        ]
+      },
+      {
+        "source": "derived:age_dob:bride",
+        "page": 0,
+        "boxes": [
+          [
+            376,
+            526,
+            289.6
+          ]
+        ]
+      },
+      {
+        "source": "profile:groom.permanent_address",
+        "page": 0,
+        "boxes": [
+          [
+            406,
+            526,
+            316.0
+          ],
+          [
+            406,
+            526,
+            327.0
+          ]
+        ]
+      },
+      {
+        "source": "profile:bride.permanent_address",
+        "page": 0,
+        "boxes": [
+          [
+            376,
+            526,
+            337.6
+          ],
+          [
+            376,
+            526,
+            348.6
+          ]
+        ]
+      },
+      {
+        "source": "profile:groom.present_address",
+        "page": 0,
+        "boxes": [
+          [
+            406,
+            526,
+            364.0
+          ],
+          [
+            406,
+            526,
+            375.0
+          ]
+        ]
+      },
+      {
+        "source": "profile:bride.present_address",
+        "page": 0,
+        "boxes": [
+          [
+            376,
+            526,
+            385.6
+          ],
+          [
+            376,
+            526,
+            396.6
+          ]
+        ]
+      },
+      {
+        "source": "profile:marriage.relation_before",
+        "page": 0,
+        "boxes": [
+          [
+            211,
+            508,
+            436.0
+          ]
+        ]
+      },
+      {
+        "source": "profile:groom.full_name",
+        "page": 0,
+        "boxes": [
+          [
+            330,
+            440,
+            457.6
+          ]
+        ]
+      },
+      {
+        "source": "profile:bride.full_name",
+        "page": 0,
+        "boxes": [
+          [
+            491,
+            560,
+            457.6
+          ]
+        ]
+      },
+      {
+        "source": "profile:marriage.date",
+        "page": 0,
+        "boxes": [
+          [
+            157,
+            290,
+            492.8
+          ]
+        ]
+      },
+      {
+        "source": "profile:marriage.place",
+        "page": 0,
+        "boxes": [
+          [
+            306,
+            496,
+            492.8
+          ]
+        ]
+      },
+      {
+        "source": "profile:marriage.guardian_consent",
+        "page": 0,
+        "boxes": [
+          [
+            126,
+            394,
+            723.2
+          ]
+        ]
+      },
+      {
+        "source": "profile:groom.marital_status",
+        "page": 1,
+        "boxes": [
+          [
+            413,
+            494,
+            146.2
+          ]
+        ]
+      },
+      {
+        "source": "profile:bride.marital_status",
+        "page": 1,
+        "boxes": [
+          [
+            392,
+            494,
+            167.0
+          ]
+        ]
+      },
+      {
+        "source": "profile:application.station",
+        "page": 1,
+        "boxes": [
+          [
+            94,
+            175,
+            335.8
+          ]
+        ]
+      },
+      {
+        "source": "profile:application.date",
+        "page": 1,
+        "boxes": [
+          [
+            88,
+            175,
+            357.4
+          ]
+        ]
+      }
+    ],
+    "raise": 2.5
+  },
+  "dl.marraff": {
+    "sha256": "da9c0b64d65036c12a8d2ee23c2a5e94c3f961ca55f919b9db9bf92ba1e902d3",
+    "mapped_on": "2026-11-16",
+    "pages": [
+      [
+        612,
+        792
+      ]
+    ],
+    "per_role": true,
+    "fields": [
+      {
+        "source": "profile:{self}.full_name",
+        "page": 0,
+        "boxes": [
+          [
+            104,
+            290,
+            126.3
+          ]
+        ]
+      },
+      {
+        "source": "profile:{self}.father_name",
+        "page": 0,
+        "boxes": [
+          [
+            350,
+            522,
+            126.3
+          ]
+        ]
+      },
+      {
+        "source": "profile:{self}.present_address",
+        "page": 0,
+        "boxes": [
+          [
+            113,
+            517,
+            147.3
+          ]
+        ]
+      },
+      {
+        "source": "derived:age:{self}",
+        "page": 0,
+        "boxes": [
+          [
+            115,
+            160,
+            167.6
+          ]
+        ]
+      },
+      {
+        "source": "profile:{spouse}.full_name",
+        "page": 0,
+        "boxes": [
+          [
+            270,
+            519,
+            209.6
+          ]
+        ]
+      },
+      {
+        "source": "profile:{spouse}.father_name",
+        "page": 0,
+        "boxes": [
+          [
+            196,
+            517,
+            229.8
+          ]
+        ]
+      },
+      {
+        "source": "profile:{spouse}.present_address",
+        "page": 0,
+        "boxes": [
+          [
+            145,
+            517,
+            250.8
+          ]
+        ]
+      },
+      {
+        "source": "profile:marriage.date",
+        "page": 0,
+        "boxes": [
+          [
+            143,
+            254,
+            271.1
+          ]
+        ]
+      },
+      {
+        "source": "profile:marriage.place",
+        "page": 0,
+        "boxes": [
+          [
+            300,
+            519,
+            271.1
+          ]
+        ]
+      },
+      {
+        "source": "profile:{self}.dob",
+        "page": 0,
+        "boxes": [
+          [
+            244,
+            361,
+            313.1
+          ]
+        ]
+      },
+      {
+        "source": "derived:age:{self}",
+        "page": 0,
+        "boxes": [
+          [
+            128,
+            185,
+            333.3
+          ]
+        ]
+      },
+      {
+        "source": "profile:marriage.date",
+        "page": 0,
+        "boxes": [
+          [
+            375,
+            439,
+            354.3
+          ]
+        ]
+      },
+      {
+        "source": "profile:{spouse}.full_name",
+        "page": 0,
+        "boxes": [
+          [
+            370,
+            521,
+            395.6
+          ]
+        ]
+      },
+      {
+        "source": "profile:{spouse}.father_name",
+        "page": 0,
+        "boxes": [
+          [
+            188,
+            360,
+            416.6
+          ]
+        ]
+      },
+      {
+        "source": "profile:application.date",
+        "page": 0,
+        "boxes": [
+          [
+            258,
+            357,
+            623.6
+          ]
+        ]
+      }
+    ]
+  },
+  "dl.idcert": {
+    "sha256": "f0dc432086338c4c23fd9a318c7a1432d25e436a1e93792df47c4cd3eb47c123",
+    "mapped_on": "2026-11-16",
+    "pages": [
+      [
+        612,
+        792
+      ]
+    ],
+    "per_role": false,
+    "fields": [
+      {
+        "source": "profile:officer.full_name",
+        "page": 0,
+        "boxes": [
+          [
+            128,
+            402,
+            225.6
+          ]
+        ]
+      },
+      {
+        "source": "profile:officer.address",
+        "page": 0,
+        "boxes": [
+          [
+            112,
+            488,
+            251.6
+          ],
+          [
+            112,
+            330,
+            277.5
+          ]
+        ]
+      },
+      {
+        "source": "profile:officer.designation",
+        "page": 0,
+        "boxes": [
+          [
+            328,
+            501,
+            329.4
+          ],
+          [
+            146,
+            426,
+            355.4
+          ]
+        ]
+      },
+      {
+        "source": "profile:officer.pay_scale",
+        "page": 0,
+        "boxes": [
+          [
+            146,
+            246,
+            381.4
+          ]
+        ]
+      },
+      {
+        "source": "profile:officer.pay_amount",
+        "page": 0,
+        "boxes": [
+          [
+            278,
+            453,
+            381.4
+          ]
+        ]
+      },
+      {
+        "source": "profile:groom.full_name",
+        "page": 0,
+        "boxes": [
+          [
+            227,
+            478,
+            407.4
+          ]
+        ]
+      },
+      {
+        "source": "profile:bride.full_name",
+        "page": 0,
+        "boxes": [
+          [
+            170,
+            467,
+            433.3
+          ]
+        ]
+      },
+      {
+        "source": "profile:officer.years_known",
+        "page": 0,
+        "boxes": [
+          [
+            197,
+            314,
+            485.3
+          ]
+        ]
+      },
+      {
+        "source": "profile:marriage.date",
+        "page": 0,
+        "boxes": [
+          [
+            364,
+            475,
+            511.2
+          ]
+        ]
+      },
+      {
+        "source": "derived:upper:officer.full_name",
+        "page": 0,
+        "boxes": [
+          [
+            348,
+            520,
+            639.0
+          ]
+        ]
+      },
+      {
+        "source": "profile:officer.phone",
+        "page": 0,
+        "boxes": [
+          [
+            356,
+            495,
+            699.5
+          ]
+        ]
+      },
+      {
+        "source": "profile:officer.id_number",
+        "page": 0,
+        "boxes": [
+          [
+            425,
+            497,
+            725.4
+          ]
+        ]
+      },
+      {
+        "source": "profile:officer.id_issued_by",
+        "page": 0,
+        "boxes": [
+          [
+            361,
+            501,
+            751.4
+          ]
+        ]
+      }
+    ]
+  },
+  "dl.anx18_2": {
+    "sha256": "ccdf8c9e9604d261f0a589fa4fc54b0cf57f8b158894256c386d44907444cab6",
+    "mapped_on": "2026-11-16",
+    "pages": [
+      [
+        595,
+        842
+      ]
+    ],
+    "per_role": false,
+    "rotate": "up",
+    "fields": [
+      {
+        "source": "derived:name_parentage:groom",
+        "page": 0,
+        "boxes": [
+          [
+            296,
+            762,
+            657
+          ],
+          [
+            310,
+            762,
+            657
+          ],
+          [
+            324,
+            762,
+            657
+          ]
+        ]
+      },
+      {
+        "source": "profile:groom.occupation",
+        "page": 0,
+        "boxes": [
+          [
+            296,
+            557,
+            463
+          ],
+          [
+            310,
+            557,
+            463
+          ]
+        ]
+      },
+      {
+        "source": "derived:age:groom",
+        "page": 0,
+        "boxes": [
+          [
+            296,
+            456,
+            416
+          ]
+        ]
+      },
+      {
+        "source": "profile:groom.present_address",
+        "page": 0,
+        "boxes": [
+          [
+            296,
+            409,
+            316
+          ],
+          [
+            310,
+            409,
+            316
+          ],
+          [
+            324,
+            409,
+            316
+          ]
+        ]
+      },
+      {
+        "source": "profile:groom.permanent_address",
+        "page": 0,
+        "boxes": [
+          [
+            296,
+            310,
+            178
+          ],
+          [
+            310,
+            310,
+            178
+          ],
+          [
+            324,
+            310,
+            178
+          ]
+        ]
+      },
+      {
+        "source": "profile:groom.residence_in_delhi",
+        "page": 0,
+        "boxes": [
+          [
+            296,
+            169,
+            62
+          ],
+          [
+            310,
+            169,
+            62
+          ]
+        ]
+      },
+      {
+        "source": "derived:name_parentage:bride",
+        "page": 0,
+        "boxes": [
+          [
+            372,
+            762,
+            657
+          ],
+          [
+            386,
+            762,
+            657
+          ],
+          [
+            400,
+            762,
+            657
+          ]
+        ]
+      },
+      {
+        "source": "profile:bride.occupation",
+        "page": 0,
+        "boxes": [
+          [
+            372,
+            557,
+            463
+          ],
+          [
+            386,
+            557,
+            463
+          ]
+        ]
+      },
+      {
+        "source": "derived:age:bride",
+        "page": 0,
+        "boxes": [
+          [
+            372,
+            456,
+            416
+          ]
+        ]
+      },
+      {
+        "source": "profile:bride.present_address",
+        "page": 0,
+        "boxes": [
+          [
+            372,
+            409,
+            316
+          ],
+          [
+            386,
+            409,
+            316
+          ],
+          [
+            400,
+            409,
+            316
+          ]
+        ]
+      },
+      {
+        "source": "profile:bride.permanent_address",
+        "page": 0,
+        "boxes": [
+          [
+            372,
+            310,
+            178
+          ],
+          [
+            386,
+            310,
+            178
+          ],
+          [
+            400,
+            310,
+            178
+          ]
+        ]
+      },
+      {
+        "source": "profile:bride.residence_in_delhi",
+        "page": 0,
+        "boxes": [
+          [
+            372,
+            169,
+            62
+          ],
+          [
+            386,
+            169,
+            62
+          ]
+        ]
+      },
+      {
+        "source": "derived:day_ordinal:application.date",
+        "page": 0,
+        "boxes": [
+          [
+            469,
+            628,
+            528
+          ]
+        ]
+      },
+      {
+        "source": "derived:month:application.date",
+        "page": 0,
+        "boxes": [
+          [
+            469,
+            482,
+            412
+          ]
+        ]
+      },
+      {
+        "source": "derived:year:application.date",
+        "page": 0,
+        "boxes": [
+          [
+            469,
+            382,
+            340
+          ]
+        ],
+        "strike": [
+          469,
+          400,
+          384
+        ]
+      }
+    ],
+    "marks": [
+      {
+        "source": "profile:groom.marital_status",
+        "page": 0,
+        "options": {
+          "unmarried": [
+            297,
+            653,
+            597
+          ],
+          "widower": [
+            321,
+            653,
+            606
+          ],
+          "divorcee": [
+            345,
+            653,
+            609
+          ]
+        }
+      },
+      {
+        "source": "profile:bride.marital_status",
+        "page": 0,
+        "options": {
+          "unmarried": [
+            369,
+            653,
+            597
+          ],
+          "widow": [
+            393,
+            653,
+            614
+          ],
+          "divorcee": [
+            417,
+            653,
+            609
+          ]
+        }
+      }
+    ]
+  }
+}

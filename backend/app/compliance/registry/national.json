@@ -1,0 +1,504 @@
+{
+  "code": "IN",
+  "name": "India (national)",
+  "cities": [],
+  "entries": [
+    {
+      "id": "in.music.wedding",
+      "name": "Music copyright licence at wedding functions",
+      "purpose": "Whether a music licence (PPL / IPRS / Novex) is needed to play recorded music or have live performances at wedding functions.",
+      "authority": "Copyright Office (DPIIT); PPL; IPRS",
+      "event_types": [
+        "wedding"
+      ],
+      "scope": "function",
+      "outcome": "advisory",
+      "trigger": {
+        "all": [
+          {
+            "fact": "event_type",
+            "eq": "wedding"
+          },
+          {
+            "fact": "music",
+            "not_empty": true
+          }
+        ]
+      },
+      "fee": {
+        "basis": "per_function",
+        "reserve": "optional",
+        "attendance_bands": [
+          {
+            "max_attendance": 100,
+            "amounts": [
+              10000,
+              7500
+            ]
+          },
+          {
+            "max_attendance": 250,
+            "amounts": [
+              15750,
+              11813
+            ]
+          },
+          {
+            "max_attendance": 500,
+            "amounts": [
+              25000,
+              18750
+            ]
+          },
+          {
+            "max_attendance": 1000,
+            "amounts": [
+              40000,
+              30000
+            ]
+          }
+        ],
+        "applies_to_venue_types": [
+          "hotel"
+        ],
+        "note": "Optional only. PPL tariff 33(B) section 1.2 covers family functions at non-star and 2-star hotels only (not banquets, lawns, farmhouses, resorts or similar premises). The range spans PPL's 'B Class Cities' and 'Other Cities' columns. Tax treatment is not stated in the part read.",
+        "no_cost": true
+      },
+      "lead_time": {
+        "note": "Not applicable while the exemption is relied on."
+      },
+      "format": "checklist",
+      "official_url": "https://copyright.gov.in/Latest_Notice37.aspx",
+      "status": "verified",
+      "verified_on": "2026-11-15",
+      "review_after": "2027-02-13",
+      "caveats": [
+        "Probably exempt: Section 52(1)(za) of the Copyright Act covers performances in the course of a bona fide religious ceremony, explained as \"including a marriage procession and other social festivities associated with a marriage\". The Copyright Office's Public Notice No. 10-26/2019-CO (27 Aug 2019) concludes \"no license is required to be obtained\" for sound recordings at such functions.",
+        "IPRS states it \"does not charge any Royalty or License Fees\" for marriage processions or social festivities, and issues a Free of Cost licence to verify claims.",
+        "PPL publishes a paid tariff for family functions and has litigated the exemption: in 2024 the Bombay High Court at Goa struck down a Goa government circular exempting wedding music (PPL v. State of Goa, reported by Bar & Bench). That ruling concerned a state circular, not the central notice.",
+        "The exemption covers bona fide marriage functions only. A ticketed, sponsored or otherwise commercial DJ night is not covered.",
+        "Ask your venue and DJ which licences they hold, and keep the IPRS free-of-cost licence if you obtain one."
+      ],
+      "sources": [
+        {
+          "title": "Copyright Office Public Notice No. 10-26/2019-CO",
+          "url": "https://copyright.gov.in/Latest_Notice37.aspx",
+          "official": true,
+          "page_updated": "2026-07-31"
+        },
+        {
+          "title": "IPRS homepage notice on marriage events",
+          "url": "https://iprs.org/",
+          "official": true
+        },
+        {
+          "title": "PPL tariff 33(B): Events without Sponsors/Tickets",
+          "url": "https://www.pplindia.org/tariffs/33-b-events-without-sponsors-tickets.pdf",
+          "official": true
+        },
+        {
+          "title": "Bar & Bench, 21 Aug 2024: Bombay High Court quashes circular exempting music played at weddings",
+          "url": "https://www.barandbench.com/news/bombay-high-court-quashes-circular-exempting-music-played-wedding-copyright-action",
+          "official": false
+        }
+      ]
+    },
+    {
+      "id": "in.fssai.caterer",
+      "name": "Caterer FSSAI licence check",
+      "purpose": "Confirm the external caterer holds a valid FSSAI licence or registration before booking.",
+      "authority": "Food Safety and Standards Authority of India (FoSCoS portal)",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "event",
+      "outcome": "checklist",
+      "trigger": {},
+      "fee": {
+        "reserve": "none",
+        "note": "No cost to the host.",
+        "no_cost": true
+      },
+      "lead_time": {
+        "note": "Check before signing the catering contract."
+      },
+      "format": "checklist",
+      "official_url": "https://foscos.fssai.gov.in/",
+      "status": "verified",
+      "verified_on": "2026-11-15",
+      "review_after": "2027-02-13",
+      "caveats": [
+        "Ask the caterer for its FSSAI licence or registration number and look it up with the FoSCoS \"FBO Search\".",
+        "FoSCoS helpline: 1800-11-2100."
+      ],
+      "sources": [
+        {
+          "title": "FoSCoS (FSSAI) portal",
+          "url": "https://foscos.fssai.gov.in/",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "in.drone.airspace",
+      "name": "Drone flight permission (airspace zones)",
+      "purpose": "Aerial photography or videography by drone must respect the drone airspace map.",
+      "authority": "Ministry of Civil Aviation / DGCA (Digital Sky)",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "fact": "drone",
+        "eq": true
+      },
+      "avoidable_by": "not using a drone",
+      "fee": {
+        "reserve": "none",
+        "note": "No fee found for zone permission.",
+        "no_cost": true
+      },
+      "lead_time": {
+        "note": "Check the live airspace map before the event; the map may change, and a zone change takes effect after publication."
+      },
+      "format": "C",
+      "official_url": "https://digitalsky.dgca.gov.in/home",
+      "status": "verified",
+      "verified_on": "2026-11-15",
+      "review_after": "2027-02-13",
+      "caveats": [
+        "Green zone: no permission required for drones up to 500 kg.",
+        "Yellow zone: permission from the concerned air traffic control authority (AAI, IAF, Navy, HAL etc.).",
+        "Red zone: no-drone zone; operation only with Central Government permission.",
+        "No remote pilot licence is required for micro drones flown for non-commercial use; a hired photographer flies commercially, so ask for their DGCA remote pilot licence.",
+        "Source is a 2021 press release; the Drone Rules may have been amended since. Re-check before relying on this."
+      ],
+      "sources": [
+        {
+          "title": "PIB, 24 Sep 2021: Ministry of Civil Aviation releases India's airspace map for drone operations",
+          "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1757850",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "in.music.ppl_event",
+      "name": "PPL sound-recording licence for an event",
+      "purpose": "Licence to play recorded music (sound recordings) at a corporate or other public event without tickets or sponsors.",
+      "authority": "Phonographic Performance Limited (PPL)",
+      "event_types": [
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "all": [
+          {
+            "fact": "music",
+            "not_empty": true
+          },
+          {
+            "fact": "ticketed",
+            "eq": false
+          }
+        ]
+      },
+      "exempt_if_venue_holds": [
+        "ppl_event"
+      ],
+      "exemption_note": "The venue says its PPL licence covers events. Get written confirmation that it covers your event.",
+      "avoidable_by": "not playing recorded music",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "attendance_bands": [
+          {
+            "max_attendance": 100,
+            "amounts": [
+              77280,
+              70840
+            ]
+          },
+          {
+            "max_attendance": 200,
+            "amounts": [
+              96600,
+              90160
+            ]
+          },
+          {
+            "max_attendance": 300,
+            "amounts": [
+              115920,
+              109480
+            ]
+          },
+          {
+            "max_attendance": 450,
+            "amounts": [
+              133952,
+              127512
+            ]
+          },
+          {
+            "max_attendance": 600,
+            "amounts": [
+              154560,
+              148120
+            ]
+          },
+          {
+            "max_attendance": 750,
+            "amounts": [
+              186760,
+              180320
+            ]
+          },
+          {
+            "max_attendance": 900,
+            "amounts": [
+              218960,
+              212520
+            ]
+          },
+          {
+            "max_attendance": 1050,
+            "amounts": [
+              238280,
+              231840
+            ]
+          }
+        ],
+        "note": "PPL tariff 33(B) section 1.1 by average attendance; the range spans PPL's 'A Class Cities' and 'Other Cities' columns. Above 1,050 people PPL adds Rs 168 per person. Pool, terrace and lawn events add Rs 50,000; each celebrity appearance adds Rs 3 lakh. Tax treatment is not stated in the part read."
+      },
+      "lead_time": {
+        "note": "PPL's site says licences can be bought online; no lead time is stated."
+      },
+      "format": "C",
+      "official_url": "https://www.pplindia.org/",
+      "status": "verified",
+      "verified_on": "2026-11-15",
+      "review_after": "2027-02-13",
+      "caveats": [
+        "Live performance of songs (lyrics and compositions) is licensed separately by IPRS; see the IPRS entry.",
+        "Ticketed or sponsored events fall under PPL tariff 33(A), which GBA has not verified."
+      ],
+      "sources": [
+        {
+          "title": "PPL tariff 33(B): Events without Sponsors/Tickets",
+          "url": "https://www.pplindia.org/tariffs/33-b-events-without-sponsors-tickets.pdf",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "in.music.ppl_ticketed",
+      "name": "PPL licence for a ticketed or sponsored event",
+      "purpose": "Licence to play recorded music at an event with tickets or sponsors.",
+      "authority": "Phonographic Performance Limited (PPL)",
+      "event_types": [
+        "corporate",
+        "private_party",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "all": [
+          {
+            "fact": "music",
+            "not_empty": true
+          },
+          {
+            "fact": "ticketed",
+            "eq": true
+          }
+        ]
+      },
+      "avoidable_by": "not playing recorded music",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "attendance_bands": [
+          {
+            "max_attendance": 300,
+            "amounts": [
+              125000
+            ]
+          },
+          {
+            "max_attendance": 450,
+            "amounts": [
+              180000
+            ]
+          },
+          {
+            "max_attendance": 600,
+            "amounts": [
+              228000
+            ]
+          },
+          {
+            "max_attendance": 750,
+            "amounts": [
+              270000
+            ]
+          }
+        ],
+        "over_max_per_person": 300,
+        "note": "PPL tariff 33(A) per event by average attendance: up to 300 ₹1,25,000; 301–450 ₹1,80,000; 451–600 ₹2,28,000; 601–750 ₹2,70,000; above 750, ₹2,70,000 plus ₹300 per person. PPL charges the higher of this or 5% of sponsorship, ticket and package revenue. Each celebrity appearance adds ₹3 lakh. Tax treatment is not stated in the part read."
+      },
+      "lead_time": {
+        "note": "No lead time stated."
+      },
+      "format": "C",
+      "official_url": "https://www.pplindia.org/tariffs/33-a-events-with-sponsors-tickets-title-sponsors.pdf",
+      "status": "verified",
+      "caveats": [
+        "The 5%-of-revenue alternative is not modelled; if your ticket and sponsorship revenue exceeds 20 times the band fee, the licence costs more."
+      ],
+      "sources": [
+        {
+          "title": "PPL tariff 33(A): Events with Sponsors/Tickets/Title Sponsors",
+          "url": "https://www.pplindia.org/tariffs/33-a-events-with-sponsors-tickets-title-sponsors.pdf",
+          "official": true
+        }
+      ],
+      "verified_on": "2026-11-16",
+      "review_after": "2027-02-14"
+    },
+    {
+      "id": "in.music.iprs_event",
+      "name": "IPRS licence for live or recorded songs at an event",
+      "purpose": "Licence for the musical and literary works (compositions and lyrics) performed at a non-wedding event.",
+      "authority": "Indian Performing Right Society (IPRS)",
+      "event_types": [
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "fact": "music",
+        "not_empty": true
+      },
+      "avoidable_by": "not playing or performing copyrighted songs",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "amount": 40000,
+        "source": {
+          "title": "IPRS tariff scheme (Annexure A to the 2023 AGM notice), figure read from a search extract",
+          "url": "https://iprs.org/wp-content/uploads/2023/09/Annexure_A_to_the_Notice_Tariff_Scheme.pdf",
+          "official": true
+        },
+        "note": "IPRS's own tariff scheme lists a minimum of ₹40,000 per event for this kind of event (figure taken from a search extract of the official PDF; the full table was not read). Exclusive of GST."
+      },
+      "lead_time": {
+        "note": "No lead time stated."
+      },
+      "format": "C",
+      "official_url": "https://iprs.org/choose-your-license/",
+      "status": "unverified",
+      "caveats": [
+        "IPRS's site has a 'Know your Tariffs' section that GBA could not read; confirm the fee with IPRS."
+      ],
+      "sources": [
+        {
+          "title": "IPRS: Choose your license",
+          "url": "https://iprs.org/choose-your-license/",
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "in.music.private_party",
+      "name": "Music licence at a private party",
+      "purpose": "Whether a private family party needs a music licence.",
+      "authority": "PPL / IPRS",
+      "event_types": [
+        "private_party"
+      ],
+      "scope": "function",
+      "outcome": "advisory",
+      "trigger": {
+        "all": [
+          {
+            "fact": "music",
+            "not_empty": true
+          },
+          {
+            "fact": "ticketed",
+            "eq": false
+          }
+        ]
+      },
+      "fee": {
+        "basis": "per_function",
+        "reserve": "optional",
+        "attendance_bands": [
+          {
+            "max_attendance": 100,
+            "amounts": [
+              10000,
+              7500
+            ]
+          },
+          {
+            "max_attendance": 250,
+            "amounts": [
+              15750,
+              11813
+            ]
+          },
+          {
+            "max_attendance": 500,
+            "amounts": [
+              25000,
+              18750
+            ]
+          },
+          {
+            "max_attendance": 1000,
+            "amounts": [
+              40000,
+              30000
+            ]
+          }
+        ],
+        "applies_to_venue_types": [
+          "hotel"
+        ],
+        "note": "Optional only. PPL tariff 33(B) section 1.2 covers family functions at non-star and 2-star hotels; at other commercial venues PPL applies its section 1.1 base tariff.",
+        "no_cost": true
+      },
+      "lead_time": {
+        "note": "Not applicable unless you decide to take a licence."
+      },
+      "format": "checklist",
+      "official_url": "https://www.pplindia.org/tariffs/33-b-events-without-sponsors-tickets.pdf",
+      "status": "verified",
+      "verified_on": "2026-11-15",
+      "review_after": "2027-02-13",
+      "caveats": [
+        "Whether a party at home among family and friends needs a licence was not confirmed on an official source.",
+        "At a commercial venue, ask the venue and the DJ which licences they hold; PPL publishes tariffs that it applies to family functions."
+      ],
+      "sources": [
+        {
+          "title": "PPL tariff 33(B): Events without Sponsors/Tickets",
+          "url": "https://www.pplindia.org/tariffs/33-b-events-without-sponsors-tickets.pdf",
+          "official": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+/* The document panel opens and closes by animating its width, so the chat beside it
+   slides over instead of jumping. It runs once per open or close, never continuously,
+   and the panel's contents keep their final width throughout so the PDF is not re-laid
+   out every frame. Kept in its own file so the design checker exception
+   (layout-transition) covers these rules and nothing else. */
+@media (min-width: 801px) {
+  .doc-panel:not(.is-expanded) {
+    overflow: hidden;
+    animation: doc-panel-grow 0.34s var(--ease-out);
+  }
+  .doc-panel:not(.is-expanded) > * {
+    min-width: clamp(360px, 44vw, 820px);
+  }
+  .doc-panel.is-closing:not(.is-expanded) {
+    animation: doc-panel-shrink 0.26s var(--ease-out) forwards;
+  }
+}
+@keyframes doc-panel-grow {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+}
+@keyframes doc-panel-shrink {
+  to {
+    width: 0;
+    opacity: 0;
+  }
+}

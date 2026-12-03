@@ -1,0 +1,78 @@
+{
+ "checked_on": "2026-11-29",
+ "method": "Low and high ends of published listing prices for categories with too few named, priced vendors to derive a per-tier range. One range for all of India; not tier-specific. Where a per-guest figure needs an assumption, it is stated in basis.",
+ "ranges": {
+  "*:av_sound": {
+   "category": "av_sound",
+   "pricing_unit": "flat",
+   "low": 6000,
+   "high": 25000,
+   "basis": "Sound system rental per day as listed on IndiaMART: Rs 6,000/day (500-1000 W, 50-100 guests) to Rs 25,000/day (DJ with sound); large corporate rigs cost far more",
+   "sources": [
+    "https://m.indiamart.com/impcat/sound-systems-rental.html",
+    "https://m.indiamart.com/impcat/party-dj-services.html"
+   ]
+  },
+  "*:cake": {
+   "category": "cake",
+   "pricing_unit": "per_guest",
+   "low": 55,
+   "high": 200,
+   "basis": "Cake at Rs 550-2,000 per kg (IndiaMART bakery listings; VenueLook price guide), with 1 kg serving about 10 guests (VenueLook: 10-12)",
+   "sources": [
+    "https://m.indiamart.com/impcat/birthday-cake.html",
+    "https://www.venuelook.com/costs/the-cake-revolution-and-pricing-in-india"
+   ]
+  },
+  "*:pandit": {
+   "category": "pandit",
+   "pricing_unit": "flat",
+   "low": 3100,
+   "high": 11000,
+   "basis": "Pandit with samagri per puja as published by booking services: 99Pandit Satyanarayan Rs 3,100-6,500 and Chennai tiers Rs 5,100-11,000; SmartPuja Delhi from Rs 4,100 incl. samagri. Griha pravesh with vastu shanti can reach Rs 25,000",
+   "sources": [
+    "https://99pandit.com/blog/what-is-satyanarayana-swamy-pooja-cost-vidhi-benefit/",
+    "https://99pandit.com/pandit-for-satyanarayan-puja-in-chennai/",
+    "https://www.smartpuja.com/blog/book-pandit-in-delhi-ncr"
+   ]
+  },
+  "*:security": {
+   "category": "security",
+   "pricing_unit": "per_guest",
+   "low": 15,
+   "high": 50,
+   "basis": "Event guard Rs 700-1,100 per day and bouncer Rs 1,500-2,500 per day (IndiaMART agency listings), at one guard per 50 guests, which is a GBA planning assumption, not a rule",
+   "sources": [
+    "https://m.indiamart.com/impcat/events-security-management-service.html",
+    "https://m.indiamart.com/impcat/bouncers-security-guards.html"
+   ]
+  },
+  "*:printing": {
+   "category": "printing",
+   "pricing_unit": "per_guest",
+   "low": 60,
+   "high": 350,
+   "basis": "Delegate kit per person from supplier listings: canvas bag Rs 55-75 + notepad Rs 3.50-12.50 + pen Rs 2.70, up to a printed jute bag kit at Rs 350",
+   "sources": [
+    "https://m.indiamart.com/impcat/conference-kits.html",
+    "https://m.indiamart.com/impcat/conference-bag.html",
+    "https://m.indiamart.com/impcat/conference-pad.html"
+   ]
+  },
+  "*:venue_hire": {
+   "category": "venue",
+   "pricing_unit": "flat",
+   "low": 10000,
+   "high": 60000,
+   "basis": "Published rent for public halls and grounds, per day or shift, before tax and deposits: GHMC Hyderabad function hall Rs 10,000; Mangaluru Town Hall Rs 10,000-35,000; AMC Ahmedabad halls Rs 17,000-26,000 per shift; Nagpur NMC hall Rs 24,800-60,000; Delhi Ramlila Maidan Rs 50,000; NDMC convention auditorium Rs 55,000",
+   "sources": [
+    "https://bookfunctionhalls.ghmc.gov.in/img/Ack%20Multipurpose%20Function%20Halls.pdf",
+    "https://www.deccanherald.com/india/karnataka/mcc-slashes-town-hall-rent-2012919",
+    "https://www.dnaindia.com/ahmedabad/report-renovated-rabindranath-tagore-hall-at-paldi-too-costly-for-theatre-1939562",
+    "https://www.nagpurtoday.in/?p=197911",
+    "https://www.deccanchronicle.com/nation/delhis-new-designated-protest-site-ramlila-maidan-not-free-till-end-of-2026-has-only-3-open-days-1995500",
+    "https://www.ndmc.gov.in/departments/Departments/Estate_Commercial/Convention%20Centre%20Space.doc"
+   ]
+  }
+ }
+}

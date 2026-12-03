@@ -1,0 +1,31 @@
+# Secrets and keys
+.env
+.env.local
+.secrets/
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Node / build
+node_modules/
+dist/
+
+# Local databases, indexes and generated output (plans and guest data stay on this machine)
+chroma_db/
+backend/output/
+backend/data/*
+# ...except the closed-vendor list, which the app reads
+!backend/data/closed_vendors.json
+
+# Logs
+*.log
+
+# Personal documents kept out of the repository
+/MidSemEvalReport.pdf
+/GBA_Interview_Prep.pdf
