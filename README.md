@@ -1,7 +1,7 @@
 # General Business Architect (GBA)
 
 Multi-agent system that turns a natural-language event-planning request into a
-complete, budget-compliant, human-approved proposal. Capstone project CPG 117, Thapar Institute of Engineering and
+complete, budget-compliant, human-approved proposal. Capstone project CPG 2026-117, Thapar Institute of Engineering and
 Technology (TIET), Patiala.
 
 ## Layout
