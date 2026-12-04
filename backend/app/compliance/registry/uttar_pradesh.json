@@ -1,0 +1,79 @@
+{
+  "code": "IN-UP",
+  "name": "Uttar Pradesh",
+  "state": "Uttar Pradesh",
+  "replaces_generic": [
+    "gen.liquor.occasional",
+    "gen.liquor.prohibited"
+  ],
+  "note": "For Uttar Pradesh, GBA has researched the state's one-day liquor licence (checked 2026-12-04, from news reports and secondary guides, not the official gazette, so it is unverified). Loudspeaker, procession, fire and entertainment permissions are still the generic versions most states use. Confirm everything with the district excise office, the police station and the municipal body.",
+  "cities": [],
+  "entries": [
+    {
+      "id": "up.liquor",
+      "name": "FL-11 occasional bar licence for a function",
+      "purpose": "A one-day licence to serve liquor at a wedding or party; Uttar Pradesh districts tell hotels, banquet halls, farmhouses and event organisers to take it before serving.",
+      "authority": "District Excise Officer, Uttar Pradesh Excise Department (unverified)",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "fact": "serves_alcohol",
+        "eq": true
+      },
+      "exempt_if_venue_holds": [
+        "liquor_service"
+      ],
+      "exemption_note": "A venue with its own bar licence may cover service at the function. Get it in writing.",
+      "avoidable_by": "not serving alcohol, or choosing a venue whose own licence covers the function",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "source": {
+          "title": "Tribune: Planning a house party with alcohol in Noida? Apply for an occasional bar licence",
+          "url": "https://www.tribuneindia.com/news/india/planning-house-party-with-alcohol-in-noida-apply-for-occasional-bar-licence-574175",
+          "official": false
+        },
+        "amount": null,
+        "default_amount": 11000,
+        "by_venue_type": [
+          {
+            "venue_types": [
+              "residence"
+            ],
+            "amount": 4000
+          }
+        ],
+        "note": "Reported fees: Rs 4,000 a day for a small private party at home (Noida excise officer) and Rs 11,000 per counter for 12 hours at banquet halls, resorts and similar venues. Liquor bought outside Uttar Pradesh is not allowed under the licence. The 2026-27 policy may have revised the home rate."
+      },
+      "lead_time": {
+        "note": "Valid for one day; apply on the UP excise portal before the event."
+      },
+      "format": "unknown",
+      "official_url": "https://upexciseportal.in/",
+      "status": "unverified",
+      "verified_on": null,
+      "review_after": "2027-04-01",
+      "caveats": [
+        "The liquor served must be bought in Uttar Pradesh; stock from Delhi or Haryana is refused."
+      ],
+      "sources": [
+        {
+          "title": "Tribune: Planning a house party with alcohol in Noida? Apply for an occasional bar licence",
+          "url": "https://www.tribuneindia.com/news/india/planning-house-party-with-alcohol-in-noida-apply-for-occasional-bar-licence-574175",
+          "official": false
+        },
+        {
+          "title": "Petpooja: Liquor licence in Uttar Pradesh",
+          "url": "https://blog.petpooja.com/finance-compliance/liquor-licence-uttar-pradesh/",
+          "official": false
+        }
+      ]
+    }
+  ]
+}

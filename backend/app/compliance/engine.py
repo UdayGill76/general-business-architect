@@ -69,6 +69,8 @@ ASKED_FOR_KIND = {
 # Indoor events only get the pandal/tent question when the venue is outdoors or a home.
 OUTDOOR_ONLY = {"conference": {"temporary_structure"}, "birthday": {"temporary_structure"},
                 "private_party": {"temporary_structure"}}
+# States where liquor is prohibited (matches the generic registry's prohibition advisory).
+DRY_STATES = {"Bihar", "Gujarat", "Mizoram", "Nagaland"}
 OUTDOOR_VENUES = {"open_ground", "farmhouse", "residence"}
 OUTDOOR_WORDS = ("outdoor", "lawn", "garden", "open air", "open-air", "terrace", "rooftop", "farm", "ground")
 
@@ -92,6 +94,10 @@ def _asked_facts(task_spec: TaskSpec, venue: Optional[Vendor]) -> set[str]:
     asked = set(ASKED_FOR_KIND.get(kind, _EVERY_FACT))
     if not _is_outdoor(task_spec, venue):
         asked -= OUTDOOR_ONLY.get(kind, set())
+    # No permit exists to serve liquor in a dry state, so asking whether it will be served only
+    # invites a plan that cannot be legal. A request that says so still gets the prohibition note.
+    if (task_spec.state or "") in DRY_STATES:
+        asked.discard("serves_alcohol")
     return asked
 
 
@@ -309,8 +315,14 @@ def evaluate_compliance(task_spec: TaskSpec, venue: Optional[Vendor] = None, tod
     jurisdictions = [registry[NATIONAL_CODE]] if NATIONAL_CODE in registry else []
     coverage_note = None
     if code and code in registry:
-        jurisdictions.append(registry[code])
-        coverage_note = registry[code].note
+        own = registry[code]
+        jurisdictions.append(own)
+        coverage_note = own.note
+        # A partly researched state keeps the generic entries it does not replace.
+        if own.replaces_generic is not None and GENERIC_CODE in registry:
+            generic = registry[GENERIC_CODE]
+            jurisdictions.append(generic.model_copy(update={
+                "entries": [e for e in generic.entries if e.id not in own.replaces_generic]}))
     elif code:
         coverage_note = f"{name} rules are not in GBA's registry yet. Only national items were checked."
     else:
@@ -348,6 +360,8 @@ def evaluate_compliance(task_spec: TaskSpec, venue: Optional[Vendor] = None, tod
 
                 result = evaluate(entry.trigger, facts)
                 if result is False:
+                    if entry.outcome == "advisory":
+                        continue  # an advisory that does not apply is not a permit the user avoided
                     ruled_out.setdefault(entry.id, NotNeededPermit(
                         name=entry.name, authority=entry.authority, jurisdiction=jurisdiction.name,
                         avoided_by=entry.avoidable_by))

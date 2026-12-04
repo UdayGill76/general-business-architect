@@ -54,8 +54,9 @@ Opens on `http://localhost:5173`, talks to the backend at `http://localhost:8000
   occasion, event type, guests, budget, city, date, venue type, marriage act, and per-function facts
   (alcohol, DJ/band, procession on public roads, pandal, generator, drone, ticketed).
 - **Compliance Agent** (`backend/app/agents/compliance.py`, `backend/app/compliance/`): a deterministic
-  rule engine over a versioned, source-cited registry (`compliance/registry/*.json`) for Delhi,
-  Chandigarh, Punjab and national items. It decides which permits apply, applies venue-held licence
+  rule engine over a versioned, source-cited registry (`compliance/registry/*.json`): Delhi,
+  Chandigarh, Punjab and national items in full, plus each state's one-day liquor licence for 16 more
+  states (46 rules in all). It decides which permits apply, applies venue-held licence
   exemptions, and reserves mandatory fees, gifts and a 10–15% buffer before any vendor is picked. If those
   alone don't fit, it stops early and says which choices would remove a fee. Every entry carries its
   official source and a verified date, or is marked unverified. Contradictory official sources are shown
@@ -194,7 +195,7 @@ business is on two sites):
 
 Sound and AV, cakes, pandits, security and printing have no listings on these sites, so they are priced
 from cited ranges. Cities outside the list still get real vendor names from OpenStreetMap (5,753 vendors
-in 481 cities) with a price range. The RAG index covers 37,319 documents.
+in 481 cities) with a price range. The RAG index covers 37,336 documents.
 
 ## Also implemented
 
@@ -223,14 +224,18 @@ in 481 cities) with a price range. The RAG index covers 37,319 documents.
   towns and destinations that list missed (Ambala, Kurukshetra, Haldwani, Ayodhya, Jalgaon, Itanagar and
   others). Names that are also common words or other places ("Dwarka", "Hassan") are left out so a
   sentence is not misread.
-- **Permits in every state**: states without a GBA registry get generic versions of the common permissions,
-  labelled unverified for that state, with fees taken from the matching Delhi, Chandigarh and Punjab rules.
-  Bihar, Gujarat, Mizoram and Nagaland are flagged as liquor-prohibited instead.
+- **Permits in every state**: Uttar Pradesh, Maharashtra, Rajasthan, Haryana, Tamil Nadu, Madhya Pradesh,
+  Karnataka, Kerala, Telangana, Andhra Pradesh, Uttarakhand, Odisha, Goa, Himachal Pradesh, Chhattisgarh
+  and Jharkhand have their own one-day liquor licence (name, authority, fee by venue type, lead time,
+  sources; unverified, review after April 2027), and keep generic loudspeaker, procession, fire and
+  entertainment entries. Other states get the generic versions, labelled unverified, with fees taken from
+  the matching Delhi, Chandigarh and Punjab rules. Bihar, Gujarat, Mizoram and Nagaland are flagged as
+  liquor-prohibited, and the alcohol question is not asked there.
 
 ## Still open
 
-- **Unverified legal items**: several Chandigarh, Punjab and Delhi rules and the IPRS tariff could not be
-  confirmed on official pages; they are labelled unverified in every output. Re-verify registry entries
+- **Unverified legal items**: several Chandigarh, Punjab and Delhi rules, the 16 state liquor licences
+  (taken from news reports and secondary guides) and the IPRS tariff could not be confirmed on official pages; they are labelled unverified in every output. Re-verify registry entries
   after their `review_after` date.
 - **Prices are listed prices, not quotes**, and cities without listings get a price range from their tier.
 - **Gemini's larger model** (`gemini-3.6-flash`) has been timing out on Google's side; the lite models

@@ -36,6 +36,11 @@ def jurisdiction_for_city(city: str | None, state: str | None = None) -> tuple[s
     code = STATE_CODES.get(state or "")
     if code:
         return code, KNOWN_JURISDICTIONS[code][0]
+    if state:
+        # State-level registry files name the state they cover.
+        for jurisdiction in load_registry().values():
+            if jurisdiction.state and jurisdiction.state.lower() == state.lower():
+                return jurisdiction.code, jurisdiction.name
     if not city:
         return None, None
     lower = city.strip().lower()

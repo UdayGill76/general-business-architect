@@ -133,8 +133,10 @@ def test_compliance_uses_the_resolved_state():
     mohali = TaskSpec(raw_request="wedding in Mohali", city="Mohali", state="Punjab", guest_count=100, budget=1_000_000)
     assert evaluate_compliance(mohali).jurisdiction == "IN-PB"
     gurugram = TaskSpec(raw_request="party in Gurugram", city="Gurugram", state="Haryana", guest_count=100, budget=1_000_000)
-    report = evaluate_compliance(gurugram)
-    assert report.jurisdiction is None and "Haryana" in report.coverage_note
+    assert evaluate_compliance(gurugram).jurisdiction == "IN-HR"  # partly researched state
+    kolkata = TaskSpec(raw_request="party in Kolkata", city="Kolkata", state="West Bengal", guest_count=100, budget=1_000_000)
+    report = evaluate_compliance(kolkata)
+    assert report.jurisdiction is None and "West Bengal" in report.coverage_note
 
 
 SCENARIOS = [

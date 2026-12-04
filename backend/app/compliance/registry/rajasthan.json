@@ -1,0 +1,84 @@
+{
+  "code": "IN-RJ",
+  "name": "Rajasthan",
+  "state": "Rajasthan",
+  "replaces_generic": [
+    "gen.liquor.occasional",
+    "gen.liquor.prohibited"
+  ],
+  "note": "For Rajasthan, GBA has researched the state's one-day liquor licence (checked 2026-12-04, from news reports and secondary guides, not the official gazette, so it is unverified). Loudspeaker, procession, fire and entertainment permissions are still the generic versions most states use. Confirm everything with the district excise office, the police station and the municipal body.",
+  "cities": [],
+  "entries": [
+    {
+      "id": "rj.liquor",
+      "name": "Occasional licence to serve liquor at a function",
+      "purpose": "A per-day occasional licence under the Rajasthan Excise Rules for serving liquor at a wedding, party or event.",
+      "authority": "Rajasthan Excise Department (unverified)",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "fact": "serves_alcohol",
+        "eq": true
+      },
+      "exempt_if_venue_holds": [
+        "liquor_service"
+      ],
+      "exemption_note": "A venue with its own bar licence may cover service at the function. Get it in writing.",
+      "avoidable_by": "not serving alcohol, or choosing a venue whose own licence covers the function",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "source": {
+          "title": "Lokmat Times: Rajasthan excise department announces Rs 50,000 penalty for serving liquor without permission",
+          "url": "https://www.lokmattimes.com/business/rajasthan-excise-department-announces-penalty-of-rs-50000-for-serving-liquor-without-permission-1/",
+          "official": false
+        },
+        "amount": null,
+        "default_amount": 20000,
+        "by_venue_type": [
+          {
+            "venue_types": [
+              "residence"
+            ],
+            "amount": 2500
+          }
+        ],
+        "note": "Reported per-day fees: Rs 2,500 for a private function at home (raised from Rs 2,000) and Rs 20,000 at a commercial venue such as a garden or hall (raised from Rs 12,000), which must also be registered with excise. Serving without the licence carries an on-the-spot fine of Rs 50,000."
+      },
+      "lead_time": {
+        "note": "No published lead time found; apply several days ahead."
+      },
+      "format": "unknown",
+      "official_url": "https://rajexcise.gov.in/",
+      "status": "unverified",
+      "verified_on": null,
+      "review_after": "2027-04-01",
+      "caveats": [
+        "Serving liquor without the licence draws an immediate Rs 50,000 fine."
+      ],
+      "sources": [
+        {
+          "title": "Lokmat Times: Rajasthan excise department announces Rs 50,000 penalty for serving liquor without permission",
+          "url": "https://www.lokmattimes.com/business/rajasthan-excise-department-announces-penalty-of-rs-50000-for-serving-liquor-without-permission-1/",
+          "official": false
+        },
+        {
+          "title": "Udaipur Times: Licences for serving alcohol at New Year parties",
+          "url": "https://udaipurtimes.com/news/licenses-for-serving-alcohol-new-year/cid15974567.htm",
+          "official": false
+        },
+        {
+          "title": "India Code: The Rajasthan Excise Act, 1950",
+          "url": "https://www.indiacode.nic.in/bitstream/123456789/18722/1/the_rajasthan_excise_act_1950_new.pdf",
+          "official": true
+        }
+      ]
+    }
+  ]
+}

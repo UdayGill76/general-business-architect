@@ -131,15 +131,19 @@ def collection(rebuild: bool = False):
     current = fingerprint()
     try:
         col = client.get_collection(COLLECTION)
-        if not rebuild and (col.metadata or {}).get("fingerprint") == current:
+        meta = col.metadata or {}
+        # Current only if the build finished: the fingerprint and count are written last, so an
+        # interrupted rebuild (a killed process mid-embedding) is detected and redone.
+        if not rebuild and meta.get("fingerprint") == current and meta.get("documents") == col.count():
             return col
         client.delete_collection(COLLECTION)
     except Exception:
         pass
-    col = client.create_collection(COLLECTION, metadata={"fingerprint": current})
+    col = client.create_collection(COLLECTION, metadata={"fingerprint": "building"})
     ids, docs, metas = _documents()
     for start in range(0, len(ids), 2000):
         col.add(ids=ids[start:start + 2000], documents=docs[start:start + 2000], metadatas=metas[start:start + 2000])
+    col.modify(metadata={"fingerprint": current, "documents": len(ids)})
     logger.info("Built RAG index: %d documents", len(ids))
     return col
 

@@ -1,0 +1,68 @@
+{
+  "code": "IN-CT",
+  "name": "Chhattisgarh",
+  "state": "Chhattisgarh",
+  "replaces_generic": [
+    "gen.liquor.occasional",
+    "gen.liquor.prohibited"
+  ],
+  "note": "For Chhattisgarh, GBA has researched the state's one-day liquor licence (checked 2026-12-04, from news reports and secondary guides, not the official gazette, so it is unverified). Loudspeaker, procession, fire and entertainment permissions are still the generic versions most states use. Confirm everything with the district excise office, the police station and the municipal body.",
+  "cities": [],
+  "entries": [
+    {
+      "id": "ct.liquor",
+      "name": "FL-5 occasional licence for a function",
+      "purpose": "Chhattisgarh's FL-5 occasional licence covers serving liquor at dances, sports and other temporary occasions.",
+      "authority": "District Excise Office, Chhattisgarh (unverified)",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "fact": "serves_alcohol",
+        "eq": true
+      },
+      "exempt_if_venue_holds": [
+        "liquor_service"
+      ],
+      "exemption_note": "A venue with its own bar licence may cover service at the function. Get it in writing.",
+      "avoidable_by": "not serving alcohol, or choosing a venue whose own licence covers the function",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "source": {
+          "title": "CalcGuru: Liquor licence in Chhattisgarh (2026)",
+          "url": "https://calcguru.in/?p=5089",
+          "official": false
+        },
+        "amount": 10000,
+        "note": "A guide gives Rs 10,000 for FL-5 (and Rs 5,000 for FL-5A) without saying whether it is per day or per occasion."
+      },
+      "lead_time": {
+        "note": "No published lead time found; apply several days ahead."
+      },
+      "format": "unknown",
+      "official_url": null,
+      "status": "unverified",
+      "verified_on": null,
+      "review_after": "2027-04-01",
+      "caveats": [],
+      "sources": [
+        {
+          "title": "CalcGuru: Liquor licence in Chhattisgarh (2026)",
+          "url": "https://calcguru.in/?p=5089",
+          "official": false
+        },
+        {
+          "title": "Professional Utilities: Liquor licence in Chhattisgarh",
+          "url": "https://www.professionalutilities.com/liquor-license/chhattisgarh.php",
+          "official": false
+        }
+      ]
+    }
+  ]
+}

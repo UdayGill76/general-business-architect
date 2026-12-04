@@ -132,6 +132,11 @@ class RegistryEntry(BaseModel):
 class Jurisdiction(BaseModel):
     code: str
     name: str
+    # The state name (as resolve_place spells it) this file covers, for state-level registries.
+    state: Optional[str] = None
+    # Generic entries this file replaces. None means it replaces all of them (Delhi, Chandigarh and
+    # Punjab are fully researched); a list means the other generic entries still apply in that state.
+    replaces_generic: Optional[list[str]] = None
     note: Optional[str] = None
     cities: list[str] = Field(default_factory=list)
     entries: list[RegistryEntry] = Field(default_factory=list)

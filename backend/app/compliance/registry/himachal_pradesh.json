@@ -1,0 +1,127 @@
+{
+  "code": "IN-HP",
+  "name": "Himachal Pradesh",
+  "state": "Himachal Pradesh",
+  "replaces_generic": [
+    "gen.liquor.occasional",
+    "gen.liquor.prohibited"
+  ],
+  "note": "For Himachal Pradesh, GBA has researched the state's one-day liquor licence (checked 2026-12-04, from news reports and secondary guides, not the official gazette, so it is unverified). Loudspeaker, procession, fire and entertainment permissions are still the generic versions most states use. Confirm everything with the district excise office, the police station and the municipal body.",
+  "cities": [],
+  "entries": [
+    {
+      "id": "hp.liquor.wedding",
+      "name": "Liquor permit for a wedding",
+      "purpose": "A permit letting the host keep liquor at the wedding venue: up to six crates of whisky and six of beer.",
+      "authority": "Department of State Taxes and Excise, Himachal Pradesh (unverified)",
+      "event_types": [
+        "wedding"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "all": [
+          {
+            "fact": "serves_alcohol",
+            "eq": true
+          },
+          {
+            "fact": "event_type",
+            "eq": "wedding"
+          }
+        ]
+      },
+      "exempt_if_venue_holds": [
+        "liquor_service"
+      ],
+      "exemption_note": "A venue with its own bar licence may cover service at the function. Get it in writing.",
+      "avoidable_by": "not serving alcohol, or choosing a venue whose own licence covers the function",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "source": {
+          "title": "Spiritz: Himachal hikes liquor permit fee for wedding",
+          "url": "https://spiritz.in/alert/himachal-hikes-liquor-permit-fee-for-wedding-7664613",
+          "official": false
+        },
+        "amount": 1200,
+        "note": "Raised from Rs 600 to Rs 1,200, as reported."
+      },
+      "lead_time": {
+        "note": "No published lead time found; apply several days ahead."
+      },
+      "format": "unknown",
+      "official_url": "https://www.hptax.gov.in/",
+      "status": "unverified",
+      "verified_on": null,
+      "review_after": "2027-04-01",
+      "caveats": [],
+      "sources": [
+        {
+          "title": "Spiritz: Himachal hikes liquor permit fee for wedding",
+          "url": "https://spiritz.in/alert/himachal-hikes-liquor-permit-fee-for-wedding-7664613",
+          "official": false
+        }
+      ]
+    },
+    {
+      "id": "hp.liquor.event",
+      "name": "L-12AA special licence for an event",
+      "purpose": "A special licence of up to three days for serving liquor at an event.",
+      "authority": "Department of State Taxes and Excise, Himachal Pradesh (unverified)",
+      "event_types": [
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "all": [
+          {
+            "fact": "serves_alcohol",
+            "eq": true
+          },
+          {
+            "fact": "event_type",
+            "not_in": [
+              "wedding"
+            ]
+          }
+        ]
+      },
+      "exempt_if_venue_holds": [
+        "liquor_service"
+      ],
+      "exemption_note": "A venue with its own bar licence may cover service at the function. Get it in writing.",
+      "avoidable_by": "not serving alcohol, or choosing a venue whose own licence covers the function",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "source": {
+          "title": "HP State Taxes and Excise: Excise Levies",
+          "url": "https://www.hptax.gov.in/ckfinder/userfiles/files/Excise_Levies.pdf",
+          "official": true
+        },
+        "amount": 5000,
+        "note": "Rs 5,000 for up to three days, plus Rs 2,000 for each extra day (Excise Levies schedule; an older schedule gives Rs 2,500)."
+      },
+      "lead_time": {
+        "note": "No published lead time found; apply several days ahead."
+      },
+      "format": "unknown",
+      "official_url": "https://www.hptax.gov.in/",
+      "status": "unverified",
+      "verified_on": null,
+      "review_after": "2027-04-01",
+      "caveats": [],
+      "sources": [
+        {
+          "title": "HP State Taxes and Excise: Excise Levies",
+          "url": "https://www.hptax.gov.in/ckfinder/userfiles/files/Excise_Levies.pdf",
+          "official": true
+        }
+      ]
+    }
+  ]
+}

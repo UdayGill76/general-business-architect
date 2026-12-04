@@ -1,0 +1,70 @@
+{
+  "code": "IN-GA",
+  "name": "Goa",
+  "state": "Goa",
+  "replaces_generic": [
+    "gen.liquor.occasional",
+    "gen.liquor.prohibited"
+  ],
+  "note": "For Goa, GBA has researched the state's one-day liquor licence (checked 2026-12-04, from news reports and secondary guides, not the official gazette, so it is unverified). Loudspeaker, procession, fire and entertainment permissions are still the generic versions most states use. Confirm everything with the district excise office, the police station and the municipal body.",
+  "cities": [],
+  "entries": [
+    {
+      "id": "ga.liquor",
+      "name": "Occasional licence to serve liquor to invited guests",
+      "purpose": "For a wedding or birthday, the host applies to the taluka's Excise Inspector, who may permit serving liquor to invited guests; it may not be sold.",
+      "authority": "Excise Inspector of the taluka, Goa Excise Department (unverified)",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "fact": "serves_alcohol",
+        "eq": true
+      },
+      "exempt_if_venue_holds": [
+        "liquor_service"
+      ],
+      "exemption_note": "A venue with its own bar licence may cover service at the function. Get it in writing.",
+      "avoidable_by": "not serving alcohol, or choosing a venue whose own licence covers the function",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "source": {
+          "title": "CalcGuru: Liquor licence in Goa (2026)",
+          "url": "https://calcguru.in/liquor-license-goa/",
+          "official": false
+        },
+        "amount": 1000,
+        "note": "A 2026 guide gives Rs 1,000 for under two days and Rs 4,000 for two to seven days, doubled for extension to 1 am. Large gatherings paid far more under older crowd-based rates."
+      },
+      "lead_time": {
+        "note": "No published lead time found; apply several days ahead."
+      },
+      "format": "unknown",
+      "official_url": "https://excise.goa.gov.in/",
+      "status": "unverified",
+      "verified_on": null,
+      "review_after": "2027-04-01",
+      "caveats": [
+        "Without the licence, the liquor can be seized."
+      ],
+      "sources": [
+        {
+          "title": "CalcGuru: Liquor licence in Goa (2026)",
+          "url": "https://calcguru.in/liquor-license-goa/",
+          "official": false
+        },
+        {
+          "title": "Government of Goa: Permission for events",
+          "url": "https://sec.goa.gov.in/wp-content/uploads/2025/12/Permission_events.pdf",
+          "official": true
+        }
+      ]
+    }
+  ]
+}

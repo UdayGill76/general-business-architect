@@ -1,0 +1,71 @@
+{
+  "code": "IN-HR",
+  "name": "Haryana",
+  "state": "Haryana",
+  "replaces_generic": [
+    "gen.liquor.occasional",
+    "gen.liquor.prohibited"
+  ],
+  "note": "For Haryana, GBA has researched the state's one-day liquor licence (checked 2026-12-04, from news reports and secondary guides, not the official gazette, so it is unverified). Loudspeaker, procession, fire and entertainment permissions are still the generic versions most states use. Confirm everything with the district excise office, the police station and the municipal body.",
+  "cities": [],
+  "entries": [
+    {
+      "id": "hr.liquor",
+      "name": "L-12A / L-12A-C temporary licence to serve liquor at an event",
+      "purpose": "Haryana's temporary licences for serving liquor at banquet halls, farmhouses, community centres and marriage places (L-12A), and for social and public events, granted online (L-12A-C).",
+      "authority": "Excise and Taxation Department, Haryana (unverified)",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "fact": "serves_alcohol",
+        "eq": true
+      },
+      "exempt_if_venue_holds": [
+        "liquor_service"
+      ],
+      "exemption_note": "A venue with its own bar licence may cover service at the function. Get it in writing.",
+      "avoidable_by": "not serving alcohol, or choosing a venue whose own licence covers the function",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "source": {
+          "title": "Haryana Excise Policy 2025-27 (copy)",
+          "url": "https://www.chinimandi.com/wp-content/uploads/2025/06/Haryana-excise-policy-for-the-year-2025%E2%80%9327.pdf",
+          "official": false
+        },
+        "amount": 7500,
+        "estimate": true,
+        "note": "GBA planning estimate: the official 2025-27 fee for L-12A and L-12A-C was not found (guides warn that most quote fees replaced in June 2025), so GBA reserves the generic Rs 7,500."
+      },
+      "lead_time": {
+        "note": "No published lead time found; apply several days ahead."
+      },
+      "format": "unknown",
+      "official_url": null,
+      "status": "unverified",
+      "verified_on": null,
+      "review_after": "2027-04-01",
+      "caveats": [
+        "The fee is a GBA estimate, not a published Haryana rate."
+      ],
+      "sources": [
+        {
+          "title": "Haryana Excise Policy 2025-27 (copy)",
+          "url": "https://www.chinimandi.com/wp-content/uploads/2025/06/Haryana-excise-policy-for-the-year-2025%E2%80%9327.pdf",
+          "official": false
+        },
+        {
+          "title": "Petpooja: Liquor licence in Haryana, cost, rules and steps",
+          "url": "https://blog.petpooja.com/finance-compliance/liquor-licence-haryana-cost-rules-steps/",
+          "official": false
+        }
+      ]
+    }
+  ]
+}

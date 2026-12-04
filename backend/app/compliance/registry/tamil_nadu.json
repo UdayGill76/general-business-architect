@@ -1,0 +1,72 @@
+{
+  "code": "IN-TN",
+  "name": "Tamil Nadu",
+  "state": "Tamil Nadu",
+  "replaces_generic": [
+    "gen.liquor.occasional",
+    "gen.liquor.prohibited"
+  ],
+  "note": "For Tamil Nadu, GBA has researched the state's one-day liquor licence (checked 2026-12-04, from news reports and secondary guides, not the official gazette, so it is unverified). Loudspeaker, procession, fire and entertainment permissions are still the generic versions most states use. Confirm everything with the district excise office, the police station and the municipal body.",
+  "cities": [],
+  "entries": [
+    {
+      "id": "tn.liquor",
+      "name": "Special licence to serve liquor at an event",
+      "purpose": "Since April 2023 the Tamil Nadu Liquor (Licence and Permit) Rules allow a special licence to possess and serve liquor at marriage halls, banquet halls, stadiums and non-commercial premises such as home functions.",
+      "authority": "Tamil Nadu Prohibition and Excise Department (unverified)",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "fact": "serves_alcohol",
+        "eq": true
+      },
+      "exempt_if_venue_holds": [
+        "liquor_service"
+      ],
+      "exemption_note": "A venue with its own bar licence may cover service at the function. Get it in writing.",
+      "avoidable_by": "not serving alcohol, or choosing a venue whose own licence covers the function",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "source": {
+          "title": "Tamil Nadu Government Gazette Extraordinary No. 141 (2023): amendment to the Liquor (Licence and Permit) Rules",
+          "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2023/141_Ex_III_1a_2023.pdf",
+          "official": true
+        },
+        "amount": 11000,
+        "note": "Per event: Rs 11,000 in a municipal corporation, Rs 7,500 in a municipality and Rs 5,000 elsewhere (2023 gazette). GBA reserves the corporation rate because its listed vendors are in corporation cities. Commercial premises also pay an annual registration fee."
+      },
+      "lead_time": {
+        "note": "No published lead time found; apply several days ahead."
+      },
+      "format": "unknown",
+      "official_url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2023/141_Ex_III_1a_2023.pdf",
+      "status": "unverified",
+      "verified_on": null,
+      "review_after": "2027-04-01",
+      "caveats": [
+        "Within corporation limits the licensee needs a no-objection certificate from the Commissioner of Police.",
+        "No serving on notified days such as Thiruvalluvar Day, Gandhi Jayanthi and Independence Day.",
+        "A June 2026 amendment changed some fee tables; GBA could not confirm whether event fees changed."
+      ],
+      "sources": [
+        {
+          "title": "Tamil Nadu Government Gazette Extraordinary No. 141 (2023): amendment to the Liquor (Licence and Permit) Rules",
+          "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2023/141_Ex_III_1a_2023.pdf",
+          "official": true
+        },
+        {
+          "title": "The News Minute: Tamil Nadu govt permits serving of liquor in marriage halls, stadiums",
+          "url": "https://www.thenewsminute.com/tamil-nadu/tamil-nadu-govt-permits-serving-liquor-marriage-halls-stadiums-176306",
+          "official": false
+        }
+      ]
+    }
+  ]
+}

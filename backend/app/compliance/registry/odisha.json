@@ -1,0 +1,68 @@
+{
+  "code": "IN-OR",
+  "name": "Odisha",
+  "state": "Odisha",
+  "replaces_generic": [
+    "gen.liquor.occasional",
+    "gen.liquor.prohibited"
+  ],
+  "note": "For Odisha, GBA has researched the state's one-day liquor licence (checked 2026-12-04, from news reports and secondary guides, not the official gazette, so it is unverified). Loudspeaker, procession, fire and entertainment permissions are still the generic versions most states use. Confirm everything with the district excise office, the police station and the municipal body.",
+  "cities": [],
+  "entries": [
+    {
+      "id": "or.liquor",
+      "name": "Single-day licence to serve liquor at a wedding or party",
+      "purpose": "Odisha district excise offices require a single-day licence, applied for and paid online, to serve liquor at a wedding or party.",
+      "authority": "District Excise Office, Odisha (unverified)",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "fact": "serves_alcohol",
+        "eq": true
+      },
+      "exempt_if_venue_holds": [
+        "liquor_service"
+      ],
+      "exemption_note": "A venue with its own bar licence may cover service at the function. Get it in writing.",
+      "avoidable_by": "not serving alcohol, or choosing a venue whose own licence covers the function",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "source": {
+          "title": "OrissaPOST: In this district you have to take a licence to serve liquor during a wedding",
+          "url": "https://www.orissapost.com/in-this-district-you-have-to-take-licence-to-serve-liquor-during-wedding",
+          "official": false
+        },
+        "amount": 11000,
+        "note": "Rs 11,000 for a single day, as stated by the Khordha district excise officer."
+      },
+      "lead_time": {
+        "note": "No published lead time found; apply several days ahead."
+      },
+      "format": "unknown",
+      "official_url": "https://excise.odisha.gov.in/",
+      "status": "unverified",
+      "verified_on": null,
+      "review_after": "2027-04-01",
+      "caveats": [],
+      "sources": [
+        {
+          "title": "OrissaPOST: In this district you have to take a licence to serve liquor during a wedding",
+          "url": "https://www.orissapost.com/in-this-district-you-have-to-take-licence-to-serve-liquor-during-wedding",
+          "official": false
+        },
+        {
+          "title": "Odisha Excise Rules, 2017",
+          "url": "https://excise.odisha.gov.in/sites/default/files/2020-03/OdishaExciseRules_2017.pdf",
+          "official": true
+        }
+      ]
+    }
+  ]
+}

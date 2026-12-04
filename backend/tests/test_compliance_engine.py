@@ -62,7 +62,7 @@ def test_music_condition_on_lists():
 
 @pytest.mark.parametrize(
     "city, code",
-    [("Delhi", "IN-DL"), ("New Delhi", "IN-DL"), ("Chandigarh", "IN-CH"), ("Patiala", "IN-PB"), ("Mumbai", None), (None, None)],
+    [("Delhi", "IN-DL"), ("New Delhi", "IN-DL"), ("Chandigarh", "IN-CH"), ("Patiala", "IN-PB"), ("Mumbai", "IN-MH"), ("Kolkata", None), (None, None)],
 )
 def test_jurisdiction_for_city(city, code):
     assert jurisdiction_for_city(city)[0] == code
@@ -164,9 +164,9 @@ def test_non_wedding_event_skips_marriage_and_wedding_music_entries():
 
 
 def test_uncovered_jurisdictions_fall_back_to_national_items():
-    report = evaluate_compliance(_spec(city="Mumbai", serves_alcohol=True), today=TODAY)
+    report = evaluate_compliance(_spec(city="Kolkata", serves_alcohol=True), today=TODAY)
 
-    assert "no state or city registry for Mumbai" in report.coverage_note
+    assert "no state or city registry for Kolkata" in report.coverage_note
     assert all(item.entry_id.startswith(("in.", "gen.")) for item in report.items)
     assert "gen.liquor.occasional" in _items(report)
 

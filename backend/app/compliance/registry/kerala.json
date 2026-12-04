@@ -1,0 +1,82 @@
+{
+  "code": "IN-KL",
+  "name": "Kerala",
+  "state": "Kerala",
+  "replaces_generic": [
+    "gen.liquor.occasional",
+    "gen.liquor.prohibited"
+  ],
+  "note": "For Kerala, GBA has researched the state's one-day liquor licence (checked 2026-12-04, from news reports and secondary guides, not the official gazette, so it is unverified). Loudspeaker, procession, fire and entertainment permissions are still the generic versions most states use. Confirm everything with the district excise office, the police station and the municipal body.",
+  "cities": [],
+  "entries": [
+    {
+      "id": "kl.liquor",
+      "name": "One-day licence to serve liquor at a hotel function",
+      "purpose": "Under the 2025-26 liquor policy, hotels above three stars and heritage or classic resorts, including hotels without a bar licence, can serve liquor at a wedding or conference with a one-day licence.",
+      "authority": "Excise Commissioner, Kerala (unverified)",
+      "event_types": [
+        "wedding",
+        "private_party",
+        "corporate",
+        "other"
+      ],
+      "scope": "function",
+      "outcome": "permit",
+      "trigger": {
+        "all": [
+          {
+            "fact": "serves_alcohol",
+            "eq": true
+          },
+          {
+            "fact": "venue_type",
+            "not_in": [
+              "residence"
+            ]
+          }
+        ]
+      },
+      "exempt_if_venue_holds": [
+        "liquor_service"
+      ],
+      "exemption_note": "A venue with its own bar licence may cover service at the function. Get it in writing.",
+      "avoidable_by": "not serving alcohol, or choosing a venue whose own licence covers the function",
+      "fee": {
+        "basis": "per_function",
+        "reserve": "mandatory",
+        "source": {
+          "title": "Onmanorama: Dry day norms eased for hotels hosting weddings, international conferences in Kerala",
+          "url": "https://www.onmanorama.com/news/kerala/2025/04/09/liquor-policy-cabinet-nod-dry-day-tourism-hotels-wedding-conferences.amp.html",
+          "official": false
+        },
+        "amount": 50000,
+        "note": "Rs 50,000 per approved event. A High Court ruling held that a private function inside one's own house falls outside the rule, though quantity limits still apply."
+      },
+      "lead_time": {
+        "days_before": 7,
+        "note": "Apply to the Excise Commissioner at least seven days before the event."
+      },
+      "format": "unknown",
+      "official_url": null,
+      "status": "unverified",
+      "verified_on": null,
+      "review_after": "2027-04-01",
+      "caveats": [
+        "Only star hotels and heritage or classic resorts qualify; for other venues ask the excise office.",
+        "A function at your own home is outside this licence."
+      ],
+      "sources": [
+        {
+          "title": "Onmanorama: Dry day norms eased for hotels hosting weddings, international conferences in Kerala",
+          "url": "https://www.onmanorama.com/news/kerala/2025/04/09/liquor-policy-cabinet-nod-dry-day-tourism-hotels-wedding-conferences.amp.html",
+          "official": false
+        },
+        {
+          "title": "India Legal: Kerala liquor policy",
+          "url": "https://indialegallive.com/cover-story-articles/focus/kerala-liquor-policy-a-shot-in-the-arm/",
+          "official": false
+        }
+      ]
+    }
+  ]
+}
