@@ -117,8 +117,9 @@ export function retryAfterFailureStream(requestId, reply, onEvent) {
   return streamPlan(`${BASE_URL}/api/requests/${requestId}/retry/stream`, { reply }, onEvent);
 }
 
-export function chooseVendorStream(requestId, category, vendorId, onEvent) {
-  return streamPlan(`${BASE_URL}/api/requests/${requestId}/choose/stream`, { category, vendor_id: vendorId }, onEvent);
+export function chooseVendorStream(requestId, category, vendorId, onEvent, applyToAll = false) {
+  return streamPlan(`${BASE_URL}/api/requests/${requestId}/choose/stream`,
+    { category, vendor_id: vendorId, apply_to_all: applyToAll }, onEvent);
 }
 
 export function reportClosedStream(requestId, vendorId, onEvent) {
@@ -183,7 +184,8 @@ export const documentUrl = (requestId, name) =>
 export const documentsZipUrl = (requestId) => `${BASE_URL}/api/requests/${requestId}/documents.zip`;
 export const generateDocuments = (requestId) => sendJson("POST", `/api/requests/${requestId}/documents`);
 
-export function submitDetailsStream(requestId, answers, guestsCsv, onEvent) {
-  return streamPlan(`${BASE_URL}/api/requests/${requestId}/details/stream`, { answers, guests_csv: guestsCsv || null }, onEvent);
+export function submitDetailsStream(requestId, answers, guestsCsv, onEvent, functions = null) {
+  return streamPlan(`${BASE_URL}/api/requests/${requestId}/details/stream`,
+    { answers, guests_csv: guestsCsv || null, functions }, onEvent);
 }
 export const getGuestSampleUrl = () => `${BASE_URL}/api/guests/sample.csv`;

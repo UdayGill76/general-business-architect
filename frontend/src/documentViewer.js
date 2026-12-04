@@ -26,3 +26,12 @@ export function panelClick(openDocument, doc) {
     openDocument(doc);
   };
 }
+
+// Which document UI a conversation shows: the open panel, the reopen tab, or nothing.
+// A document belongs to the conversation it was opened from, so any other conversation
+// (a new chat, or what's left after deleting this one) shows nothing.
+export function documentView({ owner, activeId, openDoc, lastDoc }) {
+  if (owner !== activeId) return { panel: null, reopen: null };
+  if (openDoc) return { panel: openDoc, reopen: null };
+  return { panel: null, reopen: lastDoc || null };
+}

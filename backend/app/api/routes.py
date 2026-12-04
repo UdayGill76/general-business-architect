@@ -64,6 +64,32 @@ def _kind(state: GBAState) -> str:
     return task_spec.event_kind if task_spec else "other"
 
 
+def _planned_stops(state: GBAState) -> list[str]:
+    """Every stop on the route, as keys ("venue", or "venue@sangeet" when the event has
+    several functions; see app/planning/slots.py)."""
+    task_spec = state.get("task_spec")
+    if task_spec is None:
+        return [c.value for c in categories_for(_kind(state))]
+    from app.planning.slots import slots_for
+
+    return [s.key for s in slots_for(task_spec) if s.category.value not in task_spec.provided]
+
+
+def _choosing(state: GBAState) -> tuple[int | None, int]:
+    """Guest count and number of days the stop on screen is priced for: a function's own
+    guests, and a photographer's day rate times the event's days."""
+    task_spec, key = state.get("task_spec"), state.get("choosing_category")
+    if task_spec is None or not key:
+        return None, 1
+    from app.planning.slots import Slot, multiplier, slot_spec
+
+    try:
+        slot = Slot.parse(key)
+    except ValueError:
+        return task_spec.guest_count, 1
+    return slot_spec(task_spec, slot).guest_count, multiplier(task_spec, slot)
+
+
 def _to_response(state: GBAState) -> PlanResponse:
     return PlanResponse(
         request_id=state["request_id"],
@@ -81,8 +107,9 @@ def _to_response(state: GBAState) -> PlanResponse:
         failure_reason=state.get("failure_reason"),
         choosing_category=state.get("choosing_category"),
         category_options=state.get("category_options"),
-        planned_categories=[c.value for c in categories_for(_kind(state))
-                            if not (state.get("task_spec") and c.value in state["task_spec"].provided)],
+        planned_categories=_planned_stops(state),
+        choosing_guests=_choosing(state)[0],
+        choosing_days=_choosing(state)[1],
         essential_categories=sorted(c.value for c in essential_for(_kind(state))),
         final_document=state.get("final_document"),
         compliance_report=state.get("compliance_report"),
@@ -289,7 +316,7 @@ def adjust_budget_request(request_id: str, payload: AdjustBudgetRequest) -> Plan
 def choose_vendor_stream(request_id: str, payload: ChooseVendorRequest) -> StreamingResponse:
     # Same synchronous-validate-then-stream shape as reject/continue.
     try:
-        resumed_state = store.prepare_choose_vendor(request_id, payload.category, payload.vendor_id)
+        resumed_state = store.prepare_choose_vendor(request_id, payload.category, payload.vendor_id, payload.apply_to_all)
     except store.PlanNotFoundError:
         raise HTTPException(status_code=404, detail="Plan not found")
     except store.InvalidPlanStateError as exc:
@@ -522,7 +549,9 @@ def post_card_approve(request_id: str) -> PlanResponse:
 
 @router.post("/requests/{request_id}/details/stream")
 def post_event_details_stream(request_id: str, payload: EventDetailsRequest) -> StreamingResponse:
-    resumed_state = _guarded(store.submit_event_details, request_id, payload.answers, payload.guests_csv)
+    resumed_state = _guarded(store.submit_event_details, request_id,
+                                   {**payload.answers, **({"functions": payload.functions} if payload.functions else {})},
+                                   payload.guests_csv)
     return StreamingResponse(
         _sse_stream(store.stream_chosen_graph(request_id, resumed_state)), media_type="text/event-stream"
     )

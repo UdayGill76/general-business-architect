@@ -104,10 +104,11 @@ def _attachments_checklist(report, proposal, task_spec) -> str:
 
     keep = []
     host_venue = task_spec.provided.get("venue")
-    venue = next((li.vendor_name for li in proposal.line_items if li.is_vendor and li.category == VendorCategory.VENUE), None)
+    # One per venue: a multi-day event can book a different hall for each function.
+    venues = list(dict.fromkeys(li.vendor_name for li in proposal.line_items if li.is_vendor and li.category == VendorCategory.VENUE))
     if host_venue:
         keep.append(f"Written permission from {host_venue} to hold the event there, with the date, hall and timings")
-    elif venue:
+    for venue in ([] if host_venue else venues):
         keep.append(f"Booking confirmation from {venue}: date, timings, hall, guest count and what is included")
     labels = {"av_sound": "sound and AV", "printing": "printing and delegate kits"}
     for li in proposal.line_items:
@@ -124,6 +125,7 @@ def _attachments_checklist(report, proposal, task_spec) -> str:
     keep.append("Photo ID and contact number of the organiser named on any application")
     if any(i.status == ComplianceStatus.REQUIRED and i.fee_reserved > 0 for i in report.items):
         keep.append("Receipts for every permit or licence fee paid")
+    keep = list(dict.fromkeys(keep))  # the same caterer booked for three functions is one licence
     lines += ["## Keep for every event", ""] + [f"- [ ] {k}" for k in keep] + [""]
     return "\n".join(lines)
 

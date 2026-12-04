@@ -24,6 +24,7 @@ from app.models.schemas import (
 )
 from app.models.state import GBAState
 from app.planning.preferences import filter_by_preferences
+from app.planning.slots import Slot, function_by_id, multiplier, slot_cost, slot_of, slot_spec, slots_for
 from app.planning.templates import TEMPLATES, categories_for, essential_for
 
 # Wedding template; the categories for any given plan come from its event kind
@@ -94,48 +95,76 @@ def with_running_total(proposal: Proposal) -> Proposal:
     return proposal.model_copy(update={"total_cost": total, "total_low": low, "total_high": high})
 
 
-def line_item_for(vendor: Vendor, task_spec: TaskSpec) -> ProposalLineItem:
-    quantity = task_spec.guest_count if vendor.pricing_unit == "per_guest" else 1
-    low, high = vendor.cost_range_for(task_spec.guest_count)
+def line_item_for(vendor: Vendor, task_spec: TaskSpec, slot: Slot | None = None) -> ProposalLineItem:
+    slot = slot or Slot(vendor.category)
+    spec = slot_spec(task_spec, slot)
+    days = multiplier(task_spec, slot)
+    quantity = spec.guest_count if vendor.pricing_unit == "per_guest" else days
+    low, high = vendor.cost_range_for(spec.guest_count)
     return ProposalLineItem(
         category=vendor.category,
         vendor_id=vendor.id,
         vendor_name=vendor.name,
         unit_cost=vendor.unit_cost,
-        pricing_unit=vendor.pricing_unit,
+        pricing_unit="per_day" if days > 1 else vendor.pricing_unit,
         quantity=quantity,
-        subtotal=vendor.cost_for(task_spec.guest_count),
+        subtotal=slot_cost(vendor, task_spec, slot),
+        function_id=slot.function_id,
         price_basis=vendor.price_basis,
-        subtotal_low=low,
-        subtotal_high=high,
+        subtotal_low=round(low * days, 2),
+        subtotal_high=round(high * days, 2),
         price_note=vendor.price_note,
         price_source_url=vendor.price_source_url,
         includes_catering=vendor.includes_catering,
     )
 
 
+def _remaining_slots(state: GBAState) -> list[Slot]:
+    """Stops still to fill, in route order (app/planning/slots.py). With one function
+    each stop is a category, as it always was; with several, each function has its own."""
+    task_spec = state["task_spec"]
+    proposal = state.get("proposal")
+    vendor_items = [li for li in proposal.line_items if li.is_vendor] if proposal else []
+    locked = {slot_of(li, task_spec).key for li in vendor_items}
+    # A banquet price that includes food covers that function's catering.
+    locked |= {Slot(VendorCategory.CATERING, slot_of(li, task_spec).function_id).key
+               for li in vendor_items if li.includes_catering}
+    skipped = set(state.get("skipped_categories", []))
+    provided = set(task_spec.provided)
+    return [s for s in slots_for(task_spec)
+            if s.key not in locked and s.key not in skipped and s.category.value not in provided]
+
+
 def _remaining_categories(state: GBAState) -> list[VendorCategory]:
-    locked = {li.category for li in state.get("proposal").line_items if li.is_vendor} if state.get("proposal") else set()
-    skipped = {VendorCategory(c) for c in state.get("skipped_categories", [])}
-    if state.get("proposal") and any(li.includes_catering for li in state["proposal"].line_items):
-        locked.add(VendorCategory.CATERING)
-    provided = set(state["task_spec"].provided)
-    return [c for c in categories_for(state["task_spec"].event_kind)
-            if c not in locked and c not in skipped and c.value not in provided]
+    return list(dict.fromkeys(s.category for s in _remaining_slots(state)))
+
+
+def _reserve_for_slots(slots: list[Slot], task_spec: TaskSpec) -> float:
+    """A lower bound on what it costs to cover every one of these stops at all: the
+    cheapest available candidate for each (get_candidates is already cheapest-first),
+    at that function's guest count. This is what guarantees, by construction, that any
+    option offered right now still leaves the rest of the plan solvable, across every
+    function of a multi-day event: see the "Termination guarantee" in the design
+    discussion this implements."""
+    total = 0.0
+    for slot in slots:
+        candidates = get_candidates(slot.category, slot_spec(task_spec, slot))
+        if candidates:
+            total += slot_cost(candidates[0], task_spec, slot)
+    return total
 
 
 def _reserve_for(categories: list[VendorCategory], task_spec: TaskSpec) -> float:
-    """A lower bound on what it costs to cover every one of these categories at
-    all — the cheapest available candidate in each (get_candidates is already
-    cheapest-first). This is what guarantees, by construction, that any option
-    offered right now still leaves the rest of the plan solvable: see the
-    "Termination guarantee" in the design discussion this implements."""
-    total = 0.0
-    for category in categories:
-        candidates = get_candidates(category, task_spec)
-        if candidates:
-            total += candidates[0].cost_for(task_spec.guest_count)
-    return total
+    """_reserve_for_slots for every stop of these categories (one per category for a
+    single-function event)."""
+    wanted = set(categories)
+    return _reserve_for_slots([s for s in slots_for(task_spec) if s.category in wanted], task_spec)
+
+
+def max_interactions(task_spec: TaskSpec) -> int:
+    """The loop bound grows with the number of stops (two rounds each), so a five-
+    function wedding is still bounded but not cut short."""
+    return max(MAX_INTERACTIONS, 2 * len(slots_for(task_spec)))
 
 
 def _select_options(affordable: list[Vendor], task_spec: TaskSpec, limit: int = 3, price_bias: str | None = None) -> list[Vendor]:
@@ -204,7 +233,7 @@ def offer_next_category(state: GBAState) -> dict:
     # return below so it never leaks into a later, unrelated category.
     price_bias = state.get("price_bias")
 
-    if interaction_count >= MAX_INTERACTIONS:
+    if interaction_count >= max_interactions(task_spec):
         reason = (
             "I've gone back and forth on this quite a few times and still can't land on a combination "
             "that fits your budget. Try again with a larger budget, fewer guests, or a different city."
@@ -212,7 +241,7 @@ def offer_next_category(state: GBAState) -> dict:
         history = history + [HistoryEvent(round=0, actor="logistics", message=reason)]
         return {"status": PlanStatus.NEGOTIATION_FAILED, "failure_reason": reason, "history": history, "price_bias": None}
 
-    remaining = _remaining_categories(state)
+    remaining = _remaining_slots(state)
     if not remaining:
         # Everything is locked in (or skipped) — hand off to Financial for the one
         # authoritative check. Called directly rather than as a separate graph node:
@@ -224,28 +253,32 @@ def offer_next_category(state: GBAState) -> dict:
 
         return financial_node({**state, "proposal": proposal, "history": history, "price_bias": None})
 
-    category = remaining[0]
+    slot = remaining[0]
+    category = slot.category
     other_remaining = remaining[1:]
     spent = sum(li.subtotal for li in line_items)
     budget_left = task_spec.budget - spent
     # Only essential categories need money held back: an optional one that no longer
     # fits is skipped automatically further down, so the plan still always completes.
     essentials = essential_for(task_spec.event_kind)
-    other_remaining = [c for c in other_remaining if c in essentials]
-    reserve = _reserve_for(other_remaining, task_spec)
+    other_remaining = [s for s in other_remaining if s.category in essentials]
+    reserve = _reserve_for_slots(other_remaining, task_spec)
 
-    candidates = get_candidates(category, task_spec)
-    tried_ids = tried.get(category.value, [])
+    spec = slot_spec(task_spec, slot)
+    candidates = get_candidates(category, spec)
+    tried_ids = tried.get(slot.key, [])
     never_tried = [v for v in candidates if v.id not in tried_ids]
+    # A banquet venue whose price includes food also covers this function's catering.
+    own_catering = Slot(VendorCategory.CATERING, slot.function_id).key
     reserve_without_catering = (
-        _reserve_for([c for c in other_remaining if c != VendorCategory.CATERING], task_spec)
-        if VendorCategory.CATERING in other_remaining
+        _reserve_for_slots([s for s in other_remaining if s.key != own_catering], task_spec)
+        if any(s.key == own_catering for s in other_remaining)
         else reserve
     )
     affordable = [
         v
         for v in never_tried
-        if v.cost_for(task_spec.guest_count) + (reserve_without_catering if v.includes_catering else reserve)
+        if slot_cost(v, task_spec, slot) + (reserve_without_catering if v.includes_catering else reserve)
         <= budget_left
     ]
     # True when every real candidate has already been shown/tried — a "you've seen
@@ -256,11 +289,27 @@ def offer_next_category(state: GBAState) -> dict:
     # and the honest reason is nothing to do with affordability.
     exhausted = bool(candidates) and not never_tried
 
+    # "Use my pick for every function": a pick made at an earlier function is booked here
+    # too, when this function still needs it and it passes the same reserve check.
+    standing = (state.get("standing_picks") or {}).get(category.value) if slot.function_id else None
+    if standing:
+        same = next((v for v in affordable if v.id == standing), None)
+        where = function_by_id(task_spec, slot.function_id)
+        if same is not None:
+            new_proposal = with_running_total(proposal.model_copy(update={
+                "line_items": [*line_items, line_item_for(same, task_spec, slot)]}))
+            history = history + [HistoryEvent(round=0, actor="logistics",
+                                              message=f"Used {same.name} for the {where.name} too, as you asked.")]
+            return {"proposal": new_proposal, "history": history, "status": PlanStatus.NEGOTIATING,
+                    "choosing_category": None, "category_options": None, "price_bias": None}
+        history = history + [HistoryEvent(round=0, actor="logistics", message=(
+            f"Your earlier {category.value} pick doesn't fit the {where.name} within budget, so choose here."))]
+
     if affordable:
         # Stated preferences narrow the options to the vendors that match them; when none
         # in budget match, every option stays and the trace says so instead of pretending.
         shown, applied, matched = filter_by_preferences(affordable, task_spec.preferences, category)
-        options = _select_options(shown, task_spec, price_bias=price_bias)
+        options = _select_options(shown, spec, price_bias=price_bias)
         category_options = [
             CategoryOption(vendor=v, description=describe_vendor(v, task_spec.currency)) for v in options
         ]
@@ -269,12 +318,14 @@ def offer_next_category(state: GBAState) -> dict:
             note = f" matching {', '.join(applied)}"
         elif applied:
             note = f"; none in budget matched {', '.join(applied)}, so these are the closest available"
+        where = function_by_id(task_spec, slot.function_id)
+        stop = f"{category.value} for the {where.name}" if where else category.value
         history = history + [
-            HistoryEvent(round=0, actor="logistics", message=f"Offering {len(options)} option(s) for {category.value}{note}.")
+            HistoryEvent(round=0, actor="logistics", message=f"Offering {len(options)} option(s) for {stop}{note}.")
         ]
         return {
             "status": PlanStatus.CHOOSING_VENDOR,
-            "choosing_category": category.value,
+            "choosing_category": slot.key,
             "category_options": category_options,
             "proposal": proposal,
             "history": history,
@@ -284,13 +335,13 @@ def offer_next_category(state: GBAState) -> dict:
     # Nothing affordable for this category.
     if not any(li.is_vendor for li in line_items):
         # Nothing committed yet — a structural infeasibility, not a "pick again."
-        reason = _structural_failure(category, candidates, task_spec, exhausted)
+        reason = _structural_failure(category, candidates, spec, exhausted)
         history = history + [HistoryEvent(round=0, actor="logistics", message=reason)]
         return {"status": PlanStatus.NEGOTIATION_FAILED, "failure_reason": reason, "history": history, "price_bias": None}
 
     if category not in essential_for(task_spec.event_kind):
         # Auto-skip an optional category that simply has nothing left to offer.
-        skipped = state.get("skipped_categories", []) + [category.value]
+        skipped = state.get("skipped_categories", []) + [slot.key]
         skip_reason = (
             f"You've seen every {category.value} option within budget — skipping, nothing new left to show."
             if exhausted
@@ -312,8 +363,9 @@ def offer_next_category(state: GBAState) -> dict:
     # rather than asking the user to retry the category that was never the
     # problem (this is the "reopen" edge case from the design discussion).
     culprit = max((li for li in line_items if li.is_vendor and li.negotiable), key=lambda li: li.subtotal)
-    new_line_items = [li for li in line_items if not (li.is_vendor and li.category == culprit.category)]
-    new_tried = {**tried, culprit.category.value: [*tried.get(culprit.category.value, []), culprit.vendor_id]}
+    culprit_key = slot_of(culprit, task_spec).key
+    new_line_items = [li for li in line_items if not (li.is_vendor and slot_of(li, task_spec).key == culprit_key)]
+    new_tried = {**tried, culprit_key: [*tried.get(culprit_key, []), culprit.vendor_id]}
     new_proposal = with_running_total(proposal.model_copy(update={"line_items": new_line_items}))
     history = history + [
         HistoryEvent(
@@ -335,3 +387,4 @@ def offer_next_category(state: GBAState) -> dict:
         "category_options": None,
         "price_bias": None,
     }
+

@@ -130,17 +130,23 @@ def _reopen_categories_from_state(
     merged_prefs = list(dict.fromkeys(task_spec.preferences + extra_preferences))
     updated_task_spec = task_spec.model_copy(update={"preferences": merged_prefs})
 
+    from app.planning.slots import Slot, matches, slot_of
+
     proposal = state["proposal"]
     reopened_tried: dict[str, list[str]] = {c: [] for c in categories}
     kept_items = []
     for li in proposal.line_items:
-        if li.is_vendor and li.category.value in categories:
-            reopened_tried[li.category.value] = [li.vendor_id]  # don't re-offer the one just replaced
+        key = slot_of(li, task_spec).key if li.is_vendor else None
+        if key and matches(key, categories):
+            reopened_tried[key] = [li.vendor_id]  # don't re-offer the one just replaced
         else:
             kept_items.append(li)
     new_proposal = with_running_total(proposal.model_copy(update={"line_items": kept_items}))
 
-    skipped = [c for c in state.get("skipped_categories", []) if c not in categories]
+    skipped = [c for c in state.get("skipped_categories", []) if not matches(c, categories)]
+    # A changed stop is a fresh choice: stop reusing the earlier "every function" pick there.
+    standing = {c: v for c, v in (state.get("standing_picks") or {}).items() if c not in categories
+                and not any(Slot.parse(k).category.value == c for k in categories if "@" in k)}
     tried = state.get("tried_vendor_ids", {})
 
     return {
@@ -148,6 +154,7 @@ def _reopen_categories_from_state(
         "task_spec": updated_task_spec,
         "proposal": new_proposal,
         "skipped_categories": skipped,
+        "standing_picks": standing,
         "tried_vendor_ids": {**tried, **reopened_tried},
         "status": PlanStatus.NEGOTIATING,
         "choosing_category": None,
@@ -169,7 +176,12 @@ def prepare_change_category(request_id: str, category: str) -> GBAState:
     if state["status"] != PlanStatus.AWAITING_APPROVAL:
         raise InvalidPlanStateError(f"Plan {request_id} is not awaiting approval (status={state['status']}).")
 
-    locked = {li.category.value for li in state["proposal"].line_items if li.is_vendor}
+    from app.planning.slots import slot_of
+
+    spec = state["task_spec"]
+    vendor_items = [li for li in state["proposal"].line_items if li.is_vendor]
+    # The Change button sends a stop's key ("decor@sangeet"); a bare category still works.
+    locked = {slot_of(li, spec).key for li in vendor_items} | {li.category.value for li in vendor_items}
     skipped = set(state.get("skipped_categories", []))
     if category not in locked and category not in skipped:
         raise InvalidPlanStateError(f"{category!r} isn't part of this plan.")
@@ -488,7 +500,7 @@ def adjust_budget_suggestion(request_id: str, direction: str) -> GBAState:
     return new_state
 
 
-def prepare_choose_vendor(request_id: str, category: str, vendor_id: str) -> GBAState:
+def prepare_choose_vendor(request_id: str, category: str, vendor_id: str, apply_to_all: bool = False) -> GBAState:
     """The validating, state-building half of picking a category's vendor — same
     split-for-streaming reason as prepare_change_category/prepare_continue_clarification.
     Locks the chosen vendor into proposal.line_items, then hands off to choose_graph
@@ -511,16 +523,28 @@ def prepare_choose_vendor(request_id: str, category: str, vendor_id: str) -> GBA
 
     task_spec = state["task_spec"]
     proposal = state["proposal"]
-    new_line_items = [*proposal.line_items, line_item_for(chosen.vendor, task_spec)]
+    from app.planning.slots import Slot
+
+    slot = Slot.parse(category)
+    new_line_items = [*proposal.line_items, line_item_for(chosen.vendor, task_spec, slot)]
     new_proposal = with_running_total(proposal.model_copy(update={"line_items": new_line_items}))
 
     history = state.get("history", []) + [
         HistoryEvent(round=0, actor="user", message=f"Chose {chosen.vendor.name} for {category}.")
     ]
+    standing = dict(state.get("standing_picks") or {})
+    if apply_to_all and slot.function_id:
+        # Booked at each later function when its turn comes (logistics.offer_next_category),
+        # not now: by then that function's venue may already include food, and the reserve
+        # check runs with everything picked in between.
+        standing[slot.category.value] = chosen.vendor.id
+        history = history + [HistoryEvent(round=0, actor="logistics", message=(
+            f"Will use {chosen.vendor.name} for the other functions too, wherever it still fits."))]
 
     resumed_state: GBAState = {
         **state,
         "proposal": new_proposal,
+        "standing_picks": standing,
         "status": PlanStatus.NEGOTIATING,
         "choosing_category": None,
         "category_options": None,
@@ -545,7 +569,9 @@ def prepare_skip_category(request_id: str, category: str) -> GBAState:
 
     from app.planning.templates import essential_for
 
-    if VendorCategory(category) in essential_for(state["task_spec"].event_kind):
+    from app.planning.slots import Slot
+
+    if Slot.parse(category).category in essential_for(state["task_spec"].event_kind):
         raise InvalidPlanStateError(f"{category} is required and can't be skipped.")
 
     history = state.get("history", []) + [HistoryEvent(round=0, actor="user", message=f"Skipped {category}.")]
@@ -862,6 +888,64 @@ def approve_card(request_id: str) -> GBAState:
 _BOOLEAN_DETAIL_FACTS = {"serves_alcohol", "public_road_procession", "temporary_structure", "generator", "drone", "ticketed"}
 
 
+MAX_FUNCTIONS = 8
+
+
+def _parse_functions(value, task_spec):
+    """The event-details card's function list: [{name, date?, guest_count?, venue_type?}].
+    Each becomes an EventFunction carrying the event's existing facts, so permits, the
+    roadmap, invitations and the route are worked out per function."""
+    import re
+    from datetime import date as _date
+
+    from app.llm.heuristics import event_date_problem
+    from app.models.schemas import VenueType
+
+    if not isinstance(value, list) or not value:
+        raise InvalidPlanStateError("functions must be a non-empty list.")
+    if len(value) > MAX_FUNCTIONS:
+        raise InvalidPlanStateError(f"An event can have at most {MAX_FUNCTIONS} functions.")
+    template = task_spec.functions[0]
+    out, seen = [], set()
+    for i, raw in enumerate(value):
+        if not isinstance(raw, dict) or not str(raw.get("name") or "").strip():
+            raise InvalidPlanStateError("Every function needs a name.")
+        name = str(raw["name"]).strip()[:40]
+        fid = str(raw.get("id") or "").strip() or re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_") or f"f{i + 1}"
+        if i == 0 and len(value) == 1:
+            fid = template.id  # a single function keeps its id, so guest lists still match
+        base, n = fid, 2
+        while fid in seen:
+            fid, n = f"{base}_{n}", n + 1
+        seen.add(fid)
+        update = {"id": fid, "name": name}
+        if raw.get("date"):
+            try:
+                parsed = _date.fromisoformat(str(raw["date"]))
+            except ValueError:
+                raise InvalidPlanStateError(f"{name}: date must be in the format YYYY-MM-DD.")
+            problem = event_date_problem(parsed)
+            if problem:
+                raise InvalidPlanStateError(f"{name}: {problem}")
+            update["date"] = str(raw["date"])
+        else:
+            update["date"] = None
+        guests = raw.get("guest_count")
+        if guests not in (None, ""):
+            if not isinstance(guests, int) or isinstance(guests, bool) or not 1 <= guests <= 100_000:
+                raise InvalidPlanStateError(f"{name}: guest count must be a whole number from 1 to 100000.")
+            update["guest_count"] = guests
+        else:
+            update["guest_count"] = task_spec.guest_count
+        if raw.get("venue_type"):
+            try:
+                update["venue_type"] = VenueType(raw["venue_type"])
+            except ValueError:
+                raise InvalidPlanStateError(f"{name}: unknown venue type.")
+        out.append(template.model_copy(update=update))
+    return out
+
+
 def submit_event_details(request_id: str, answers: dict, guests_csv: str | None) -> GBAState:
     from app.models.schemas import MarriageAct, MusicKind, VenueType
     from app.planning.gifting import default_gift_plan
@@ -873,8 +957,11 @@ def submit_event_details(request_id: str, answers: dict, guests_csv: str | None)
     task_spec = state["task_spec"]
     function_updates: dict = {}
     spec_updates: dict = {}
+    base_functions = task_spec.functions
     for fact, value in answers.items():
-        if fact in _BOOLEAN_DETAIL_FACTS:
+        if fact == "functions":
+            base_functions = _parse_functions(value, task_spec)
+        elif fact in _BOOLEAN_DETAIL_FACTS:
             if not isinstance(value, bool):
                 raise InvalidPlanStateError(f"{fact} needs a yes or no answer.")
             function_updates[fact] = value
@@ -902,17 +989,25 @@ def submit_event_details(request_id: str, answers: dict, guests_csv: str | None)
             if problem:
                 raise InvalidPlanStateError(problem)
             spec_updates["date"] = str(value)
-            function_updates["date"] = str(value)
+            if "functions" not in answers:
+                function_updates["date"] = str(value)
         elif fact == "venue_type":
             try:
                 venue_type = VenueType(value)
             except ValueError:
                 raise InvalidPlanStateError("Unknown venue type.")
             spec_updates["venue_type"] = venue_type
-            function_updates["venue_type"] = venue_type
+            if "functions" not in answers:
+                function_updates["venue_type"] = venue_type
         else:
             raise InvalidPlanStateError(f"Unknown detail {fact!r}.")
-    functions = [f.model_copy(update=function_updates) for f in task_spec.functions]
+    # The event-wide answers (music, alcohol, a pandal...) apply to every function; each
+    # function keeps its own name, date, guest count and venue type.
+    functions = [f.model_copy(update=function_updates) for f in base_functions]
+    if "functions" in answers:
+        dates = sorted(f.date for f in functions if f.date)
+        if dates:
+            spec_updates["date"] = dates[-1]
     updated_spec = task_spec.model_copy(update={**spec_updates, "functions": functions})
 
     guests = state.get("guests") or []

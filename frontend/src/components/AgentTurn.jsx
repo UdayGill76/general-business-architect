@@ -4,6 +4,7 @@ import AgentTrace from "./AgentTrace";
 import BudgetChart from "./BudgetChart";
 import BudgetSuggestion from "./BudgetSuggestion";
 import CategoryChoice from "./CategoryChoice";
+import { lineItemStop } from "../categories";
 import FailureReason from "./FailureReason";
 import FinalDocument from "./FinalDocument";
 import PipelineStrip from "./PipelineStrip";
@@ -118,10 +119,12 @@ function AgentTurn({
             choosing={choosing}
             essentialCategories={plan.essential_categories}
             plannedCategories={plan.planned_categories}
+            guestsHere={plan.choosing_guests}
+            days={plan.choosing_days || 1}
             chosen={Object.fromEntries(
               (plan.proposal?.line_items || [])
                 .filter((li) => li.kind === "vendor" && li.category)
-                .map((li) => [li.category, li.vendor_name])
+                .map((li) => [lineItemStop(li), li.vendor_name])
             )}
             taskSpec={plan.task_spec}
             proposal={plan.proposal}

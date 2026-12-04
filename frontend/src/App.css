@@ -3295,3 +3295,37 @@ body.sidebar-resizing .sidebar-resize-handle::after {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+/* "Use my pick for every function", under the route on a per-function stop. */
+.choice-every {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-top: 0.2rem;
+  max-width: 60ch;
+  color: var(--text-primary);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  cursor: pointer;
+}
+.choice-every input {
+  margin-top: 0.25rem;
+  accent-color: var(--agent-logistics);
+}
+.choice-every small {
+  display: block;
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+/* Where the route moves on to the next function of a multi-day event. */
+.choice-stop.starts-function .choice-stop-name {
+  color: var(--text-primary);
+}
+.choice-stop.starts-function {
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--line-strong);
+}
+.choice-stop.starts-function::before {
+  left: calc(14px + 0.9rem);
+}

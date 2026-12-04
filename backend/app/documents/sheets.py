@@ -40,10 +40,29 @@ def _offset(anchor: Optional[date], days: int) -> str:
 
 def cost_breakdown(task_spec: TaskSpec, proposal: Proposal, totals: dict[str, float]) -> str:
     currency = task_spec.currency
-    lines = ["# Cost breakdown", "", "| Kind | Item | Qty | Amount | Negotiable |", "|---|---|---|---|---|"]
+    names = {f.id: f.name for f in task_spec.functions}
+    multi = len(task_spec.functions) > 1
+    if multi:
+        lines = ["# Cost breakdown", "", "| Function | Kind | Item | Qty | Amount | Negotiable |", "|---|---|---|---|---|---|"]
+    else:
+        lines = ["# Cost breakdown", "", "| Kind | Item | Qty | Amount | Negotiable |", "|---|---|---|---|---|"]
     for li in proposal.line_items:
         kind = li.category.value if li.is_vendor else li.kind.value
-        lines.append(f"| {kind} | {li.display_name} | {li.quantity} | {money(li.subtotal, currency)} | {'yes' if li.negotiable else 'no'} |")
+        row = f"| {kind} | {li.display_name} | {li.quantity} | {money(li.subtotal, currency)} | {'yes' if li.negotiable else 'no'} |"
+        if multi:
+            row = f"| {names.get(li.function_id, 'Whole event')} " + row
+        lines.append(row)
+    if multi:
+        # Vendor spend per function; shared vendors, fees, gifts and the buffer are the
+        # "Whole event" row.
+        by_function: dict[str, float] = {}
+        for li in proposal.line_items:
+            key = names.get(li.function_id, "Whole event") if li.is_vendor else "Whole event"
+            by_function[key] = by_function.get(key, 0.0) + li.subtotal
+        lines += ["", "## By function", "", "| Function | Amount |", "|---|---|"]
+        for name in [*(f.name for f in task_spec.functions), "Whole event"]:
+            if name in by_function:
+                lines.append(f"| {name} | {money(by_function[name], currency)} |")
     lines += [
         "",
         f"**Total:** {money(proposal.total_cost, currency)} of {money(task_spec.budget, currency)} budget "

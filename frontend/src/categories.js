@@ -36,7 +36,19 @@ const SPECIAL_LABELS = {
   printing: "Printing & kits",
 };
 
-export const categoryLabel = (c) => {
+// A stop on the route is a category ("venue") or, when the event has several functions, a
+// category at one function ("venue@sangeet"; backend app/planning/slots.py).
+export const stopCategory = (key) => (key || "").split("@")[0];
+export const stopFunctionId = (key) => (key || "").split("@")[1] || null;
+export const stopFunctionName = (key, taskSpec) => {
+  const id = stopFunctionId(key);
+  return id ? (taskSpec?.functions || []).find((f) => f.id === id)?.name || null : null;
+};
+// The stop a booked line item fills (vendor items only).
+export const lineItemStop = (item) => (item.function_id ? `${item.category}@${item.function_id}` : item.category);
+
+export const categoryLabel = (key) => {
+  const c = stopCategory(key);
   if (!c) return "";
   if (SPECIAL_LABELS[c]) return SPECIAL_LABELS[c];
   const text = c.replace(/_/g, " ");
@@ -77,6 +89,12 @@ const CHOICE_NOUN = {
   security: ["security", "options"],
   printing: ["printing and kits", "options"],
 };
-export const choiceTitle = (c) => `Pick ${(CHOICE_NOUN[c] || [`a ${categoryLabel(c).toLowerCase()}`])[0]}`;
-export const choicePlural = (c) => (CHOICE_NOUN[c] || [null, "options"])[1];
-export const choiceShort = (c) => (CHOICE_NOUN[c] || [categoryLabel(c).toLowerCase()])[0].replace(/^an? /, "");
+export const choiceTitle = (key) => {
+  const c = stopCategory(key);
+  return `Pick ${(CHOICE_NOUN[c] || [`a ${categoryLabel(c).toLowerCase()}`])[0]}`;
+};
+export const choicePlural = (key) => (CHOICE_NOUN[stopCategory(key)] || [null, "options"])[1];
+export const choiceShort = (key) => {
+  const c = stopCategory(key);
+  return (CHOICE_NOUN[c] || [categoryLabel(c).toLowerCase()])[0].replace(/^an? /, "");
+};

@@ -101,9 +101,12 @@ def compliance_node(state: GBAState) -> dict:
     update = {"proposal": new_proposal, "compliance_report": report, "history": history}
 
     vendor_items = [li for li in kept if li.is_vendor]
-    if settings.ask_event_details and not state.get("details_confirmed") and not vendor_items and report.questions:
+    # The details card is also where an event gets its functions (Haldi, Sangeet...; Day 1,
+    # Day 2), so it is shown even when no permit question is open.
+    if settings.ask_event_details and not state.get("details_confirmed") and not vendor_items:
         history = history + [HistoryEvent(round=0, actor="compliance",
-                                          message=f"Asking {len(report.questions)} question(s) before planning.")]
+                                          message=(f"Asking {len(report.questions)} question(s) before planning." if report.questions
+                                                   else "Asking for the functions and guest list before planning."))]
         update.update({"status": PlanStatus.NEEDS_DETAILS, "history": history})
         return update
     if not vendor_items:
@@ -120,7 +123,10 @@ def compliance_node(state: GBAState) -> dict:
             return update
         culprit = max(negotiable, key=lambda li: li.subtotal)
         tried = state.get("tried_vendor_ids", {})
-        new_tried = {**tried, culprit.category.value: [*tried.get(culprit.category.value, []), culprit.vendor_id]}
+        from app.planning.slots import slot_of
+
+        culprit_key = slot_of(culprit, task_spec).key
+        new_tried = {**tried, culprit_key: [*tried.get(culprit_key, []), culprit.vendor_id]}
         trimmed = with_running_total(
             new_proposal.model_copy(update={"line_items": [li for li in new_proposal.line_items if li is not culprit]})
         )

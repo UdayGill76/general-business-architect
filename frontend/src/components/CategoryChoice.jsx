@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { categoryLabel, choiceShort, choiceTitle } from "../categories";
+import { categoryLabel, choiceShort, choiceTitle, stopCategory, stopFunctionId, stopFunctionName } from "../categories";
 import { formatCurrency } from "../utils";
 
 // One vendor choice, drawn as a stop on the Logistics line: a full-size heading saying
@@ -11,10 +11,9 @@ import { formatCurrency } from "../utils";
 // which ones are essential depends on the event, and the backend sends that list.
 const DEFAULT_ESSENTIAL = ["venue", "catering"];
 
-function explainer(category, options, taskSpec, proposal) {
-  const occasion = (taskSpec?.occasion || "event").toLowerCase();
+function explainer(category, options, taskSpec, proposal, guests, fnName, days) {
+  const occasion = (fnName || taskSpec?.occasion || "event").toLowerCase();
   const foodIncluded = options.some((o) => o.vendor.includes_catering);
-  const guests = taskSpec?.guest_count;
   switch (category) {
     case "venue":
       return `Where the ${occasion} happens.${foodIncluded ? " These banquets include food, so catering won't be bought separately." : ""}`;
@@ -23,7 +22,9 @@ function explainer(category, options, taskSpec, proposal) {
       return `Food for ${guests ? `${guests} guests` : "your guests"}, priced per plate.${hall ? ` ${hall.vendor_name} allows outside catering, so its hall is now planned without food.` : ""}`;
     }
     case "photography":
-      return "Photos for the day; video and albums only where the listing says so.";
+      return days > 1
+        ? `One photographer for all ${days} days; the listed day rate is counted once per day.`
+        : "Photos for the day; video and albums only where the listing says so.";
     case "decor":
       return "Flowers, lighting and stage decoration.";
     case "entertainment":
@@ -64,8 +65,8 @@ function secondaryFor(vendor) {
 
 // What an option costs for this event: per-guest prices times the guest count (the
 // same arithmetic the backend's Vendor.cost_for does), flat fees as they are.
-function costFor(vendor, guests) {
-  return vendor.pricing_unit === "per_guest" ? vendor.unit_cost * (guests || 0) : vendor.unit_cost;
+function costFor(vendor, guests, days = 1) {
+  return (vendor.pricing_unit === "per_guest" ? vendor.unit_cost * (guests || 0) : vendor.unit_cost) * days;
 }
 
 // Where to look a vendor up before choosing: its own listing page (the site the price
@@ -117,7 +118,7 @@ function OptionLinks({ vendor, onReportClosed, disabled }) {
   );
 }
 
-function Route({ planned, chosen, category }) {
+function Route({ planned, chosen, category, taskSpec }) {
   if (!planned?.length) return null;
   const at = planned.indexOf(category);
   return (
@@ -125,10 +126,15 @@ function Route({ planned, chosen, category }) {
       {planned.map((c, i) => {
         const done = chosen[c];
         const state = c === category ? "is-current" : done ? "is-done" : i < at ? "is-skipped" : "is-next";
+        // With several functions, the first stop of each function carries its name.
+        const fn = stopFunctionName(c, taskSpec);
+        const startsFunction = fn && stopFunctionId(planned[i - 1]) !== stopFunctionId(c);
+        const label = categoryLabel(c);
         return (
-          <li key={c} className={`choice-stop ${state}`} aria-current={c === category ? "step" : undefined}>
+          <li key={c} className={`choice-stop ${state}${startsFunction && i > 0 ? " starts-function" : ""}`}
+            aria-current={c === category ? "step" : undefined}>
             <i aria-hidden="true" />
-            <span className="choice-stop-name">{categoryLabel(c)}</span>
+            <span className="choice-stop-name">{startsFunction ? `${fn} · ${label}` : label}</span>
             {done && c !== category && <small>{done}</small>}
             {state === "is-skipped" && <small>skipped</small>}
           </li>
@@ -150,20 +156,29 @@ export default function CategoryChoice({
   chosen = {},
   taskSpec,
   proposal,
+  guestsHere,
+  days = 1,
 }) {
   const [picked, setPicked] = useState(null);
-  const essential = (essentialCategories?.length ? essentialCategories : DEFAULT_ESSENTIAL).includes(category);
+  const base = stopCategory(category);
+  const fnName = stopFunctionName(category, taskSpec);
+  const essential = (essentialCategories?.length ? essentialCategories : DEFAULT_ESSENTIAL).includes(base);
   const planned = plannedCategories?.length ? plannedCategories : null;
   const stop = planned ? planned.indexOf(category) + 1 : null;
-  const guests = taskSpec?.guest_count;
+  const guests = guestsHere || taskSpec?.guest_count;
   const currency = taskSpec?.currency;
   const budget = proposal?.budget || taskSpec?.budget;
   const spent = proposal?.total_cost || 0;
-  const note = explainer(category, options, taskSpec, proposal);
+  const note = explainer(base, options, taskSpec, proposal, guests, fnName, days);
+  // "Use this for every function": offered when other functions still need this category.
+  const laterFunctions = fnName
+    ? (planned || []).filter((k) => k !== category && stopCategory(k) === base && stopFunctionId(k) && !chosen[k])
+    : [];
+  const [everyFunction, setEveryFunction] = useState(false);
 
   function choose(vendorId) {
     setPicked(vendorId);
-    onChoose(category, vendorId);
+    onChoose(category, vendorId, everyFunction && laterFunctions.length > 0);
   }
 
   return (
@@ -177,15 +192,32 @@ export default function CategoryChoice({
             your choice
           </span>
         </p>
-        <h3 className="choice-title">{choiceTitle(category)}</h3>
+        <h3 className="choice-title">{choiceTitle(category)}{fnName ? ` for the ${fnName}` : ""}</h3>
         {note && <p className="choice-note">{note}</p>}
-        <Route planned={planned} chosen={chosen} category={category} />
+        <Route planned={planned} chosen={chosen} category={category} taskSpec={taskSpec} />
+        {laterFunctions.length > 0 && (
+          <label className="choice-every">
+            <input
+              type="checkbox"
+              checked={everyFunction}
+              onChange={(e) => setEveryFunction(e.target.checked)}
+              disabled={choosing}
+            />
+            <span>
+              Use my pick for every function
+              <small>
+                Booked for {laterFunctions.map((k) => stopFunctionName(k, taskSpec)).join(", ")} too when their turn comes,
+                if it still fits the budget and isn't already covered (a venue with food included); otherwise you choose there.
+              </small>
+            </span>
+          </label>
+        )}
       </div>
       <div className="category-choice-grid">
         {options.map((opt) => {
           const v = opt.vendor;
           const ranged = v.price_basis === "range" && v.unit_cost_low != null && v.unit_cost_high != null;
-          const total = costFor(v, guests);
+          const total = costFor(v, guests, days);
           const left = budget ? budget - spent - total : null;
           const isPicked = picked === v.id;
           return (
@@ -221,10 +253,11 @@ export default function CategoryChoice({
                   </small>
                 ) : (
                   <>
+                    {days > 1 && !ranged ? formatCurrency(total, currency) : null}
                     {ranged
                       ? `${formatCurrency(v.unit_cost_low, currency)}–${formatCurrency(v.unit_cost_high, currency).replace("₹", "")}`
-                      : formatCurrency(v.unit_cost, currency)}
-                    <small>{unitFor(v)}</small>
+                      : days > 1 ? null : formatCurrency(v.unit_cost, currency)}
+                    <small>{days > 1 ? `${formatCurrency(v.unit_cost, currency)} a day × ${days} days` : unitFor(v)}</small>
                   </>
                 )}
                 {left != null && (

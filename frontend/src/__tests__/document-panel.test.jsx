@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import DocumentPanel from "../components/DocumentPanel";
-import { panelClick } from "../documentViewer";
+import { documentView, panelClick } from "../documentViewer";
 
 const doc = { url: "http://localhost:8000/api/requests/r1/documents/file?name=card%2Fcard.png", name: "card/card.png", title: "Card" };
 
@@ -43,5 +43,16 @@ describe("panelClick", () => {
     handler(ctrl);
     expect(open).toHaveBeenCalledTimes(1);
     expect(ctrl.preventDefault).not.toHaveBeenCalled();
+  });
+});
+
+describe("documentView", () => {
+  const card = { title: "Cost breakdown" };
+  it("shows a document only in the conversation it was opened from", () => {
+    expect(documentView({ owner: "a", activeId: "a", openDoc: card, lastDoc: card }).panel).toBe(card);
+    expect(documentView({ owner: "a", activeId: "a", openDoc: null, lastDoc: card }).reopen).toBe(card);
+    // A new chat, or the one left after deleting "a", shows neither panel nor reopen tab.
+    expect(documentView({ owner: "a", activeId: "b", openDoc: card, lastDoc: card })).toEqual({ panel: null, reopen: null });
+    expect(documentView({ owner: null, activeId: "b", openDoc: null, lastDoc: null })).toEqual({ panel: null, reopen: null });
   });
 });

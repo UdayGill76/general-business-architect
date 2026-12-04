@@ -41,6 +41,7 @@ class GBAState(TypedDict, total=False):
     choosing_category: Optional[str]  # which category is currently awaiting a pick
     category_options: Optional[list[CategoryOption]]  # this category's offered choices
     skipped_categories: list[str]  # optional categories the user (or auto-skip) dropped
+    standing_picks: dict[str, str]  # category -> vendor id to reuse at later functions ("use for every function")
     interaction_count: int  # picks + skips + reopens so far, bounded — see logistics.py
     price_bias: Optional[str]  # "cheaper" | "pricier" | None — one-shot steer for the
     # very next offer_next_category call, from a "show me cheaper options" request;

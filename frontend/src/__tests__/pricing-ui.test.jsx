@@ -59,7 +59,7 @@ describe("CategoryChoice", () => {
     const onChoose = vi.fn();
     render(<CategoryChoice category="venue" options={options} onChoose={onChoose} onSkip={() => {}} />);
     fireEvent.click(screen.getByText("Wadhwa Banquets"));
-    expect(onChoose).toHaveBeenCalledWith("venue", "lv-1");
+    expect(onChoose).toHaveBeenCalledWith("venue", "lv-1", false);
   });
 });
 

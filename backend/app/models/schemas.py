@@ -483,6 +483,9 @@ class ProfileRequest(BaseModel):
 class EventDetailsRequest(BaseModel):
     answers: dict[str, bool | str | list[str]] = Field(default_factory=dict)
     guests_csv: Optional[str] = None
+    # Several functions (Haldi, Sangeet, Wedding...; Day 1, Day 2): name, date, guest_count,
+    # venue_type each. Left out, the event stays a single function.
+    functions: Optional[list[dict]] = None
 
 
 class GuestListRequest(BaseModel):
@@ -508,6 +511,8 @@ class ClarificationReply(BaseModel):
 class ChooseVendorRequest(BaseModel):
     category: str
     vendor_id: str
+    # Book the same vendor for every other function still waiting on this category.
+    apply_to_all: bool = False
 
 
 class SkipCategoryRequest(BaseModel):
@@ -556,6 +561,10 @@ class PlanResponse(BaseModel):
     choosing_category: Optional[str] = None
     category_options: Optional[list[CategoryOption]] = None
     planned_categories: list[str] = Field(default_factory=list)
+    # The stop on screen is priced for this many guests and days (a function's own guest
+    # count; a photographer's day rate times the event's days).
+    choosing_guests: Optional[int] = None
+    choosing_days: int = 1
     essential_categories: list[str] = Field(default_factory=list)
     final_document: Optional[str] = None
     compliance_report: Optional[ComplianceReport] = None

@@ -585,7 +585,8 @@
   color: var(--text-primary);
 }
 
-.seg-btn.is-on {
+.seg-btn.is-on,
+.seg-btn.is-on:hover:not(:disabled) {
   background: var(--text-primary);
   color: #ffffff;
   border-color: var(--text-primary);
@@ -718,4 +719,61 @@
   color: var(--danger-text);
   font-size: 0.82rem;
   font-weight: 550;
+}
+
+/* Functions of a multi-day event: one row each (name, date, guests, at home). */
+.fn-rows {
+  list-style: none;
+  margin: 0.25rem 0 0.6rem;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.fn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.fn-name,
+.fn-guests input {
+  background: var(--surface-1);
+  color: var(--text-primary);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.6rem;
+  font: inherit;
+}
+.fn-name {
+  width: 11rem;
+  font-weight: 600;
+}
+.fn-name[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.fn-guests {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+.fn-guests input {
+  width: 5.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.fn-remove {
+  background: none;
+  border: none;
+  color: var(--text-faint);
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 0.2rem 0.4rem;
+  cursor: pointer;
+}
+.fn-remove:hover:not(:disabled) {
+  color: var(--danger-text);
+}
+.fn-row .details-date-error {
+  flex-basis: 100%;
 }

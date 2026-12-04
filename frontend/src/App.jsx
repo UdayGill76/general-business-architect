@@ -16,7 +16,7 @@ import {
   suggestBudget,
 } from "./api";
 import { agentTrail, deriveChoiceLiveState, deriveLiveState } from "./agents";
-import { choicePlural, choiceShort, choiceTitle } from "./categories";
+import { categoryLabel, choicePlural, choiceShort, choiceTitle } from "./categories";
 import AgentTurn from "./components/AgentTurn";
 import AnswerCard from "./components/AnswerCard";
 import Composer from "./components/Composer";
@@ -26,7 +26,7 @@ import MessageUser from "./components/MessageUser";
 import PendingTurn from "./components/PendingTurn";
 import NetworkBand from "./components/NetworkBand";
 import Sidebar from "./components/Sidebar";
-import { DocumentViewerContext } from "./documentViewer";
+import { DocumentViewerContext, documentView } from "./documentViewer";
 import { deriveTitle, loadConversations, newConversation, saveConversations } from "./storage";
 import { formatCurrency } from "./utils";
 import "./App.css";
@@ -197,12 +197,20 @@ export default function App() {
   const [docClosing, setDocClosing] = useState(false);
   const [docExpanded, setDocExpanded] = useState(false);
   const closeTimer = useRef(0);
+  // A document belongs to the conversation it was opened from: the panel and the reopen
+  // tab only show inside that conversation, however the user leaves it (switch, new,
+  // delete), so a finished plan's paperwork never appears on a fresh chat.
+  const [docOwner, setDocOwner] = useState(null);
+  const activeIdRef = useRef(activeId);
+  activeIdRef.current = activeId;
   const openDocument = useCallback((doc) => {
     window.clearTimeout(closeTimer.current);
     setDocClosing(false);
     setOpenDoc(doc);
     setLastDoc(doc);
+    setDocOwner(activeIdRef.current);
   }, []);
+  const { panel: shownDoc, reopen: reopenDoc } = documentView({ owner: docOwner, activeId, openDoc, lastDoc });
   // Hiding slides the panel out first, then unmounts it; the last document stays one click
   // away on the reopen tab.
   const closeDocument = useCallback(() => {
@@ -380,15 +388,17 @@ export default function App() {
     }
   }
 
-  async function handleChooseVendor(category, vendorId) {
+  async function handleChooseVendor(category, vendorId, applyToAll = false) {
     setError(null);
-    setPending({ reached: agentTrail(lastPlan.history), active: "logistics", label: `Locking in ${category}…` });
+    const what = categoryLabel(category).toLowerCase();
+    setPending({ reached: agentTrail(lastPlan.history), active: "logistics",
+      label: applyToAll ? `Booking the ${what} for every function…` : `Locking in ${what}…` });
     setLoading(true);
     const startedAt = Date.now();
 
     try {
       const onEvent = (event) => setPending(deriveChoiceLiveState(event));
-      const result = await chooseVendorStream(active.requestId, category, vendorId, onEvent);
+      const result = await chooseVendorStream(active.requestId, category, vendorId, onEvent, applyToAll);
       await waitMinDisplay(startedAt);
       appendMessage({ id: crypto.randomUUID(), role: "assistant", plan: result });
       patchActive({ requestId: result.request_id, ...(active.titleIsCustom ? {} : { title: deriveTitle(result, active.title) }) });
@@ -400,7 +410,7 @@ export default function App() {
     }
   }
 
-  async function handleSubmitDetails(answers, guestsCsv) {
+  async function handleSubmitDetails(answers, guestsCsv, functions = null) {
     setError(null);
     setPending({ reached: agentTrail(lastPlan.history), active: "compliance", label: "Compliance is applying your answers…" });
     setLoading(true);
@@ -408,7 +418,7 @@ export default function App() {
 
     try {
       const onEvent = (event) => setPending(deriveChoiceLiveState(event));
-      const result = await submitDetailsStream(active.requestId, answers, guestsCsv, onEvent);
+      const result = await submitDetailsStream(active.requestId, answers, guestsCsv, onEvent, functions);
       await waitMinDisplay(startedAt);
       appendMessage({ id: crypto.randomUUID(), role: "assistant", plan: result });
     } catch (err) {
@@ -659,7 +669,7 @@ export default function App() {
         onToggleCollapsed={() => setSidebarCollapsed((v) => !v)}
       />
 
-      <div className={`main-area ${openDoc ? "has-doc" : ""}`}>
+      <div className={`main-area ${shownDoc ? "has-doc" : ""}`}>
       <div className="chat-column">
         <NetworkBand
           reached={band.reached}
@@ -713,24 +723,24 @@ export default function App() {
           choosingNoun={choosingNoun}
         />
       </div>
-      {openDoc && (
+      {shownDoc && (
         <DocumentPanel
-          doc={openDoc}
+          doc={shownDoc}
           expanded={docExpanded}
           closing={docClosing}
           onToggleExpanded={toggleDocExpanded}
           onClose={closeDocument}
         />
       )}
-      {!openDoc && lastDoc && (
-        <button type="button" className="doc-reopen" onClick={() => openDocument(lastDoc)} title={`Reopen ${lastDoc.title}`}>
+      {reopenDoc && (
+        <button type="button" className="doc-reopen" onClick={() => openDocument(reopenDoc)} title={`Reopen ${reopenDoc.title}`}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"
             strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" />
             <path d="M15 5v14" />
             <path d="M11 10l-2 2 2 2" />
           </svg>
-          <span>{lastDoc.title}</span>
+          <span>{reopenDoc.title}</span>
         </button>
       )}
       </div>

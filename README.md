@@ -203,6 +203,14 @@ in 481 cities) with a price range. The RAG index covers 37,336 documents.
   religious/puja, concert, private party and other each get their own vendor categories (for example sound
   and AV, cake, pandit and samagri, security, printing) and their own list of essentials. Fests and concerts
   are offered halls and grounds for hire at a flat rent instead of per-plate banquets.
+- **Several functions** (`backend/app/planning/slots.py`): the event-details card can add functions to any
+  event (Haldi, Mehendi, Sangeet, Wedding, Reception; Day 1, Day 2, Gala dinner; or your own), each with its
+  own date, guest count and "at home". Each function gets its own venue, catering, decor and sound stops at
+  its own guest count (no venue for a function at home); photography, printing and cake are booked once, a
+  photographer's day rate counted for each day. The reserve check covers every function's remaining stops,
+  so the whole multi-day plan stays within budget. "Use my pick for every function" reuses a pick at later
+  functions when it still fits and isn't already covered (a venue with food included). The cost breakdown
+  shows a subtotal per function.
 - **Open vendor list** (`backend/app/data/vendors/osm_vendors.json.gz`): real named venues, caterers,
   bakeries, photographers, florists and printers across India from OpenStreetMap, built by
   `backend/scripts/extract_osm_vendors.py` from the free Geofabrik India extract. Map data has no prices,

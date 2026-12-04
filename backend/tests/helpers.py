@@ -10,7 +10,7 @@ def walk_to_approval(state):
     setup, not ones exercising the interactive choice flow itself (see
     test_choice_flow.py for those)."""
     steps = 0
-    while state["status"] == PlanStatus.CHOOSING_VENDOR and steps < 10:
+    while state["status"] == PlanStatus.CHOOSING_VENDOR and steps < 60:
         steps += 1
         category = state["choosing_category"]
         vendor_id = state["category_options"][0].vendor.id

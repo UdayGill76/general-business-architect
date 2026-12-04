@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { categoryLabel, lineItemGroup, lineItemName } from "../categories";
+import { categoryLabel, lineItemGroup, lineItemName, lineItemStop, stopFunctionName } from "../categories";
 import { formatCurrency } from "../utils";
 
 // The plan as a journey ticket: the items on the left, each hung on the line of the agent
@@ -68,8 +68,11 @@ function AlertIcon() {
   );
 }
 
-function itemSub(item) {
-  if (item.kind === "vendor") return categoryLabel(lineItemGroup(item));
+function itemSub(item, taskSpec) {
+  if (item.kind === "vendor") {
+    const fn = stopFunctionName(lineItemStop(item), taskSpec);
+    return fn ? `${fn} · ${categoryLabel(lineItemGroup(item))}` : categoryLabel(lineItemGroup(item));
+  }
   if (item.kind === "buffer") return "Set aside by Financial";
   return item.sub || "";
 }
@@ -150,7 +153,7 @@ export default function ProposalCard({ taskSpec, proposal, partial = false, coll
           <ul className="ticket-items">
             {rows.map((item) => (
               <li
-                key={`${item.kind}-${item.vendor_id || item.source_ref}-${item.label || ""}`}
+                key={`${item.kind}-${item.vendor_id || item.source_ref}-${item.label || ""}-${item.function_id || ""}`}
                 className="ticket-item"
                 style={{ "--item-line": `var(--agent-${LINE_FOR_KIND[item.kind] || "financial"})` }}
               >
@@ -158,7 +161,7 @@ export default function ProposalCard({ taskSpec, proposal, partial = false, coll
                 <span className="ticket-item-what">
                   <span className="ticket-item-name">{lineItemName(item)}</span>
                   <span className="ticket-item-sub">
-                    {itemSub(item)}
+                    {itemSub(item, taskSpec)}
                     {item.price_basis === "listed" && item.price_source_url && (
                       <>
                         {" · "}
@@ -178,7 +181,7 @@ export default function ProposalCard({ taskSpec, proposal, partial = false, coll
                     </span>
                   )}
                   {onChangeCategory && item.kind === "vendor" && (
-                    <button type="button" className="change-category-btn" onClick={() => onChangeCategory(item.category)}>
+                    <button type="button" className="change-category-btn" onClick={() => onChangeCategory(lineItemStop(item))}>
                       Change
                     </button>
                   )}

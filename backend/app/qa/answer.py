@@ -387,7 +387,8 @@ def answer_savings(q: str, state) -> Answer:
                              category=_v(li.category)) for _, li, _ in ideas[:2]]
                if status == "awaiting_approval" else [])
     if status == "choosing_vendor" and state.get("choosing_category"):
-        current = CATEGORY_LABELS.get(state["choosing_category"], state["choosing_category"])
+        bare = state["choosing_category"].partition("@")[0]  # "decor@sangeet" -> decor
+        current = CATEGORY_LABELS.get(bare, bare)
         actions.append(AnswerAction(kind="message", label=f"Show cheaper {current} options",
                                     message=f"Show cheaper {current} options"))
     if ideas:

@@ -27,11 +27,12 @@ def render_template_narrative(state: GBAState) -> str:
         "| Category | Vendor | Cost |",
         "|---|---|---|",
     ]
+    names = {f.id: f.name for f in state["task_spec"].functions} if len(state["task_spec"].functions) > 1 else {}
     for item in proposal.line_items:
-        lines.append(
-            f"| {item.group_key.replace('_', ' ').title()} | {item.display_name} | "
-            f"{inr(item.subtotal)} |"
-        )
+        group = item.group_key.replace('_', ' ').title()
+        if item.is_vendor and item.function_id in names:
+            group = f"{names[item.function_id]} · {group}"
+        lines.append(f"| {group} | {item.display_name} | {inr(item.subtotal)} |")
 
     lines += [
         "",

@@ -113,7 +113,16 @@ export default function FormsPanel({ plan, onPlanUpdate }) {
           ))}
         </ul>
       ) : (
-        <p className="ws-faint">No paper forms apply yet. Portal applications get a data sheet in the documents pack.</p>
+        // Only Delhi marriage registration has fillable official forms in the registry so far;
+        // say so, so an empty tab on any other plan doesn't read as broken.
+        <div className="ws-card">
+          <p className="ws-callout-title">No fillable form for this plan</p>
+          <p className="ws-faint">
+            GEP can fill official forms for marriage registration in Delhi (Hindu Marriage Act and Special Marriage
+            Act). This plan's permits are listed in the Permits tab, and the details each application asks for are in
+            Documents → Permit pack.
+          </p>
+        </div>
       )}
 
       {req.questions.length > 0 && (
