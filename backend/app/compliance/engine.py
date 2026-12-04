@@ -17,7 +17,7 @@ from app.models.schemas import (
 
 NOTICE = (
     "Rules vary by state and change over time. Confirm every requirement, fee and form with the "
-    "issuing authority before acting. This is not legal advice. GBA never submits anything on your behalf."
+    "issuing authority before acting. This is not legal advice. GEP never submits anything on your behalf."
 )
 
 ASSUMABLE_FACTS = {
@@ -235,10 +235,10 @@ def _verification(entry: RegistryEntry) -> str:
     if entry.status == "conflict":
         return f"Checked on {entry.verified_on}: official sources contradict each other. Contact the office named below."
     if entry.fee.estimate:
-        return ("Unverified: no published fee was found, so the amount is a GBA planning estimate (basis in the fee note). "
+        return ("Unverified: no published fee was found, so the amount is a GEP planning estimate (basis in the fee note). "
                 "Confirm the real fee with the authority.")
     if entry.fee.has_amount():
-        return ("Unverified: the fee comes from a secondary source, not an official page. GBA reserves it provisionally; "
+        return ("Unverified: the fee comes from a secondary source, not an official page. GEP reserves it provisionally; "
                 "confirm it with the authority.")
     return "Unverified: not confirmed on an official source. Confirm with the authority before relying on it."
 
@@ -324,12 +324,12 @@ def evaluate_compliance(task_spec: TaskSpec, venue: Optional[Vendor] = None, tod
             jurisdictions.append(generic.model_copy(update={
                 "entries": [e for e in generic.entries if e.id not in own.replaces_generic]}))
     elif code:
-        coverage_note = f"{name} rules are not in GBA's registry yet. Only national items were checked."
+        coverage_note = f"{name} rules are not in GEP's registry yet. Only national items were checked."
     else:
         place = task_spec.city or "an unspecified city"
         where = f"{place}, {task_spec.state}" if task_spec.state and task_spec.state != place else place
         coverage_note = (
-            f"GBA has no state or city registry for {where}. National items were checked, plus generic versions "
+            f"GEP has no state or city registry for {where}. National items were checked, plus generic versions "
             "of the permissions most states require, which are not verified for this state. Ask the local "
             "police station and the municipal body which event permissions apply there."
         )

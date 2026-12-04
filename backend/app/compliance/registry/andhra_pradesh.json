@@ -6,7 +6,7 @@
     "gen.liquor.occasional",
     "gen.liquor.prohibited"
   ],
-  "note": "For Andhra Pradesh, GBA has researched the state's one-day liquor licence (checked 2026-12-04, from news reports and secondary guides, not the official gazette, so it is unverified). Loudspeaker, procession, fire and entertainment permissions are still the generic versions most states use. Confirm everything with the district excise office, the police station and the municipal body.",
+  "note": "For Andhra Pradesh, GEP has researched the state's one-day liquor licence (checked 2026-12-04, from news reports and secondary guides, not the official gazette, so it is unverified). Loudspeaker, procession, fire and entertainment permissions are still the generic versions most states use. Confirm everything with the district excise office, the police station and the municipal body.",
   "cities": [],
   "entries": [
     {
@@ -41,7 +41,7 @@
         },
         "amount": 7500,
         "estimate": true,
-        "note": "GBA planning estimate: no current EP-1 fee is published. A 2005-era schedule gave Rs 1,875 a day in places of up to 10,000 people, with higher rates for larger towns."
+        "note": "GEP planning estimate: no current EP-1 fee is published. A 2005-era schedule gave Rs 1,875 a day in places of up to 10,000 people, with higher rates for larger towns."
       },
       "lead_time": {
         "note": "No published lead time found; apply several days ahead."
@@ -52,7 +52,7 @@
       "verified_on": null,
       "review_after": "2027-04-01",
       "caveats": [
-        "The fee is a GBA estimate; ask the district Prohibition and Excise office."
+        "The fee is a GEP estimate; ask the district Prohibition and Excise office."
       ],
       "sources": [
         {

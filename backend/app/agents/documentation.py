@@ -41,7 +41,7 @@ def render_template_narrative(state: GBAState) -> str:
         "",
         f"Negotiated over {state.get('negotiation_round', 0)} round(s) and approved by the client.",
         "",
-        f"Thank you for choosing General Business Architect to plan your {task_spec.occasion}. "
+        f"Thank you for choosing General Event Planner to plan your {task_spec.occasion}. "
         "We look forward to making it a success.",
     ]
     return "\n".join(lines)

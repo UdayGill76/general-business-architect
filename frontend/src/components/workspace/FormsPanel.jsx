@@ -68,12 +68,12 @@ export default function FormsPanel({ plan, onPlanUpdate }) {
     <div className="ws-stack">
       <p className="ws-notice">{req.notice}</p>
       <p className="ws-meta">
-        GBA fills these on your computer only. Your details are encrypted at rest, never sent to the AI model, and deleted
+        GEP fills these on your computer only. Your details are encrypted at rest, never sent to the AI model, and deleted
         {req.delete_after ? ` on ${req.delete_after}` : " 30 days after the event"} or whenever you choose.
       </p>
 
       <p className="ws-faint">
-        GBA prints your answers directly onto the official government form, ready to print and sign. A companion sheet
+        GEP prints your answers directly onto the official government form, ready to print and sign. A companion sheet
         lists the same answers line by line as a backup. Both also appear under Documents → Permit pack.
       </p>
       {req.forms.length > 0 ? (

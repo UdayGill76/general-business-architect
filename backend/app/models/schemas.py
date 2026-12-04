@@ -414,7 +414,7 @@ class ComplianceQuestion(BaseModel):
 
 
 class NotNeededPermit(BaseModel):
-    """A permit GBA checked for this kind of event that the plan, as described, does not
+    """A permit GEP checked for this kind of event that the plan, as described, does not
     need, with what keeps it that way. Listed in the permit pack so a pack with nothing
     to file still shows what was checked."""
 

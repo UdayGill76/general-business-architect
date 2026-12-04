@@ -125,7 +125,7 @@ def to_html(source: Path, title: str) -> str:
     return (
         f"<!doctype html><html><head><meta charset='utf-8'><title>{html.escape(title)}</title>"
         f"<style>{_font_faces()}{CSS}{extra}</style></head><body>"
-        f"<header class='doc'><span class='brand'>General Business Architect</span><span class='title'>{html.escape(title)}</span></header>"
+        f"<header class='doc'><span class='brand'>General Event Planner</span><span class='title'>{html.escape(title)}</span></header>"
         f"{body}</body></html>"
     )
 

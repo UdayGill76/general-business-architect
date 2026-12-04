@@ -11,7 +11,7 @@ const estimate = {
   agent: "logistics",
   text: "For 80 guests over 4 hours…",
   source_kind: "estimate",
-  source_label: "GBA estimate, worked out from the assumptions shown",
+  source_label: "GEP estimate, worked out from the assumptions shown",
   rows: [{ label: "Beer", value: "72 bottles", note: "650 ml" }],
   assumptions: [{ key: "guests", label: "Guests", value: 80, unit: "guests", min: 1, max: 20000, step: 1 }],
   calculator: "alcohol",
@@ -30,7 +30,7 @@ describe("AnswerCard", () => {
   it("names the agent and the source, and shows the rows", () => {
     render(<AnswerCard answer={estimate} canOpenTabs={false} />);
     expect(screen.getByText("Logistics")).toBeTruthy();
-    expect(screen.getByText(/GBA estimate/)).toBeTruthy();
+    expect(screen.getByText(/GEP estimate/)).toBeTruthy();
     expect(screen.getByText("72 bottles")).toBeTruthy();
     // Workspace tabs exist only after approval.
     expect(screen.queryByText("See the liquor permit rules")).toBeNull();

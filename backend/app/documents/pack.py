@@ -67,7 +67,7 @@ def _permit_index(form_rows: list[str], report) -> str:
     filed = form_rows[6:]  # rows after the heading, notice and table header
     lines = ["# Permit pack", "", f"> {NOTICE}", ""]
     where = report.jurisdiction_name or "your state"
-    lines += [f"Checked against GBA's permit rules for {where} and national rules on {report.evaluated_on}.", ""]
+    lines += [f"Checked against GEP's permit rules for {where} and national rules on {report.evaluated_on}.", ""]
     lines += ["## Forms and portal sheets to file", ""]
     if filed:
         lines += form_rows[4:] + [""]
@@ -82,7 +82,7 @@ def _permit_index(form_rows: list[str], report) -> str:
         lines.append("")
     if report.not_needed:
         lines += ["## Not needed for this event", "",
-                  "GBA checked these and your answers rule them out. If the plan changes, check again.", "",
+                  "GEP checked these and your answers rule them out. If the plan changes, check again.", "",
                   "| Permit | Authority | Stays unnecessary while |", "|---|---|---|"]
         for n in report.not_needed:
             keep = (n.avoided_by[:1].upper() + n.avoided_by[1:]) if n.avoided_by else "The event stays as described"
@@ -117,7 +117,7 @@ def _attachments_checklist(report, proposal, task_spec) -> str:
         named = not (li.vendor_id or "").startswith("range:")
         who = li.vendor_name if named else f"the {what} supplier you book"
         keep.append(f"Written quote or invoice from {who} ({what}), matching the price in the plan" if named else
-                    f"Written quote from {who}; GBA planned a price range here, so compare it with the plan")
+                    f"Written quote from {who}; GEP planned a price range here, so compare it with the plan")
         if li.category == VendorCategory.CATERING:
             owner = f"{who}'" if who.endswith("s") else f"{who}'s"
             keep.append(f"Copy of {owner} FSSAI licence or registration, valid on the event date")

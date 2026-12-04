@@ -96,7 +96,7 @@ def test_city_with_listings_offers_only_real_venues(listed_source):
 
 
 def test_city_without_listings_offers_ranges_never_a_made_up_price(listed_source):
-    # A town with no listings on any site GBA collects from (Ooty now has some).
+    # A town with no listings on any site GEP collects from (Ooty now has some).
     spec = TaskSpec(raw_request="wedding in Kasauli", city="Kasauli", guest_count=150, budget=1_200_000)
     for category in VendorCategory:
         options = get_candidates(category, spec)

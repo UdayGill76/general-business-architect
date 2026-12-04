@@ -81,7 +81,7 @@ const splitNumber = (value, digits, size) => {
   return { negative: value < 0 && Number(fixed) !== 0, int, frac };
 };
 
-// GBA change: separator "indian" groups the way rupee amounts are written (1,20,00,000).
+// GEP change: separator "indian" groups the way rupee amounts are written (1,20,00,000).
 const group = (int, separator) => {
   if (separator === 'indian') {
     const last3 = int.slice(-3);

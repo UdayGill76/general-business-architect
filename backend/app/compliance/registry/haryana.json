@@ -6,7 +6,7 @@
     "gen.liquor.occasional",
     "gen.liquor.prohibited"
   ],
-  "note": "For Haryana, GBA has researched the state's one-day liquor licence (checked 2026-12-04, from news reports and secondary guides, not the official gazette, so it is unverified). Loudspeaker, procession, fire and entertainment permissions are still the generic versions most states use. Confirm everything with the district excise office, the police station and the municipal body.",
+  "note": "For Haryana, GEP has researched the state's one-day liquor licence (checked 2026-12-04, from news reports and secondary guides, not the official gazette, so it is unverified). Loudspeaker, procession, fire and entertainment permissions are still the generic versions most states use. Confirm everything with the district excise office, the police station and the municipal body.",
   "cities": [],
   "entries": [
     {
@@ -41,7 +41,7 @@
         },
         "amount": 7500,
         "estimate": true,
-        "note": "GBA planning estimate: the official 2025-27 fee for L-12A and L-12A-C was not found (guides warn that most quote fees replaced in June 2025), so GBA reserves the generic Rs 7,500."
+        "note": "GEP planning estimate: the official 2025-27 fee for L-12A and L-12A-C was not found (guides warn that most quote fees replaced in June 2025), so GEP reserves the generic Rs 7,500."
       },
       "lead_time": {
         "note": "No published lead time found; apply several days ahead."
@@ -52,7 +52,7 @@
       "verified_on": null,
       "review_after": "2027-04-01",
       "caveats": [
-        "The fee is a GBA estimate, not a published Haryana rate."
+        "The fee is a GEP estimate, not a published Haryana rate."
       ],
       "sources": [
         {

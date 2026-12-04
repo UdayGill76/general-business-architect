@@ -1,5 +1,5 @@
 """Rule-based natural-language intent parsing. This is the "mock" LLM provider's
-implementation — it requires no API key and is what lets the whole GBA pipeline run
+implementation — it requires no API key and is what lets the whole GEP pipeline run
 end-to-end out of the box (per project decision: mock-first, real LLMs wired in later
 without changing any agent code, since agents only depend on the LLMProvider
 interface, not on a specific backend).

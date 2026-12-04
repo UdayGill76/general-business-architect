@@ -156,7 +156,7 @@ export default function GuestsPanel({ plan, onPlanUpdate, busy }) {
       {giftPlan && editable && !budgetLocked && (
         <div className="ws-card">
           <p className="ws-callout-title">Unit prices</p>
-          <p className="ws-faint">Prices marked "estimate" are GBA's placeholders. Replace them with your shop's quotes.</p>
+          <p className="ws-faint">Prices marked "estimate" are GEP's placeholders. Replace them with your shop's quotes.</p>
           <div className="ws-grid">
             {Object.values(giftPlan.catalog).map((item) => (
               <label key={item.key} className="ws-field">

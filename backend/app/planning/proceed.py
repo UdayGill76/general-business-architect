@@ -3,7 +3,7 @@ proceed", "oh then its cool bro"), typed while the plan waits for approval.
 
 Deterministic on purpose: such a message is not a change request, and a model asked
 "which category does this change?" can only answer badly. Accepting is not approving:
-GBA replies with an Approve button and the person still presses it (the human-approval
+GEP replies with an Approve button and the person still presses it (the human-approval
 checkpoint in the SRS stays explicit)."""
 
 import re

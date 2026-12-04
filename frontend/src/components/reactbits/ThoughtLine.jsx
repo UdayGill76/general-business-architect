@@ -3,7 +3,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { animate, useReducedMotion } from 'motion/react';
-// GBA change: the three Hugeicons glyphs are inline SVGs instead, so the project
+// GEP change: the three Hugeicons glyphs are inline SVGs instead, so the project
 // doesn't take on two icon packages for three icons. Everything else is upstream.
 const Svg = ({ size = '1em', strokeWidth = 2, children }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth}

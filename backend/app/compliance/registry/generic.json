@@ -1,7 +1,7 @@
 {
   "code": "IN-ANY",
-  "name": "Any state without a GBA registry (generic)",
-  "note": "GBA has not researched this state's rules. These are the permissions most states require for these situations, written generically: the authority, form and fee differ by state and district. Every fee here is a GBA planning estimate taken from the matching rules GBA does have for Delhi, Chandigarh and Punjab. Ask the local police station, the District Magistrate's office and the municipal body before booking.",
+  "name": "Any state without a GEP registry (generic)",
+  "note": "GEP has not researched this state's rules. These are the permissions most states require for these situations, written generically: the authority, form and fee differ by state and district. Every fee here is a GEP planning estimate taken from the matching rules GEP does have for Delhi, Chandigarh and Punjab. Ask the local police station, the District Magistrate's office and the municipal body before booking.",
   "cities": [],
   "entries": [
     {
@@ -27,7 +27,7 @@
         "reserve": "mandatory",
         "amount": 500,
         "estimate": true,
-        "note": "GBA planning estimate: Delhi, Chandigarh and Punjab entries all reserve Rs 500, from a non-official guide citing Rs 50-500 application fees.",
+        "note": "GEP planning estimate: Delhi, Chandigarh and Punjab entries all reserve Rs 500, from a non-official guide citing Rs 50-500 application fees.",
         "source": {
           "title": "ShadiVivah blog: Wedding sound system and DJ permission rules in India (cites ₹50–₹500 application fees)",
           "url": "https://shadivivah.co.in/blog/wedding-sound-system-and-dj-permission-rules-in-india",
@@ -90,7 +90,7 @@
         "reserve": "mandatory",
         "amount": 7500,
         "estimate": true,
-        "note": "GBA planning estimate: the median of the one-day function permit fees in GBA's registry (Punjab L-50A Rs 2,000; Chandigarh L-42 Rs 5,000-10,000; Delhi P-10 Rs 7,500-15,000).",
+        "note": "GEP planning estimate: the median of the one-day function permit fees in GEP's registry (Punjab L-50A Rs 2,000; Chandigarh L-42 Rs 5,000-10,000; Delhi P-10 Rs 7,500-15,000).",
         "source": {
           "title": "Delhi Excise: P-10 and P-13",
           "url": "https://excise.delhi.gov.in/hi/node/1065",
@@ -148,7 +148,7 @@
       "format": "unknown",
       "status": "unverified",
       "caveats": [
-        "Lakshadweep was historically dry but changed its rules in 2026; GBA could not confirm the current position."
+        "Lakshadweep was historically dry but changed its rules in 2026; GEP could not confirm the current position."
       ],
       "sources": [
         {
@@ -186,7 +186,7 @@
         "reserve": "none",
         "amount": 0,
         "estimate": true,
-        "note": "No fee is reserved: neither Delhi's nor Chandigarh's procession permission in GBA's registry has a published fee.",
+        "note": "No fee is reserved: neither Delhi's nor Chandigarh's procession permission in GEP's registry has a published fee.",
         "source": {
           "title": "Delhi Traffic Police: Traffic No Objection Certificate (NOC), as indexed by search (page now returns 404)",
           "url": "https://traffic.delhipolice.gov.in/traffic-no-objection-certificate-noc",
@@ -224,7 +224,7 @@
         "reserve": "mandatory",
         "amount": 4000,
         "estimate": true,
-        "note": "GBA planning estimate between the Delhi pandal fee (Rs 3,000) and the Punjab estimate (Rs 5,000) in GBA's registry.",
+        "note": "GEP planning estimate between the Delhi pandal fee (Rs 3,000) and the Punjab estimate (Rs 5,000) in GEP's registry.",
         "source": {
           "title": "Delhi Fire Service: Temporary Structures",
           "url": "https://dfs.delhi.gov.in/dfs/temporary-structures",
@@ -261,7 +261,7 @@
         "reserve": "mandatory",
         "amount": 10000,
         "estimate": true,
-        "note": "GBA planning estimate matching the Delhi public amusement entry in GBA's registry.",
+        "note": "GEP planning estimate matching the Delhi public amusement entry in GEP's registry.",
         "source": {
           "title": "Deccan Herald, 2024: Delhi LG launches public amusement portal (reports MCD fees of ₹15,000 registration and ₹10,000 annual for recreational licences)",
           "url": "https://www.deccanherald.com/india/delhi/delhi-lg-launches-public-amusement-portal-to-streamline-licensing-processes-3097369",

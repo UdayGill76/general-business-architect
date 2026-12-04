@@ -483,7 +483,7 @@ def get_documents_zip(request_id: str) -> Response:
     if not list_documents(request_id):
         raise HTTPException(status_code=404, detail="No documents generated yet")
     return Response(zip_documents(request_id), media_type="application/zip",
-                    headers={"Content-Disposition": f'attachment; filename="gba_{request_id[:8]}_documents.zip"'})
+                    headers={"Content-Disposition": f'attachment; filename="gep_{request_id[:8]}_documents.zip"'})
 
 
 @router.get("/cards/templates", response_model=list[CardTemplateInfo])

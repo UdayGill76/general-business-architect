@@ -1,4 +1,4 @@
-# General Business Architect (GBA)
+# General Event Planner (GEP)
 
 Multi-agent system that turns a natural-language event-planning request into a
 complete, budget-compliant, human-approved proposal. Capstone project CPG 2026-117, Thapar Institute of Engineering and
@@ -110,11 +110,11 @@ Opens on `http://localhost:5173`, talks to the backend at `http://localhost:8000
   - **your plan**: totals, the biggest cost, "what if we drop the DJ" or "what if 400 guests"
   - **the vendor's own page**: spaces, indoor/outdoor, parking, rooms, alcohol and DJ policy, read once per
     vendor when asked and saved for 30 days (`app/qa/vendor_pages.py`)
-  - **GBA estimates**: drinks, food, seating, parking, generator size, staff, return gifts and rooms, worked
+  - **GEP estimates**: drinks, food, seating, parking, generator size, staff, return gifts and rooms, worked
     out in plain arithmetic from assumptions the card shows and lets you change (`app/qa/calculators.py`)
   - **permit rules**: which permits in your plan match, and which would apply if your answers changed
   - **listed prices**: where you could save, and whether a price is high for that city
-  - **typical booking lead times**, your guest list, and how to use GBA
+  - **typical booking lead times**, your guest list, and how to use GEP
   - **general guidance** for weather and customs, clearly labelled and only when Gemini is reachable
   Clear questions are routed by pattern with no LLM call; only unclear ones cost one lite-model call to
   classify. No answer changes the plan: follow-ups ("Show cheaper options") go through the normal flow.
@@ -141,7 +141,7 @@ Opens on `http://localhost:5173`, talks to the backend at `http://localhost:8000
 Research notes, decisions and the source of every legal item: `docs/compliance/PHASE3_PROPOSAL.md`.
 Proposed SRS wording for the new scope: `docs/compliance/SRS_SCOPE_UPDATE.md`.
 
-Nothing GBA produces is sent to guests or authorities. Every legal output carries the notice that rules
+Nothing GEP produces is sent to guests or authorities. Every legal output carries the notice that rules
 vary by state, must be confirmed with the issuing authority, and are not legal advice.
 
 ## Vendor prices and locations
@@ -160,7 +160,7 @@ vary by state, must be confirmed with the issuing authority, and are not legal a
   (per plate, or flat), the cheaper listing is kept and the others are noted as "also listed on …".
   Names are matched loosely ("Amanda at Hotel Amanda" and "Hotel Amanda" are one vendor). Hand-checked
   rows always win.
-- **Ranges where nothing is listed** (`app/data/pricing/ranges.json`): GBA shows a budget / mid / premium range,
+- **Ranges where nothing is listed** (`app/data/pricing/ranges.json`): GEP shows a budget / mid / premium range,
   never a made-up single price. Ranges are the 10th–90th percentile of the listed prices in cities of the same
   tier, computed by `backend/scripts/build_listed_vendors.py` (no hand-typed numbers). The plan uses a range's
   midpoint, shows the full range, and the Financial Agent warns if the high end would break the budget.
@@ -169,7 +169,7 @@ vary by state, must be confirmed with the issuing authority, and are not legal a
   the same city. Each site gets one request every 8–10 seconds; a site that rate-limits twice stops and
   the others carry on. Only public business facts are kept (name, listed price and unit, rating, review
   count, capacity, link): no photos, reviews or contacts. WedMeGood and BookEventz ask for reference use
-  and no AI training; GBA uses the data only as cited reference. BookEventz and WeddingBazaar show no
+  and no AI training; GEP uses the data only as cited reference. BookEventz and WeddingBazaar show no
   prices on their list pages and are not collected; Justdial's terms forbid it.
   - Run or resume: `python -u scripts/collect_vendors.py 300` (already collected pages are skipped)
   - Progress: `python scripts/collect_vendors.py --status`
@@ -218,7 +218,7 @@ in 481 cities) with a price range. The RAG index covers 37,336 documents.
   requests tries the fast lite models first (`gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`: answers in
   1–2 s); writing the plan summary tries the larger `gemini-3.6-flash` first. A model that fails or times
   out is skipped for `LLM_COOLDOWN_SECONDS` (30 s) while the others keep answering; only when every model
-  fails does GBA fall back to rule-based parsing. A spent key moves on to the next key. Short requests the
+  fails does GEP fall back to rule-based parsing. A spent key moves on to the next key. Short requests the
   rules fully understand skip the LLM.
 - **Any town in India**: besides the HRA list and ~1,200 cities, `backend/app/data/places.py` knows district
   towns and destinations that list missed (Ambala, Kurukshetra, Haldwani, Ayodhya, Jalgaon, Itanagar and

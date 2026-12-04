@@ -12,11 +12,11 @@ from datetime import date
 from pathlib import Path
 
 CACHE_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "vendor_pages"
-USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) GBA-capstone-research/0.1 (academic prototype, reference use)"
+USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) GEP-capstone-research/0.1 (academic prototype, reference use)"
 MAX_AGE_SECONDS = 30 * 24 * 3600
 ALLOWED_HOSTS = ("wedmegood.com", "weddingwire.in", "venuelook.com", "weddingbazaar.com")
 # Site navigation and footers carry no facts about the vendor; these markers start the
-# useful part of the page on the sites GBA collects from.
+# useful part of the page on the sites GEP collects from.
 START_MARKERS = ("Areas Available", "Starting Price", "About", "Frequently asked questions")
 
 
@@ -35,7 +35,7 @@ def _trim(text: str, limit: int = 12000) -> str:
 
 def page_text(url: str) -> tuple[str | None, str | None]:
     """(text, checked_on) for a vendor page, from the cache or one fetch. (None, None)
-    when the URL is not a vendor site GBA collects from, or the page cannot be read."""
+    when the URL is not a vendor site GEP collects from, or the page cannot be read."""
     if not url or not any(host in url for host in ALLOWED_HOSTS):
         return None, None
     CACHE_DIR.mkdir(parents=True, exist_ok=True)

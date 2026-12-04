@@ -4,7 +4,7 @@ import { recalculate } from "../api";
 
 // One answer to a question typed in the chat, in its own card right under the question.
 // The header says which agent answered and where the answer came from (the plan, a
-// vendor's own page, a GBA estimate, the permit rules, general guidance); estimates show
+// vendor's own page, a GEP estimate, the permit rules, general guidance); estimates show
 // their assumptions, which the reader can change to recompute (plain arithmetic on the
 // server, no AI). Follow-ups go through the normal flow: they never edit the plan directly.
 

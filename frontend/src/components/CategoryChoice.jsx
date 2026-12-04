@@ -100,7 +100,7 @@ function OptionLinks({ vendor, onReportClosed, disabled }) {
       {onReportClosed &&
         (confirming ? (
           <span className="category-option-closed-confirm">
-            Remove {vendor.name} from GBA?
+            Remove {vendor.name} from GEP?
             <button type="button" onClick={() => onReportClosed(vendor)} disabled={disabled}>
               Yes, it has closed
             </button>

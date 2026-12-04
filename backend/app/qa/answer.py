@@ -2,7 +2,7 @@
 
 - plan, savings, compare, guests: the plan and the listed prices, in plain arithmetic
 - quantities: the calculators (app/qa/calculators.py)
-- permits: the plan's compliance report and GBA's permit registry
+- permits: the plan's compliance report and GEP's permit registry
 - vendor: the vendor's own page (app/qa/vendor_pages.py), read by the LLM when available
 - timing: typical booking lead times and the plan's permit deadlines
 - weather, etiquette: the LLM's general knowledge, labelled as general guidance
@@ -352,7 +352,7 @@ def answer_permits(q: str, state) -> Answer:
         text = ("Nothing in your plan needs this yet, because of how the event-details questions were answered. "
                 "If that changes, these rules would apply:")
     else:
-        text = "I couldn't find a permit rule for that in GBA's registry. Ask the local police station or municipal office."
+        text = "I couldn't find a permit rule for that in GEP's registry. Ask the local police station or municipal office."
     text += " Rules change; confirm with the issuing authority. This is not legal advice."
     actions = [AnswerAction(kind="open_tab", label="Open the Permits tab", tab="permits")] if items else []
     return Answer(question=q, group="permits", agent="compliance", source_kind="permits", source_url=url, text=text,

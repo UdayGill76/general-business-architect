@@ -85,7 +85,7 @@ def test_downloads_are_cached_and_pinned():
 
 
 def test_changed_official_form_is_refused():
-    with pytest.raises(OfficialFormError, match="has changed since GBA mapped it"):
+    with pytest.raises(OfficialFormError, match="has changed since GEP mapped it"):
         official_pdf(_spec("dl.marraff"), lambda url: fixture_fetch(url) + b"%changed")
 
 

@@ -21,7 +21,7 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="General Business Architect (GBA) API", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="General Event Planner (GEP) API", version="0.1.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,

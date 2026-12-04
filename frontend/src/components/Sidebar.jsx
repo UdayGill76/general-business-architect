@@ -196,8 +196,8 @@ export default function Sidebar({
           <circle cx="17" cy="17" r="7" fill="#fff" stroke="var(--text-primary)" strokeWidth="2.5" />
         </svg>
         <div className="brand-text">
-          <span className="brand-name">GBA</span>
-          <span className="brand-sub">General Business Architect</span>
+          <span className="brand-name">GEP</span>
+          <span className="brand-sub">General Event Planner</span>
         </div>
         <button
           type="button"

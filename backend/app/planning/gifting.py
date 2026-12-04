@@ -14,7 +14,7 @@ from app.models.schemas import (
     TaskSpec,
 )
 
-ESTIMATE_NOTE = "GBA estimate, not a quote. Replace with your shop's price."
+ESTIMATE_NOTE = "GEP estimate, not a quote. Replace with your shop's price."
 
 DEFAULT_CATALOG = {
     "printed_card": GiftItem(key="printed_card", label="Printed invitation cards", unit_cost=150),

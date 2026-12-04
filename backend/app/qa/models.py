@@ -1,6 +1,6 @@
 """The shape of an answer to a question typed in the chat. Every answer says which agent
 gave it and where it came from, so a reader can tell a figure from the plan, a vendor's
-own page, a GBA estimate, a permit rule and general guidance apart."""
+own page, a GEP estimate, a permit rule and general guidance apart."""
 
 from typing import Literal, Optional
 
@@ -13,12 +13,12 @@ Group = Literal["plan", "vendor", "quantities", "permits", "timing", "savings", 
 SOURCE_LABELS = {
     "plan": "From your plan",
     "vendor_page": "From the vendor's own page",
-    "estimate": "GBA estimate, worked out from the assumptions shown",
-    "permits": "From GBA's permit rules",
-    "price_data": "From listed prices GBA collected",
+    "estimate": "GEP estimate, worked out from the assumptions shown",
+    "permits": "From GEP's permit rules",
+    "price_data": "From listed prices GEP collected",
     "guest_list": "From your guest list",
     "guidance": "General guidance, not checked against a source",
-    "help": "How GBA works",
+    "help": "How GEP works",
 }
 
 

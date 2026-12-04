@@ -2,7 +2,7 @@
 app/data/vendors/osm_vendors.json.gz.
 
 These are real places with real names and locations, but OpenStreetMap carries no
-prices, so GBA shows each one with its city's price range and labels it that way.
+prices, so GEP shows each one with its city's price range and labels it that way.
 
 Input: india-latest.osm.pbf from https://download.geofabrik.de/asia/india.html
 (free, no account). Output data is (c) OpenStreetMap contributors, under the Open
@@ -34,7 +34,7 @@ MAX_CITY_DISTANCE_KM = 25
 
 
 def category_for(tags) -> tuple[str, str] | None:
-    """(GBA category, venue style) for a tag set, or None. Venue style is "banquet"
+    """(GEP category, venue style) for a tag set, or None. Venue style is "banquet"
     for halls that usually quote per plate with food, "hire" for halls rented bare."""
     amenity, shop, craft = tags.get("amenity"), tags.get("shop"), tags.get("craft")
     if amenity in ("events_venue", "marriage_hall", "wedding_hall"):

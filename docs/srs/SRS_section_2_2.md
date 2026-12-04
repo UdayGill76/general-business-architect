@@ -4,7 +4,7 @@
 
 2.2 Software Requirement Specification
 This Software Requirement Specification (SRS) describes the intended functional and
-non-functional behaviour of the General Business Architect (GBA), the multi-agent
+non-functional behaviour of the General Event Planner (GEP), the multi-agent
 software system planned for Phase 2 of this capstone project. As implementation has
 not yet begun at the time of this Mid-Semester Evaluation, the requirements below
 represent the agreed design intent that will guide backend development, agent
@@ -13,7 +13,7 @@ orchestration, and interface design in the remainder of the semester.
 2.2.1 Introduction
 2.2.1.1 Purpose
 The purpose of this document is to define, in a single consolidated reference, the
-requirements governing the design and development of the General Business Architect
+requirements governing the design and development of the General Event Planner
 software system. It specifies what the system is intended to do, who it is intended for,
 the boundaries of the system, and the external interfaces it must support. This SRS is
 intended to serve two audiences simultaneously: it functions as an internal design
@@ -35,7 +35,7 @@ backend in Phases 2 and 3. The faculty mentors, Dr. Ashima Singh and Dr. Inderve
 Channa, will use it to verify that the planned system remains aligned with the objectives
 approved at the Proposal Evaluation stage. The Mid-Semester and End-Semester
 evaluation panels will use it to assess design maturity and technical feasibility. Finally,
-any future developer extending the General Business Architect beyond the event-
+any future developer extending the General Event Planner beyond the event-
 planning use case demonstrated in this project will use it as an onboarding reference.
 
 Readers primarily interested in what the system does should read Section 2.2.2 (Overall
@@ -46,7 +46,7 @@ Section 2.1 (Literature Survey), which establishes the architectural precedents 
 specification builds upon.
 
 2.2.1.3 Project Scope
-The General Business Architect is a multi-agent software system designed to
+The General Event Planner is a multi-agent software system designed to
 autonomously convert an unstructured, natural-language description of a non-technical
 planning goal into a complete, constraint-compliant proposal, without requiring the user
 to possess any technical expertise. Within the scope of this capstone project, the
@@ -66,12 +66,12 @@ deliverable.
 
 2.2.2 Overall Description
 2.2.2.1 Product Perspective
-The General Business Architect is a new, self-contained software product; it is not an
+The General Event Planner is a new, self-contained software product; it is not an
 extension or module of an existing enterprise system. As identified in the literature
 survey (Section 2.1.2), existing business-planning tools such as traditional Enterprise
 Resource Planning (ERP) platforms are rigid and rely on manual data entry, and no
 comparable agentic, negotiation-driven planning tool currently exists in the market. The
-GBA is therefore positioned as a standalone web-based application, independent of any
+GEP is therefore positioned as a standalone web-based application, independent of any
 pre-existing organizational software, though it is designed to interoperate with external
 third-party data sources through standardized API and tool-access interfaces.
 
@@ -83,13 +83,13 @@ Agent responsible for drafting the final proposal and invitation. These agents
 communicate through an internal negotiation loop, in which the Financial Agent may
 reject and request revisions to suggestions made by the Logistics Agent until a plan that
 satisfies the stated budget is reached, before the Documentation Agent compiles the
-final, human-reviewable output. This places the GBA architecturally in the same family
+final, human-reviewable output. This places the GEP architecturally in the same family
 as the multi-agent orchestration frameworks reviewed in Section 2.1.2 (e.g., CrewAI,
 AutoGen, LangGraph), but applied to a non-technical planning domain rather than to
 software engineering tasks.
 
 2.2.2.2 Product Features
-At a high level, the General Business Architect is expected to provide the following
+At a high level, the General Event Planner is expected to provide the following
 features:
 Table 2.3: Planned Product Features
 Feature Description
@@ -145,7 +145,7 @@ agents, or orchestration on the part of the user; all agent activity will occur 
 single, simplified conversational and review experience.
 
 2.2.3.2 Hardware Interfaces
-The General Business Architect is a cloud/web-hosted application and does not require
+The General Event Planner is a cloud/web-hosted application and does not require
 any specialized or dedicated hardware on the client side. End users will access the
 system through any standard internet-connected device (laptop, desktop, or mobile)
 equipped with a modern web browser; no additional peripherals, sensors, or local
@@ -185,7 +185,7 @@ access the external APIs and data sources listed above, consistent with
 the architecture reviewed in Section 2.1.1.
 2.2.4 Other Non-functional Requirements
 In addition to the functional features and external interfaces described above, the
-General Business Architect must satisfy the following non-functional requirements,
+General Event Planner must satisfy the following non-functional requirements,
 covering performance, safety, and security, which are treated as first-class design
 constraints given that the system will make budget-affecting recommendations on
 behalf of non-technical users.

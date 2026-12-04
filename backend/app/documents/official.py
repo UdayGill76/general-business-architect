@@ -37,7 +37,7 @@ def cache_path(form_id: str) -> Path:
 def _download(url: str) -> bytes:
     import httpx
 
-    response = httpx.get(url, timeout=30, follow_redirects=True, headers={"User-Agent": "GBA-form-fetch"})
+    response = httpx.get(url, timeout=30, follow_redirects=True, headers={"User-Agent": "GEP-form-fetch"})
     response.raise_for_status()
     return response.content
 
@@ -45,7 +45,7 @@ def _download(url: str) -> bytes:
 def official_pdf(spec: FormSpec, fetch=_download) -> bytes:
     mapping = overlays().get(spec.id)
     if mapping is None:
-        raise OfficialFormError(f"GBA has not mapped {spec.id} onto the official PDF yet.")
+        raise OfficialFormError(f"GEP has not mapped {spec.id} onto the official PDF yet.")
     path = cache_path(spec.id)
     if path.exists():
         data = path.read_bytes()
@@ -57,7 +57,7 @@ def official_pdf(spec: FormSpec, fetch=_download) -> bytes:
         raise OfficialFormError(f"The official form could not be downloaded ({exc.__class__.__name__}).") from exc
     if hashlib.sha256(data).hexdigest() != mapping["sha256"]:
         raise OfficialFormError(
-            "The official form has changed since GBA mapped it on "
+            "The official form has changed since GEP mapped it on "
             f"{mapping['mapped_on']}; re-verify the layout before filling it automatically."
         )
     path.parent.mkdir(parents=True, exist_ok=True)

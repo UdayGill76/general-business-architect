@@ -1,4 +1,4 @@
-# GBA Compliance & Wedding-Depth Initiative: Phase 1–3 Report
+# GEP Compliance & Wedding-Depth Initiative: Phase 1–3 Report
 
 Status: **awaiting approval. No code has been changed.**
 Prepared 2026-11-15. Jurisdictions: Delhi (NCT), Punjab, Chandigarh (UT).
@@ -24,7 +24,7 @@ Event types: wedding; corporate event / product launch; birthday / private party
 | Tests | `backend/tests` | 71 tests, all passing. |
 
 ### Event types
-`occasion` is free text (17 heuristic keywords). Nothing branches on it, so in practice GBA supports one generic event type.
+`occasion` is free text (17 heuristic keywords). Nothing branches on it, so in practice GEP supports one generic event type.
 
 ### Gap table
 | Item | Status | Where | Missing |
@@ -66,7 +66,7 @@ Event types: wedding; corporate event / product launch; birthday / private party
 
 ### How to read this
 - **Verified** means I read the official page on 2026-11-15 and the item states exactly what that page says.
-- **Unverified** means the only evidence was secondary (news, law-firm or vendor blogs), or the official page blocked automated access (HTTP 403, TLS error, or content rendered by JavaScript). The design still models these items, but their fee, form and URL fields are flagged as unknown. **They need a manual check in a browser before GBA shows them as fact.**
+- **Unverified** means the only evidence was secondary (news, law-firm or vendor blogs), or the official page blocked automated access (HTTP 403, TLS error, or content rendered by JavaScript). The design still models these items, but their fee, form and URL fields are flagged as unknown. **They need a manual check in a browser before GEP shows them as fact.**
 - Several official pages **contradict each other**. Those conflicts are recorded as they are. I did not pick a winner.
 
 ### What blocked verification
@@ -136,7 +136,7 @@ copyright.gov.in (TLS error), iprs.org, pplindia.org, pib.gov.in, india.gov.in a
 - **Exemption:** Copyright Act s.52(1)(za) exempts performances "in the course of religious ceremonies". A DPIIT public notice (No. P-24029/56/2023-IPR-VII, 24 July 2023, per secondary sources) reads this to include "marriage procession and other social festivities associated with marriage", and directs copyright societies not to demand royalties.
 - **Courts:** the Punjab & Haryana High Court and the Delhi High Court have reportedly qualified this (bona fides; DJ nights may not be covered).
 - **Fees:** no tariff could be read (403).
-- **This challenges the checklist's statement that DJ nights are not exempt.** The law is unsettled, so GBA should present it as a flagged risk, not as settled.
+- **This challenges the checklist's statement that DJ nights are not exempt.** The law is unsettled, so GEP should present it as a flagged risk, not as settled.
 
 **D-W8. Caterer FSSAI licence. Basis known; portal UNVERIFIED.** The caterer must hold FSSAI registration or a licence under the FSS Act, 2006. Checked through FoSCoS (foscos.fssai.gov.in; the page rendered empty for me). This is a vendor-checklist item, not a cost to the host.
 
@@ -275,7 +275,7 @@ Intake (Orchestrator) ──► Compliance (deterministic) ──► reserve man
 3. Gifting at the tiers you chose, which can be trimmed but only with your consent.
 4. Then negotiate the flexible vendor items through the existing `_reserve_for` and `budget_left` path.
 
-- **The challenge:** many "mandatory" costs are triggered by choices (alcohol, a farmhouse instead of a hotel). When mandatory costs alone exceed the budget, GBA should stop **before the vendor picker**. It shows the minimum feasible budget and names which choices create which costs (for example, "a hotel venue removes P-10, Rs 15,000"). It never trims a statutory fee.
+- **The challenge:** many "mandatory" costs are triggered by choices (alcohol, a farmhouse instead of a hotel). When mandatory costs alone exceed the budget, GEP should stop **before the vendor picker**. It shows the minimum feasible budget and names which choices create which costs (for example, "a hotel venue removes P-10, Rs 15,000"). It never trims a statutory fee.
 - **Family split:** each line carries `funded_by` (bride's side, groom's side or shared), taken from function-level defaults. The proposal shows totals for each family, with optional budgets for each family.
 
 ### G. Gifts and mithai
@@ -287,7 +287,7 @@ Intake (Orchestrator) ──► Compliance (deterministic) ──► reserve man
 | T4 Colleagues, distant friends | E-invite only |
 
 - **Return gifts:** per attending guest, for each function you mark.
-- **Shagun:** a line you enter (recipient and amount). GBA doesn't guess.
+- **Shagun:** a line you enter (recipient and amount). GEP doesn't guess.
 - **Unit costs:** a mock catalog labelled **"estimate"** (there's no real price source yet; it's a candidate for RAG later), and you can edit every value.
 - **Quantities:** mithai and gifts are counted **per household invited in person**; return gifts per expected attendee.
 
@@ -342,7 +342,7 @@ Intake (Orchestrator) ──► Compliance (deterministic) ──► reserve man
 2. **Unverified items:** should I retry the blocked official sites through the Chrome extension (a real browser), or will someone on the team check them by hand? Until then, v1 would ship with many entries marked "unverified".
 3. **Official conflicts** (Delhi SMA fee Rs 15 vs Rs 150; SDM vs ADM/DC office; 14 vs 15 days): show both values with sources, or should someone call the office?
 4. **Music licence stance for weddings:** show it as "exemption claimed under s.52(1)(za), contested; check with your DJ/venue" (my recommendation), or treat it as required, as your checklist says?
-5. **Scope against the SRS:** §1.5 says GBA "does not account for … region-specific regulatory variation". Should the paper be updated?
+5. **Scope against the SRS:** §1.5 says GEP "does not account for … region-specific regulatory variation". Should the paper be updated?
 6. **Gift unit costs:** is a labelled mock estimate acceptable for the demo?
 7. **Card:** which languages for v1, bilingual or English only?
 8. **Retention period** for personal data (I proposed 30 days after the event)?
@@ -360,7 +360,7 @@ Intake (Orchestrator) ──► Compliance (deterministic) ──► reserve man
   - the new dependencies `pypdf`, `cryptography` and Playwright
   - the build order in §4
 - **Blocked sites:** retried in a real browser through the Chrome extension. Results are in §7.
-- **Contradictory official sources:** GBA shows **every conflicting value with its source**, and tells the user to confirm with the named office.
+- **Contradictory official sources:** GEP shows **every conflicting value with its source**, and tells the user to confirm with the named office.
 - **Music licences at weddings:** shown as **"probably exempt"**, with the caveats listed.
 - **SRS / paper:** updated to reflect the regional-regulation scope. See `SRS_SCOPE_UPDATE.md`.
 - **The smaller questions** (gift prices, card languages, retention, hospitality depth) weren't answered. I'm using the defaults recommended in §4 until you say otherwise:
@@ -382,10 +382,10 @@ Intake (Orchestrator) ──► Compliance (deterministic) ──► reserve man
 | Punjab fire NOC portal | Still unreachable (error page). UNVERIFIED. | — |
 | india.gov.in Punjab marriage form | The page **no longer exists** (404). UNVERIFIED. | — |
 
-### Music-licence rule GBA will use for weddings
+### Music-licence rule GEP will use for weddings
 - **Status:** "Probably exempt."
 - **Grounds:** s.52(1)(za) of the Copyright Act, the 2019 Copyright Office notice and IPRS's stated free-of-cost wedding licence.
-- **Caveats GBA shows:**
+- **Caveats GEP shows:**
   - The exemption covers *bona fide* marriage functions only.
   - PPL publishes a paid tariff for family functions and has litigated the point (Goa, 2024).
   - A commercial, ticketed or sponsored DJ night is not covered.

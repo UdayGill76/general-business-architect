@@ -3,7 +3,7 @@ per site, into data/collected/<site>.jsonl (same row shape as collect_wedmegood.
 
 Scope and manners, decided with the project owner on 2026-12-02:
 - Sites: WedMeGood, WeddingWire.in and VenueLook. All three allow general crawling in
-  robots.txt; WedMeGood asks for search/reference use and no AI training. GBA uses the
+  robots.txt; WedMeGood asks for search/reference use and no AI training. GEP uses the
   facts as cited reference data and never to train a model.
 - One worker per site, so each site sees one request every GAP[site] seconds no matter
   how many sites run. Workers start at different points in the city list, so at any
@@ -41,7 +41,7 @@ from collect_wedmegood import price, slug_for as wmg_slug, vendors_in as wmg_ven
 
 OUT_DIR = ROOT / "data" / "collected"
 LOG = ROOT / "data" / "collected_vendors.log"
-USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) GBA-capstone-research/0.1 (academic prototype, reference use)"
+USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) GEP-capstone-research/0.1 (academic prototype, reference use)"
 GAP = {"wedmegood": 10, "weddingwire": 8, "venuelook": 8}
 _log_lock = threading.Lock()
 

@@ -49,7 +49,7 @@ def cost_breakdown(task_spec: TaskSpec, proposal: Proposal, totals: dict[str, fl
         f"**Total:** {money(proposal.total_cost, currency)} of {money(task_spec.budget, currency)} budget "
         f"({money(task_spec.budget - proposal.total_cost, currency)} left).",
         "",
-        "Gift and mithai prices marked 'estimate' are GBA estimates, not quotes.",
+        "Gift and mithai prices marked 'estimate' are GEP estimates, not quotes.",
     ]
     if totals:
         lines += ["", "## Who pays", "", "| Party | Amount |", "|---|---|"]
@@ -269,7 +269,7 @@ def vendor_checklist(proposal: Proposal, report: Optional[ComplianceReport], tas
             lines += [f"- [ ] Licences the venue says it holds: {held}. Get written proof of each.",
                       "- [ ] Valid fire NOC for the hall/auditorium (Delhi Fire Service advises checking this)"]
             if any(i.entry_id == "dl.liquor.p10" and i.status == ComplianceStatus.EXEMPT for i in (report.items if report else [])):
-                lines.append("- [ ] Written proof of the venue's liquor licence (GBA did not reserve a P-10 fee because of it)")
+                lines.append("- [ ] Written proof of the venue's liquor licence (GEP did not reserve a P-10 fee because of it)")
         if li.category == VendorCategory.ENTERTAINMENT:
             lines += ["- [ ] Ask which music licences the DJ/band holds (PPL / IPRS) and keep copies",
                       "- [ ] Agree to stop amplified sound by the local night-time limit"]

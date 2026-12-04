@@ -2,7 +2,7 @@
 
 A preference only filters the categories it describes: "garden" narrows venues, "DJ"
 narrows entertainment, and neither touches the other. Matching is plain keyword
-matching against what GBA knows about a vendor (name, tags, venue type, price note),
+matching against what GEP knows about a vendor (name, tags, venue type, price note),
 so it is deterministic and explainable: if nothing matches, every option is kept and
 the plan says so rather than silently showing non-matching vendors as matches.
 """

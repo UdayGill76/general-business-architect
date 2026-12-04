@@ -34,7 +34,7 @@ export default function DocumentsPanel({ plan, onPlanUpdate }) {
           {busy ? "Regenerating…" : docs.length ? "Regenerate with latest details" : "Generate documents"}
         </button>
       </div>
-      <p className="ws-faint">Click any document to open it beside the chat. GBA produces these files; you send or submit them yourself.</p>
+      <p className="ws-faint">Click any document to open it beside the chat. GEP produces these files; you send or submit them yourself.</p>
       {GROUPS.map((group) => {
         const items = docs.filter((d) => d.group === group);
         if (!items.length) return null;

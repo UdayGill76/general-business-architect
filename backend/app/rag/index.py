@@ -1,9 +1,9 @@
-"""Retrieval over GBA's evidence: every vendor (listed price or range), every price
+"""Retrieval over GEP's evidence: every vendor (listed price or range), every price
 range with the listings or published rates behind it, and every compliance registry
 entry with its official source. Stored in a local ChromaDB (settings.chroma_dir)
 with Chroma's built-in all-MiniLM-L6-v2 embeddings, so it runs offline and free.
 
-Retrieval only ever selects and cites evidence. Every number GBA puts in a plan is
+Retrieval only ever selects and cites evidence. Every number GEP puts in a plan is
 still computed in plain Python from the structured records (design requirement: budget
 validation must stay deterministic), never read out of retrieved text.
 

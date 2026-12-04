@@ -1,8 +1,8 @@
 """Outside catering at a venue whose listed price includes food.
 
-A banquet's per-plate price covers the hall and the food together, so GBA does not buy
+A banquet's per-plate price covers the hall and the food together, so GEP does not buy
 catering separately (logistics._remaining_categories). When the client wants their own
-caterer, GBA first reads the venue's own page for its catering policy. If outside
+caterer, GEP first reads the venue's own page for its catering policy. If outside
 catering is allowed, the venue is re-planned as hall only and catering is reopened for
 the client to pick. The venue's hall-only price is not published (its listed price
 includes food), so the hall is planned at the cited hall-hire range for public halls,

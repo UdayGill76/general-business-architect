@@ -3,7 +3,7 @@ link) from WedMeGood city listing pages into data/collected/wedmegood.jsonl.
 
 Scope and manners, decided with the project owner on 2026-11-29:
 - WedMeGood's robots.txt allows crawling (Allow: /) with content signals
-  search=yes, ai-train=no, use=reference. GBA uses these facts as cited reference
+  search=yes, ai-train=no, use=reference. GEP uses these facts as cited reference
   data and never to train a model.
 - One listing page (about 20 vendors) per city and category, one request every
   REQUEST_GAP seconds, an honest User-Agent, and a stop on repeated rate limiting.
@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT))
 from app.data.places import _hra, resolve_place  # noqa: E402
 
 OUT = ROOT / "data" / "collected" / "wedmegood.jsonl"
-USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) GBA-capstone-research/0.1 (academic prototype, reference use)"
+USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) GEP-capstone-research/0.1 (academic prototype, reference use)"
 REQUEST_GAP = 10
 CATEGORIES = {
     "venue": "wedding-venues",
@@ -36,7 +36,7 @@ CATEGORIES = {
     "decor": "wedding-decorators",
     "entertainment": "djs",
 }
-# WedMeGood slugs that differ from GBA's canonical city names.
+# WedMeGood slugs that differ from GEP's canonical city names.
 SLUG_OVERRIDES = {"Delhi": "delhi-ncr", "Bengaluru": "bangalore", "Gurugram": "gurgaon", "Prayagraj": "allahabad",
                   "Mysuru": "mysore", "Mangaluru": "mangalore", "Thiruvananthapuram": "trivandrum-thiruvananthapuram-",
                   "Kozhikode": "kozhikode-calicut-", "Tiruppur": "tirupur", "Vasai-Virar": "vasai",

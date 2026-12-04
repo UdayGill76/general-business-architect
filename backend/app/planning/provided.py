@@ -1,4 +1,4 @@
-"""Services the client already has, or doesn't want, so GBA doesn't offer them.
+"""Services the client already has, or doesn't want, so GEP doesn't offer them.
 
 "IEEE convention at Thapar University" means the campus is the venue; "we have our own
 photographer" or "catering is arranged by the college" means that stop is covered; "no

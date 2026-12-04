@@ -197,8 +197,8 @@ export default function CardStudio({ plan, onPlanUpdate }) {
         <p className="ws-callout-title">1. Choose a design</p>
         <p className="ws-faint">
           {kind === "wedding"
-            ? "All artwork is original to GBA. You approve the card before anything is exported."
-            : "Designs made for this kind of event. All artwork is original to GBA, and you approve the card before anything is exported."}
+            ? "All artwork is original to GEP. You approve the card before anything is exported."
+            : "Designs made for this kind of event. All artwork is original to GEP, and you approve the card before anything is exported."}
         </p>
         <div className="card-gallery" role="radiogroup" aria-label="Invitation templates">
           {templates.map((t) => (
@@ -354,7 +354,7 @@ export default function CardStudio({ plan, onPlanUpdate }) {
               </li>
             ))}
           </ul>
-          <p className="ws-faint">Print PDFs include a 3 mm bleed and crop marks. PNGs are sized for WhatsApp. GBA never sends them.</p>
+          <p className="ws-faint">Print PDFs include a 3 mm bleed and crop marks. PNGs are sized for WhatsApp. GEP never sends them.</p>
         </div>
       )}
       {error && <p className="ws-error">{error}</p>}

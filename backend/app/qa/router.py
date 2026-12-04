@@ -47,7 +47,7 @@ def looks_like_question(message: str) -> bool:
 
 
 _HELP = re.compile(r"\bhow (do|can) i\b.*\b(change|approve|download|upload|add|delete|rename|start|open|find|export|"
-                   r"edit|undo|share|print)\b|\bwhere (are|is|do i find) (my|the)\b|\bhow does gba\b|\bwhat does\b.*"
+                   r"edit|undo|share|print)\b|\bwhere (are|is|do i find) (my|the)\b|\bhow does (gba|gep)\b|\bwhat does\b.*"
                    r"\b(mean|do)\b|\bwhat is (the )?(running total|buffer|contingency|ticket)\b", re.I)
 _QUANTITY = re.compile(r"\bhow (much|many)\b|\bquantit|\benough\b|\bkgs?\b|\blitres?\b|\bbottles?\b|"
                        r"\bwhat size\b|\bhow big\b", re.I)

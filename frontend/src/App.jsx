@@ -578,7 +578,7 @@ export default function App() {
   // in flight, otherwise where the latest plan has got to.
   const band = useMemo(() => {
     const titled = active.messages.length > 0 && active.title && active.title !== "New event";
-    const planLabel = active.requestId ? `Plan GBA-${active.requestId.slice(0, 4).toUpperCase()}` : null;
+    const planLabel = active.requestId ? `Plan GEP-${active.requestId.slice(0, 4).toUpperCase()}` : null;
     if (pending) {
       return { reached: pending.reached || [], active: pending.active || null, failed: false,
         guide: titled ? active.title : null, stage: pending.label, planLabel };
